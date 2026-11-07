@@ -7,6 +7,7 @@ With --write, records the result in the "public" field of each entry.
 import json
 import pathlib
 import sys
+import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -15,8 +16,13 @@ ASSETS = ROOT / "content" / "assets.json"
 
 def is_public(url):
     request = urllib.request.Request(url, method="GET")
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return "accounts.google.com" not in response.geturl()
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return "accounts.google.com" not in response.geturl()
+    except urllib.error.HTTPError as error:
+        if error.code in (401, 403):  # Drive answers a private file this way
+            return False
+        raise
 
 
 def main():
