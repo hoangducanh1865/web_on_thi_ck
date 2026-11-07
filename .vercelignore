@@ -1,0 +1,5 @@
+.env
+.env.*
+materials/
+PROMPT.md
+tmp_*.txt

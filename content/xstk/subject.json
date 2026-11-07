@@ -1,0 +1,12 @@
+{
+  "id": "xstk",
+  "name": "Xác suất thống kê",
+  "code": "MI2020",
+  "description": "Tự luận: nộp ảnh hoặc PDF bài làm viết tay, AI chấm theo thang điểm từng bước.",
+  "topics": [
+    { "id": "probability", "label": "Xác suất cơ bản", "slides": "Đề mẫu" },
+    { "id": "random-variables", "label": "Biến ngẫu nhiên", "slides": "Đề mẫu" },
+    { "id": "statistics", "label": "Thống kê", "slides": "Đề mẫu" }
+  ],
+  "exams": ["xstk-de1-20252"]
+}

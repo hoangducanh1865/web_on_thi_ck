@@ -1,0 +1,17 @@
+{
+ "questionId": "xstk-de1-cau3",
+ "rubricVersion": 1,
+ "points": 2,
+ "reference": "(a) 1=∫₀³∫₀ˣ kx² dy dx=k∫₀³x³dx=k·81/4, suy ra k=4/81.\n(b) f_X(x)=∫₀ˣ kx² dy=kx³ với 0<x<3. Mật độ có điều kiện f(y|x)=kx²/(kx³)=1/x với 0<y<x, tức Y|X=x phân phối đều trên (0;x). Do đó E(Y|X=x)=∫₀ˣ y·(1/x)dy=x/2.",
+ "numeric": { "k": 0.049383 },
+ "steps": [
+  { "id": "a1", "title": "Câu a: thiết lập điều kiện chuẩn hóa", "points": 0.5, "levels": [0, 0.5],
+    "criteria": "0.5 nếu viết tích phân kép trên miền 0<y<x<3 bằng 1 với cận đúng. 0 nếu sai miền lấy tích phân." },
+  { "id": "a2", "title": "Câu a: k=4/81", "points": 0.5, "levels": [0, 0.5],
+    "criteria": "0.5 nếu ra k=4/81 (chấp nhận ≈0,0494). 0 nếu kết quả khác." },
+  { "id": "b1", "title": "Câu b: mật độ biên và mật độ có điều kiện", "points": 0.5, "levels": [0, 0.25, 0.5],
+    "criteria": "0.5 nếu có f_X(x)=kx³ và f(y|x)=1/x với 0<y<x. 0.25 nếu chỉ đúng f_X(x). 0 nếu sai." },
+  { "id": "b2", "title": "Câu b: E(Y|X=x)=x/2", "points": 0.5, "levels": [0, 0.5],
+    "criteria": "0.5 nếu ra E(Y|X=x)=x/2. 0 nếu kết quả khác." }
+ ]
+}

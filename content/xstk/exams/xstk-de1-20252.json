@@ -1,0 +1,8 @@
+{
+  "id": "xstk-de1-20252",
+  "title": "Đề số 1, học kỳ 2025.2",
+  "difficulty": "mixed",
+  "description": "Đề demo phần tự luận: 4 câu, 10 điểm. Nộp bài làm cho từng câu.",
+  "timeLimitMin": 90,
+  "questions": ["xstk-de1-cau1", "xstk-de1-cau2", "xstk-de1-cau3", "xstk-de1-cau4"]
+}

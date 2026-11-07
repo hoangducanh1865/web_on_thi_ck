@@ -1,0 +1,90 @@
+{
+ "materials/dl/original_exam.txt": {
+  "pages": 1,
+  "bytes": 3021
+ },
+ "materials/dl/slides/L10_NLP_word_embeddings.pdf": {
+  "pages": 77,
+  "bytes": 3642523
+ },
+ "materials/dl/slides/L11_NMT.pdf": {
+  "pages": 74,
+  "bytes": 3689417
+ },
+ "materials/dl/slides/L12_Generative_models.pdf": {
+  "pages": 71,
+  "bytes": 3370753
+ },
+ "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf": {
+  "pages": 48,
+  "bytes": 2661521
+ },
+ "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf": {
+  "pages": 73,
+  "bytes": 3737785
+ },
+ "materials/dl/slides/L3_ConvNet 2025-2.pdf": {
+  "pages": 74,
+  "bytes": 4447701
+ },
+ "materials/dl/slides/L4_Training_neural_networks.pdf": {
+  "pages": 50,
+  "bytes": 2413757
+ },
+ "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf": {
+  "pages": 65,
+  "bytes": 2869025
+ },
+ "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf": {
+  "pages": 82,
+  "bytes": 4634029
+ },
+ "materials/dl/slides/L7_Object_detection_Full_2026.pdf": {
+  "pages": 114,
+  "bytes": 5469848
+ },
+ "materials/dl/slides/L7_YOLOv1 v2.pdf": {
+  "pages": 49,
+  "bytes": 1921585
+ },
+ "materials/dl/slides/L7_YOLOv2.pdf": {
+  "pages": 52,
+  "bytes": 987290
+ },
+ "materials/dl/slides/L7_YOLOv3.pdf": {
+  "pages": 35,
+  "bytes": 929202
+ },
+ "materials/dl/slides/L7_build_yolo_v2_from_scratch_source_code.pdf": {
+  "pages": 40,
+  "bytes": 957832
+ },
+ "materials/dl/slides/L8_Semantic_segmentation.pdf": {
+  "pages": 56,
+  "bytes": 3118365
+ },
+ "materials/dl/slides/L9_RNN.pdf": {
+  "pages": 69,
+  "bytes": 2834783
+ },
+ "materials/xstk/samples/IMG_0657.JPG": {
+  "pages": 1,
+  "bytes": 373488
+ },
+ "materials/xstk/samples/IMG_0658.JPG": {
+  "pages": 1,
+  "bytes": 285736
+ },
+ "materials/xstk/samples/IMG_0660.JPG": {
+  "pages": 1,
+  "bytes": 736852
+ },
+ "materials/xstk/samples/IMG_0661.JPG": {
+  "pages": 1,
+  "bytes": 468693
+ },
+ "materials/xstk/samples/IMG_0662.JPG": {
+  "pages": 1,
+  "bytes": 88260
+ }
+}

@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Check the question bank: schema, answer keys, refs, verify scripts, ids, duplicates.
+
+Usage: scripts/validate          check content/ (run before every build and commit)
+       scripts/validate --dist   also check that dist/ leaks no private solution
+"""
+
+import importlib.util
+import json
+import pathlib
+import re
+import sys
+import unicodedata
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+CONTENT = ROOT / "content"
+TYPES = {"mcq", "multi", "numeric", "essay"}
+SOURCES = {"original", "reconstructed", "generated"}
+NUMBER = re.compile(r"-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?")
+DUPLICATE_THRESHOLD = 0.8
+
+errors = []
+warnings = []
+
+
+def fail(where, message):
+    errors.append(f"{where}: {message}")
+
+
+def load_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_cases():
+    """Merge the CASES tables of scripts/verify/*.py as {module path: {key: value}}."""
+    tables = {}
+    for path in sorted((ROOT / "scripts" / "verify").glob("*.py")):
+        spec = importlib.util.spec_from_file_location(path.stem, path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        tables[path.relative_to(ROOT).as_posix()] = module.CASES
+    return tables
+
+
+def norm(text):
+    """Compare option text and script output regardless of LaTeX spelling."""
+    text = text.lower().replace("\\times", "x").replace("×", "x")
+    return re.sub(r"[\s$\\{}]", "", text)
+
+
+def numbers_in(text):
+    """(value, decimals) for every number written in the text."""
+    text = re.sub(r"\\[a-zA-Z]+", " ", text).replace("{,}", ",")
+    found = []
+    for match in NUMBER.findall(text):
+        digits = match.replace(",", "")
+        decimals = len(digits.split(".")[1]) if "." in digits else 0
+        found.append((float(digits), decimals))
+    return found
+
+
+def matches(option, expected):
+    if isinstance(expected, str):
+        return norm(expected) in norm(option)
+    return any(
+        abs(value - expected) < 0.5 * 10**-decimals - 1e-12
+        for value, decimals in numbers_in(option)
+    )
+
+
+def check_verify(q, cases, seen):
+    table = cases.get(q["verify"])
+    if table is None:
+        return fail(q["id"], f"no verify script {q['verify']}")
+    if q["id"] not in table:
+        return fail(q["id"], f"no case in {q['verify']}")
+    seen.add(q["id"])
+    expected = table[q["id"]]
+    if q["type"] == "numeric":
+        tolerance = q.get("tolerance", 0)
+        if abs(q["answer"][0] - expected) > tolerance + 1e-12:
+            fail(q["id"], f"answer differs from script value {expected}")
+        return None
+    for index, option in enumerate(q["options"]):
+        hit = matches(option, expected)
+        if index in q["answer"] and not hit:
+            fail(q["id"], f"key option {option!r} differs from script value {expected}")
+        if index not in q["answer"] and hit:
+            fail(q["id"], f"wrong option {option!r} equals script value {expected}")
+    return None
+
+
+def check_shared(q, topics, manifest):
+    where = q.get("id", "?")
+    for key in ("id", "type", "topic", "difficulty", "source", "stem", "refs"):
+        if key not in q:
+            fail(where, f"missing {key}")
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)+", q.get("id", "")):
+        fail(where, "bad id")
+    if q.get("type") not in TYPES:
+        fail(where, f"unknown type {q.get('type')}")
+    if q.get("topic") not in topics:
+        fail(where, f"unknown topic {q.get('topic')}")
+    if q.get("difficulty") not in (1, 2, 3):
+        fail(where, "difficulty must be 1, 2 or 3")
+    if q.get("source") not in SOURCES:
+        fail(where, f"unknown source {q.get('source')}")
+    if q.get("confidence") not in ("high", "low"):
+        fail(where, "confidence must be high or low")
+    if q.get("confidence") == "low":
+        warnings.append(f"{where}: confidence low")
+    if q.get("source") in ("original", "reconstructed") and not q.get("notes"):
+        fail(where, "recalled question without notes")
+    for field in [q.get("stem", ""), q.get("explanation", ""), *q.get("options", [])]:
+        plain = re.sub(r"\$\$.*?\$\$|\$[^$]*\$|`[^`]*`", "", field, flags=re.DOTALL)
+        if re.search(r"<[a-zA-Z/]", plain):
+            fail(where, f"raw HTML in {field[:40]!r}")
+    if not q.get("refs"):
+        fail(where, "no refs")
+    for ref in q.get("refs", []):
+        entry = manifest.get(ref["file"])
+        if entry is None:
+            fail(where, f"ref to unknown file {ref['file']}")
+        elif not 1 <= ref["page"] <= entry["pages"]:
+            fail(where, f"page {ref['page']} outside {ref['file']}")
+        elif (ROOT / "materials").exists() and not (ROOT / ref["file"]).exists():
+            fail(where, f"file missing from materials: {ref['file']}")
+
+
+def check_choice(q):
+    options, answer = q.get("options", []), q.get("answer", [])
+    if len(options) < 2 or len(set(options)) != len(options):
+        fail(q["id"], "options must be at least two distinct strings")
+    if not answer or any(a not in range(len(options)) for a in answer):
+        fail(q["id"], f"answer {answer} does not point to an option")
+    if answer != sorted(set(answer)):
+        fail(q["id"], "answer must be sorted and unique")
+    if q["type"] == "mcq" and len(answer) != 1:
+        fail(q["id"], "mcq needs exactly one answer")
+    if q["type"] == "multi" and len(answer) < 2:
+        fail(q["id"], "multi needs at least two answers")
+    if not q.get("explanation"):
+        fail(q["id"], "no explanation")
+
+
+def check_essay(q, subject_dir, cases, seen):
+    for key in ("options", "answer", "explanation"):
+        if key in q:
+            fail(q["id"], f"essay must not expose {key} in public JSON")
+    path = subject_dir / "private" / f"{q['id']}.json"
+    if not path.exists():
+        return fail(q["id"], "no private rubric")
+    private = load_json(path)
+    if private["questionId"] != q["id"]:
+        fail(q["id"], "private file has another questionId")
+    if private["points"] != q["points"]:
+        fail(q["id"], "points differ between public and private JSON")
+    if abs(sum(s["points"] for s in private["steps"]) - q["points"]) > 1e-9:
+        fail(q["id"], "rubric steps do not add up to the question points")
+    if not private.get("reference") or not isinstance(
+        private.get("rubricVersion"), int
+    ):
+        fail(q["id"], "rubric needs reference and rubricVersion")
+    ids = [s["id"] for s in private["steps"]]
+    if len(ids) != len(set(ids)):
+        fail(q["id"], "duplicate step ids")
+    for step in private["steps"]:
+        if 0 not in step["levels"] or step["points"] not in step["levels"]:
+            fail(q["id"], f"step {step['id']} levels must include 0 and full points")
+    table = cases["scripts/verify/xstk.py"]
+    for key, value in private.get("numeric", {}).items():
+        case = f"{q['id']}:{key}"
+        if case not in table:
+            fail(q["id"], f"no verify case {case}")
+            continue
+        seen.add(case)
+        decimals = len(str(value).split(".")[1]) if "." in str(value) else 0
+        if abs(table[case] - value) > 0.5 * 10**-decimals + 1e-9:
+            fail(q["id"], f"{key}={value} differs from script value {table[case]}")
+    return None
+
+
+def tokens(text):
+    text = unicodedata.normalize("NFC", text.lower())
+    return set(re.findall(r"\w+", re.sub(r"\$[^$]*\$", " ", text)))
+
+
+def check_duplicates(questions):
+    items = [
+        (q["id"], tokens(q["stem"]) | tokens(q["options"][q["answer"][0]]))
+        for q in questions
+        if q["type"] in ("mcq", "multi")
+    ]
+    for i, (id_a, a) in enumerate(items):
+        for id_b, b in items[i + 1 :]:
+            overlap = len(a & b) / max(1, len(a | b))
+            if overlap >= DUPLICATE_THRESHOLD:
+                fail(id_a, f"near-duplicate of {id_b} ({overlap:.2f})")
+
+
+def check_exams(subject, subject_dir, by_id):
+    used = set()
+    sizes = {}
+    for exam_id in subject["exams"]:
+        path = subject_dir / "exams" / f"{exam_id}.json"
+        if not path.exists():
+            fail(exam_id, "exam file missing")
+            continue
+        exam = load_json(path)
+        if exam["id"] != exam_id or exam.get("timeLimitMin", 0) <= 0:
+            fail(exam_id, "bad id or timeLimitMin")
+        sizes[exam_id] = len(exam["questions"])
+        for qid in exam["questions"]:
+            if qid not in by_id:
+                fail(exam_id, f"unknown question {qid}")
+            if qid in used:
+                fail(exam_id, f"question {qid} used twice")
+            used.add(qid)
+    if len(set(sizes.values())) > 1:
+        fail(subject["id"], f"exam sets differ in length: {sizes}")
+    for qid in set(by_id) - used:
+        fail(qid, "question belongs to no exam")
+
+
+def check_dist():
+    dist = ROOT / "dist"
+    if not dist.exists():
+        return fail("dist", "missing, run the build first")
+    served = [p for p in dist.rglob("*") if p.is_file()]
+    secrets = []
+    for path in CONTENT.glob("*/private/*.json"):
+        private = load_json(path)
+        secrets.append(private["reference"][:40])
+        secrets.extend(step["criteria"][:30] for step in private["steps"])
+    for path in served:
+        if path.suffix not in (".js", ".json", ".html", ".css", ".map"):
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for secret in secrets:
+            if secret in text:
+                fail(str(path.relative_to(ROOT)), "contains private rubric text")
+        if "GEMINI_API_KEY" in text or "AI_GATEWAY_API_KEY" in text:
+            fail(str(path.relative_to(ROOT)), "mentions a server secret")
+    return None
+
+
+def check_coverage():
+    spec = importlib.util.spec_from_file_location(
+        "coverage", ROOT / "scripts" / "coverage.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    if module.OUT.read_text(encoding="utf-8") != module.build():
+        fail("content/dl/coverage.md", "stale, run scripts/coverage.py")
+
+
+def main():
+    manifest = load_json(CONTENT / "materials.manifest.json")
+    cases = load_cases()
+    seen_cases = set()
+    all_questions = []
+    all_ids = {}
+    for subject_id in load_json(CONTENT / "registry.json")["subjects"]:
+        subject_dir = CONTENT / subject_id
+        subject = load_json(subject_dir / "subject.json")
+        topics = {t["id"] for t in subject["topics"]}
+        by_id = {}
+        for path in sorted((subject_dir / "questions").glob("*.json")):
+            for q in load_json(path):
+                check_shared(q, topics, manifest)
+                if q.get("id") in all_ids:
+                    fail(q["id"], f"duplicate id, also in {all_ids[q['id']]}")
+                all_ids[q.get("id")] = path.name
+                by_id[q.get("id")] = q
+                if q.get("type") in ("mcq", "multi"):
+                    check_choice(q)
+                if q.get("type") == "essay":
+                    check_essay(q, subject_dir, cases, seen_cases)
+                if q.get("verify"):
+                    check_verify(q, cases, seen_cases)
+                all_questions.append(q)
+        check_exams(subject, subject_dir, by_id)
+    unused = {k for table in cases.values() for k in table} - seen_cases
+    for case in sorted(unused):
+        fail(case, "verify case is not linked to any question")
+    check_duplicates(all_questions)
+    check_coverage()
+    if "--dist" in sys.argv:
+        check_dist()
+    for warning in warnings:
+        print(f"warning: {warning}")
+    for error in errors:
+        print(f"error: {error}")
+    print(
+        f"{len(all_questions)} questions, {len(errors)} errors, {len(warnings)} warnings"
+    )
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,1164 @@
+[
+ {
+  "id": "dl-hard-01",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Với multiclass SVM loss, một ảnh có điểm số cat = 2.2, car = 2.5, frog = -3.1 và nhãn đúng là frog. Giá trị loss $L_i$ là bao nhiêu?",
+  "options": [
+   "0",
+   "6.3",
+   "6.6",
+   "12.9"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$L_i=\\sum_{j\\ne y_i}\\max(0,s_j-s_{y_i}+1)=(2.2+3.1+1)+(2.5+3.1+1)=6.3+6.6=12.9$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 26
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/basics.py"
+ },
+ {
+  "id": "dl-hard-02",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một ảnh có điểm số cat = 3.2, car = 5.1, frog = -1.7 và nhãn đúng là cat. Softmax loss $L_i=-\\log P(Y=y_i|X=x_i)$ (logarit tự nhiên) xấp xỉ bằng bao nhiêu?",
+  "options": [
+   "0.13",
+   "0.14",
+   "1.89",
+   "2.04"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$e^{3.2}\\approx24.5$, $e^{5.1}\\approx164$, $e^{-1.7}\\approx0.18$. Xác suất lớp cat xấp xỉ 0.13, nên $L_i=-\\ln0.13\\approx2.04$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 29
+   },
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 30
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/basics.py"
+ },
+ {
+  "id": "dl-hard-03",
+  "type": "mcq",
+  "topic": "nn-basics",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Mạng một lớp ẩn nhận dạng MNIST có 784 đặc trưng đầu vào, 30 nơ-ron ẩn và 10 nơ-ron đầu ra. Tổng số tham số (gồm cả bias) là bao nhiêu?",
+  "options": [
+   "310",
+   "23,550",
+   "23,820",
+   "23,860"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Lớp ẩn: $784\\times30+30=23{,}550$. Lớp đầu ra: $30\\times10+10=310$. Tổng $23{,}860$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 48
+   },
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 70
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/basics.py"
+ },
+ {
+  "id": "dl-hard-04",
+  "type": "mcq",
+  "topic": "nn-basics",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Hàm $Z_1(x)=-n_1-n_2-n_3+n_4+n_5+n_6$ với $n_1=\\mathrm{ReLU}(-5x-7.7)$, $n_2=\\mathrm{ReLU}(-1.2x-1.3)$, $n_3=\\mathrm{ReLU}(1.2x+1)$, $n_4=\\mathrm{ReLU}(1.2x-0.2)$, $n_5=\\mathrm{ReLU}(2x-1.1)$, $n_6=\\mathrm{ReLU}(5x-5)$. Giá trị $Z_1(2)$ là bao nhiêu?",
+  "options": [
+   "0",
+   "3.7",
+   "6.7",
+   "13.5"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Tại $x=2$: $n_1=n_2=0$, $n_3=3.4$, $n_4=2.2$, $n_5=2.9$, $n_6=5$. Vậy $Z_1(2)=-3.4+2.2+2.9+5=6.7$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 26
+   },
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 28
+   },
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 31
+   },
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 34
+   },
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 36
+   },
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 38
+   },
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 39
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/basics.py"
+ },
+ {
+  "id": "dl-hard-05",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Lớp conv2 của AlexNet: đầu vào $64\\times27\\times27$, 192 filter $5\\times5$, stride 1, padding 2. Số phép tính ops là bao nhiêu? (ops = 2 × MAC)",
+  "options": [
+   "72,855,552",
+   "223,948,800",
+   "447,897,600",
+   "895,795,200"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Đầu ra $192\\times27\\times27=139{,}968$ phần tử, mỗi phần tử cần $64\\times5\\times5=1{,}600$ MAC. MAC $=223{,}948{,}800$, ops $=447{,}897{,}600$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 46
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 47
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-hard-06",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Mạng: Input $1\\times28\\times28$ → Conv(20, K=5, P=2, S=1) → ReLU → MaxPool(K=2, S=2) → Conv(50, K=5, P=2, S=1) → ReLU → MaxPool(K=2, S=2) → Flatten → Linear(2450→500) → ReLU → Linear(500→10). Tổng số tham số (gồm cả bias) là bao nhiêu?",
+  "options": [
+   "25,570",
+   "1,230,510",
+   "1,255,500",
+   "1,256,080"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Conv1: 520. Conv2: 25,050. Linear1: $2450\\times500+500=1{,}225{,}500$. Linear2: 5,010. Pooling và ReLU không có tham số. Tổng $1{,}256{,}080$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 27
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 32
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 36
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-hard-07",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "VGG16 có đầu vào $3\\times224\\times224$, hai lớp đầu là conv $3\\times3$ 64 filter. Theo cách tính trong bài tập (bỏ qua bias), tổng số tham số của hai lớp này là bao nhiêu?",
+  "options": [
+   "1,728",
+   "36,864",
+   "38,592",
+   "38,720"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Lớp 1: $(3\\times3\\times3)\\times64=1{,}728$. Lớp 2 nhận 64 kênh: $(3\\times3\\times64)\\times64=36{,}864$. Tổng $38{,}592$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 54
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-hard-08",
+  "type": "mcq",
+  "topic": "cnn-arch",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "So sánh một lớp conv $7\\times7$ với chồng 3 lớp conv $3\\times3$, khi mọi lớp đều có $C=256$ kênh và bỏ qua bias. Chồng 3 lớp có ít hơn bao nhiêu tham số?",
+  "options": [
+   "1,441,792",
+   "1,769,472",
+   "3,211,264",
+   "4,980,736"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Một lớp $7\\times7$: $49C^2=3{,}211{,}264$. Ba lớp $3\\times3$: $3\\times9C^2=1{,}769{,}472$. Chênh lệch $22C^2=1{,}441{,}792$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 53
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-hard-09",
+  "type": "mcq",
+  "topic": "cnn-arch",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Khối Inception naive: đầu vào $28\\times28\\times256$, các nhánh giữ nguyên kích thước không gian gồm conv $1\\times1$ 128 filter, conv $3\\times3$ 192 filter, conv $5\\times5$ 96 filter và max pooling (không có phép nhân). Tổng số phép nhân-cộng (MAC) là bao nhiêu?",
+  "options": [
+   "200,704",
+   "353,000,000",
+   "854,196,224",
+   "1,708,392,448"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$28\\times28\\times256\\times(128\\times1+192\\times9+96\\times25)=200{,}704\\times4{,}256=854{,}196{,}224$. Slide ghi xấp xỉ 854M và gọi là ops, ở đây con số đó là MAC.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 58
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-hard-10",
+  "type": "mcq",
+  "topic": "cnn-arch",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "AlexNet có đầu ra pool5 là $256\\times6\\times6$, sau flatten đưa vào lớp fc6 có 4096 nơ-ron. Lớp fc6 có bao nhiêu tham số (gồm cả bias)?",
+  "options": [
+   "9,216",
+   "16,781,312",
+   "37,748,736",
+   "37,752,832"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Flatten được $256\\times6\\times6=9{,}216$ chiều. Số tham số $9{,}216\\times4{,}096+4{,}096=37{,}752{,}832$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 46
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-hard-11",
+  "type": "mcq",
+  "topic": "training",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Với $x$ có shape $N\\times C\\times H\\times W$, Batch Norm và Instance Norm tính $\\mu,\\sigma$ có shape lần lượt là gì?",
+  "options": [
+   "$1\\times C\\times1\\times1$ và $N\\times C\\times1\\times1$",
+   "$N\\times C\\times1\\times1$ và $1\\times C\\times1\\times1$",
+   "$N\\times C\\times H\\times W$ cho cả hai",
+   "$1\\times1\\times H\\times W$ và $N\\times1\\times H\\times W$"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Batch Norm chuẩn hóa theo N, H, W nên $\\mu,\\sigma$ có shape $1\\times C\\times1\\times1$. Instance Norm chuẩn hóa theo H, W nên có shape $N\\times C\\times1\\times1$, không phụ thuộc minibatch.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 46
+   },
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 47
+   },
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 48
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-hard-12",
+  "type": "mcq",
+  "topic": "training",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Nếu tất cả đầu vào $x_i$ của một nơ-ron đều dương thì gradient của hàm mục tiêu theo $w$ sẽ ra sao?",
+  "options": [
+   "Mọi phần tử của gradient bằng 0, nên mạng không học được gì",
+   "Mọi phần tử của gradient cùng dấu, nên gradient chỉ hướng theo một số chiều nhất định trong không gian tìm kiếm",
+   "Các phần tử gradient luôn đan dấu xen kẽ nhau",
+   "Gradient luôn chỉ thẳng tới điểm tối ưu"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Tất cả phần tử của w cùng âm hoặc cùng dương, nên gradient chỉ hướng theo một số chiều nhất định. Đây là lý do trung bình đầu ra khác 0 của sigmoid là nhược điểm.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-hard-13",
+  "type": "mcq",
+  "topic": "training",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Lớp Batch Normalization đặt sau lớp conv có 64 kênh, với $\\gamma,\\beta$ có shape $1\\times C\\times1\\times1$. Lớp này có bao nhiêu tham số học được?",
+  "options": [
+   "0",
+   "64",
+   "128",
+   "256"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$\\gamma$ và $\\beta$ mỗi tham số có $C=64$ phần tử, tổng $2\\times64=128$. $\\mu,\\sigma$ ước lượng từ dữ liệu nên không học bằng gradient.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 41
+   },
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 46
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/training.py"
+ },
+ {
+  "id": "dl-hard-14",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Adam đầy đủ với $\\beta_1=0.9$, $\\beta_2=0.999$, learning rate $10^{-3}$. Tại $t=1$, gradient bằng 2 và cả hai moment khởi tạo bằng 0. Độ lớn bước cập nhật xấp xỉ bằng bao nhiêu?",
+  "options": [
+   "0.0005",
+   "0.001",
+   "0.002",
+   "0.00316"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "first_moment $=0.2$, second_moment $=0.004$. Sau bias correction: first_unbias $=2$, second_unbias $=4$. Bước đi $=10^{-3}\\times2/\\sqrt4=0.001$. Không có bias correction thì bước đi là 0.00316.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/training.py"
+ },
+ {
+  "id": "dl-hard-15",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "AdaGrad với learning rate 0.1, gradient luôn bằng 2, grad_squared khởi tạo bằng 0 và bỏ qua $10^{-7}$. Độ lớn bước cập nhật tại vòng lặp thứ 4 là bao nhiêu?",
+  "options": [
+   "0.025",
+   "0.05",
+   "0.1",
+   "0.2"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Sau 4 vòng lặp, grad_squared $=4\\times4=16$. Bước đi $=0.1\\times2/\\sqrt{16}=0.05$: bước đi giảm dần khi số vòng lặp tăng.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/training.py"
+ },
+ {
+  "id": "dl-hard-16",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "SGD + Momentum trên $f(x)=x^2$ với $x_0=1$, $v_0=0$, $\\rho=0.9$, $\\alpha=0.1$, theo công thức $v_{t+1}=\\rho v_t+\\nabla f(x_t)$, $x_{t+1}=x_t-\\alpha v_{t+1}$. Giá trị $x_2$ là bao nhiêu?",
+  "options": [
+   "0.28",
+   "0.46",
+   "0.64",
+   "0.8"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$v_1=2$, $x_1=0.8$. $v_2=0.9\\times2+1.6=3.4$, $x_2=0.8-0.34=0.46$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/training.py"
+ },
+ {
+  "id": "dl-hard-17",
+  "type": "mcq",
+  "topic": "regularization",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một lớp kết nối đầy đủ có 1024 nơ-ron thì có xấp xỉ bao nhiêu phương án drop khi dùng Dropout?",
+  "options": [
+   "$10^{82}$",
+   "$10^{1233}$",
+   "$10^{31}$",
+   "$10^{308}$"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Mỗi nơ-ron có 2 trạng thái nên có $2^{1024}\\approx10^{308}$ phương án. Slide nêu ví dụ 4096 nơ-ron cho $2^{4096}\\approx10^{1233}$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 43
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/training.py"
+ },
+ {
+  "id": "dl-hard-18",
+  "type": "multi",
+  "topic": "regularization",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo bảng chiến lược transfer learning, những kết hợp nào là đúng? (Chọn tất cả đáp án đúng)",
+  "options": [
+   "Rất ít dữ liệu, tập dữ liệu rất khác: finetune toàn bộ mạng",
+   "Rất ít dữ liệu, tập dữ liệu rất giống: dùng linear classifier ở lớp trên cùng",
+   "Khá nhiều dữ liệu, tập dữ liệu rất khác: finetune nhiều lớp hơn",
+   "Khá nhiều dữ liệu, tập dữ liệu rất giống: finetune một vài lớp"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Rất ít dữ liệu và tập rất khác là trường hợp khó nhất: bảng khuyên thử linear classifier từ các tầng khác nhau, không finetune toàn bộ mạng.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 62
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-hard-19",
+  "type": "mcq",
+  "topic": "regularization",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Nơ-ron $a=w_1x+w_2y$ dùng Dropout với xác suất drop 0.5 ở hai đầu vào. Với $w_1=2$, $x=3$, $w_2=4$, $y=1$, kỳ vọng $E[a]$ lúc huấn luyện là bao nhiêu?",
+  "options": [
+   "2.5",
+   "5",
+   "7.5",
+   "10"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$E[a]=\\frac14(w_1x+w_2y)+\\frac14w_1x+\\frac14w_2y+0=\\frac12(w_1x+w_2y)=\\frac12\\times10=5$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 45
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/training.py"
+ },
+ {
+  "id": "dl-hard-20",
+  "type": "multi",
+  "topic": "hw-sw",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Những phát biểu nào đúng về Precision Calibration trong TensorRT? (Chọn tất cả đáp án đúng)",
+  "options": [
+   "Tham số và activation từ FP32 được chuyển về FP16 hoặc INT8",
+   "Giúp tăng tốc suy diễn, độ chính xác bị ảnh hưởng nhưng không nhiều",
+   "Luôn làm tăng độ chính xác của mô hình",
+   "Chỉ dùng khi huấn luyện, không dùng khi triển khai mô hình"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "FP32 được chuyển về FP16 hoặc INT8 để tăng tốc suy diễn trên thiết bị triển khai; độ chính xác bị ảnh hưởng không nhiều, đây là đánh đổi cần thiết cho nhận diện real-time.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 62
+   },
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 65
+   },
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 66
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-hard-21",
+  "type": "mcq",
+  "topic": "hw-sw",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Mô hình VGGNet có 140 triệu tham số. Chuyển trọng số từ FP32 (4 bytes) sang INT8 (1 byte) thì dung lượng trọng số thay đổi thế nào? Biết 1 GB = $2^{30}$ bytes.",
+  "options": [
+   "0.52 GB → 0.26 GB",
+   "0.52 GB → 0.13 GB",
+   "0.56 GB → 0.14 GB",
+   "1.04 GB → 0.13 GB"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$140\\times10^6\\times4/2^{30}\\approx0.52$ GB; $140\\times10^6/2^{30}\\approx0.13$ GB.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 47
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 51
+   },
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 66
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/training.py"
+ },
+ {
+  "id": "dl-hard-22",
+  "type": "mcq",
+  "topic": "detection",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Hai box $A=(0,0,4,4)$ và $B=(2,2,6,6)$ theo định dạng $(x_1,y_1,x_2,y_2)$. IoU của hai box xấp xỉ bằng bao nhiêu?",
+  "options": [
+   "0.143",
+   "0.167",
+   "0.25",
+   "0.5"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Phần giao $2\\times2=4$. Phần hợp $16+16-4=28$. IoU $=4/28\\approx0.143$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 37
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/vision.py"
+ },
+ {
+  "id": "dl-hard-23",
+  "type": "mcq",
+  "topic": "detection",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "RPN trên feature map $14\\times14$ với $k=9$ anchor tại mỗi vị trí. Lớp cls cho $2k$ điểm, lớp reg cho $4k$ tọa độ. Tổng số anchor và tổng số đầu ra (cls + reg) là bao nhiêu?",
+  "options": [
+   "126 anchor; 10,584 đầu ra",
+   "196 anchor; 1,176 đầu ra",
+   "1,764 anchor; 8,820 đầu ra",
+   "1,764 anchor; 10,584 đầu ra"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Tổng số anchor $WHk=14\\times14\\times9=1{,}764$. Đầu ra $14\\times14\\times(18+36)=10{,}584$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 59
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 61
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 62
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/vision.py"
+ },
+ {
+  "id": "dl-hard-24",
+  "type": "mcq",
+  "topic": "detection",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Box đề xuất $p=(p_x,p_y,p_w,p_h)=(50,50,20,40)$, bộ hồi quy dự đoán $d=(0.5,-0.25,\\ln2,0)$. Theo công thức $\\hat g_x=p_wd_x+p_x$, $\\hat g_y=p_hd_y+p_y$, $\\hat g_w=p_w\\exp(d_w)$, $\\hat g_h=p_h\\exp(d_h)$, kết quả $(\\hat g_x,\\hat g_y,\\hat g_w,\\hat g_h)$ là gì?",
+  "options": [
+   "(10, -10, 40, 40)",
+   "(60, 40, 40, 40)",
+   "(60, 40, 34, 40)",
+   "(60, 50, 40, 40)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$\\hat g_x=20\\times0.5+50=60$, $\\hat g_y=40\\times(-0.25)+50=40$, $\\hat g_w=20\\times2=40$, $\\hat g_h=40\\times1=40$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 30
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 31
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/vision.py"
+ },
+ {
+  "id": "dl-hard-25",
+  "type": "mcq",
+  "topic": "yolo",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "YOLOv2 với ảnh $416\\times416$, 5 anchor box và 80 lớp. Đầu ra có tổng cộng bao nhiêu số thực?",
+  "options": [
+   "4,225",
+   "7,098",
+   "21,125",
+   "71,825"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Feature map $13\\times13$ (giảm 32 lần). Mỗi ô có $5\\times(4+1+80)=425$ số thực. Tổng $13\\times13\\times425=71{,}825$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 30
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/vision.py"
+ },
+ {
+  "id": "dl-hard-26",
+  "type": "mcq",
+  "topic": "yolo",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "YOLOv3 với ảnh $416\\times416$, dự đoán tại 3 scale có stride 32, 16, 8, mỗi ô 3 bounding box. Tổng số bounding box dự đoán là bao nhiêu?",
+  "options": [
+   "507",
+   "3,549",
+   "7,098",
+   "10,647"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Số ô $13^2+26^2+52^2=3{,}549$. Nhân 3 box mỗi ô được $10{,}647$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_YOLOv3.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv3.pdf",
+    "page": 20
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv3.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/vision.py"
+ },
+ {
+  "id": "dl-hard-27",
+  "type": "mcq",
+  "topic": "yolo",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "YOLOv2: $b_x=\\sigma(t_x)+c_x$, $b_w=p_we^{t_w}$. Biết $t_x=0$, $c_x=3$, $t_w=\\ln2$, $p_w=1.5$. Giá trị $b_x$ và $b_w$ là bao nhiêu?",
+  "options": [
+   "$b_x=3$, $b_w=3$",
+   "$b_x=3.5$, $b_w=1.5$",
+   "$b_x=3.5$, $b_w=3$",
+   "$b_x=4$, $b_w=2.19$"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$\\sigma(0)=0.5$ nên $b_x=3.5$; $b_w=1.5\\times e^{\\ln2}=3$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 30
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 31
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/vision.py"
+ },
+ {
+  "id": "dl-hard-28",
+  "type": "mcq",
+  "topic": "segmentation",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một mặt nạ phân đoạn có TP = 40, FP = 10, FN = 10. Hệ số Dice và IoU lần lượt là bao nhiêu?",
+  "options": [
+   "Dice = 0.5, IoU ≈ 0.667",
+   "Dice = 0.667, IoU ≈ 0.8",
+   "Dice = 0.8, IoU ≈ 0.667",
+   "Dice = 0.8, IoU ≈ 0.8"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Dice $=2TP/(2TP+FP+FN)=80/100=0.8$. IoU $=TP/(TP+FP+FN)=40/60\\approx0.667$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 38
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/vision.py"
+ },
+ {
+  "id": "dl-hard-29",
+  "type": "mcq",
+  "topic": "segmentation",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Focal Loss $\\mathrm{FL}(p_t)=-(1-p_t)^\\gamma\\log(p_t)$ với $p_t=0.9$, $\\gamma=2$ (logarit tự nhiên) xấp xỉ bằng bao nhiêu?",
+  "options": [
+   "0.00105",
+   "0.01",
+   "0.0105",
+   "0.105"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$-\\ln0.9\\approx0.105$, nhân với $(1-0.9)^2=0.01$ được khoảng $0.00105$. Mẫu dễ này bị giảm loss 100 lần so với CE.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 37
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/vision.py"
+ },
+ {
+  "id": "dl-hard-30",
+  "type": "mcq",
+  "topic": "segmentation",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Tversky Index $=\\frac{TP}{TP+\\alpha FP+\\beta FN}$, Tversky Loss = 1 - Tversky Index. Với TP = 30, FP = 10, FN = 20, $\\alpha=0.3$, $\\beta=0.7$, Tversky Loss xấp xỉ bằng bao nhiêu?",
+  "options": [
+   "0.25",
+   "0.302",
+   "0.362",
+   "0.638"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Tversky Index $=30/(30+3+14)=30/47\\approx0.638$, nên Loss $\\approx0.362$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 39
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/vision.py"
+ },
+ {
+  "id": "dl-hard-31",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong LSTM, $c_t=f_t\\odot c_{t-1}+i_t\\odot g_t$. Nếu tại một chiều của cell có $f_t=1$ và $i_t=0$ qua nhiều bước thì sao?",
+  "options": [
+   "Cell chỉ giữ nội dung mới: $c_t=g_t$",
+   "Thông tin tại chiều đó bị xóa: $c_t=0$",
+   "Cell bùng nổ theo cấp số nhân",
+   "Thông tin tại chiều đó được bảo toàn: $c_t=c_{t-1}$"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Nếu forget gate bằng 1 và input gate bằng 0 cho một chiều của cell thì thông tin của cell đó được giữ nguyên vô thời hạn.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 46
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 51
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-hard-32",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "RNN hai chiều, mỗi chiều có một ma trận $W$ riêng theo công thức $h_t=\\tanh W\\begin{pmatrix}x_t\\\\h_{t-1}\\end{pmatrix}$, với $x_t\\in\\mathbb R^{50}$, $h_t\\in\\mathbb R^{200}$. Tổng số phần tử của hai ma trận $W$ là bao nhiêu?",
+  "options": [
+   "50,000",
+   "80,000",
+   "100,000",
+   "200,000"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mỗi $W$ có kích thước $200\\times(50+200)$, tức $50{,}000$ phần tử. Hai chiều cho $100{,}000$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 19
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 59
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/rnn.py"
+ },
+ {
+  "id": "dl-hard-33",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Biết $\\frac{d}{da}\\tanh a=1-\\tanh^2a$. Nếu $\\tanh a=0.99$ (vùng bão hòa) thì đạo hàm bằng bao nhiêu?",
+  "options": [
+   "0.01",
+   "0.0199",
+   "0.99",
+   "1.98"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$1-0.99^2=0.0199$. Giá trị tanh lớn tương ứng với gradient nhỏ, góp phần gây triệt tiêu gradient.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 21
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/rnn.py"
+ },
+ {
+  "id": "dl-hard-34",
+  "type": "mcq",
+  "topic": "nlp",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Word2vec với từ điển 50,000 từ và véc-tơ 300 chiều có tổng cộng bao nhiêu tham số?",
+  "options": [
+   "600",
+   "15,000,000",
+   "30,000,000",
+   "2,500,000,000"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mỗi từ có hai véc-tơ nên có $2dV=2\\times300\\times50{,}000=30{,}000{,}000$ tham số.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 33
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/language.py"
+ },
+ {
+  "id": "dl-hard-35",
+  "type": "mcq",
+  "topic": "nlp",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Câu có 5 từ, skip-gram với cửa sổ kích thước 2 (hai từ mỗi bên). Có bao nhiêu cặp (từ trung tâm, từ ngữ cảnh)?",
+  "options": [
+   "8",
+   "10",
+   "14",
+   "20"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Số từ ngữ cảnh tại 5 vị trí lần lượt là 2, 3, 4, 3, 2, tổng bằng 14. Các từ ở đầu và cuối câu có ít ngữ cảnh hơn.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 27
+   },
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/language.py"
+ },
+ {
+  "id": "dl-hard-36",
+  "type": "mcq",
+  "topic": "nmt",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Câu dịch dài 8 từ, câu tham chiếu dài 10 từ, precision của 1-gram đến 4-gram lần lượt là 0.8, 0.6, 0.4, 0.2. Theo công thức trong bài giảng, điểm BLEU xấp xỉ bằng bao nhiêu?",
+  "options": [
+   "0.283",
+   "0.354",
+   "0.443",
+   "0.500"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$\\mathrm{BLEU}=\\min(1,8/10)\\times(0.8\\times0.6\\times0.4\\times0.2)^{1/4}=0.8\\times0.443\\approx0.354$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 34
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/language.py"
+ },
+ {
+  "id": "dl-hard-37",
+  "type": "mcq",
+  "topic": "nmt",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Attention với $s_t=(1,0)$, $h_1=(1,1)$, $h_2=(0,2)$. Đầu ra attention $a_t=\\sum_i\\alpha_i^th_i$ xấp xỉ bằng bao nhiêu?",
+  "options": [
+   "(0.269, 1.731)",
+   "(0.5, 1.5)",
+   "(0.731, 1.269)",
+   "(1, 3)"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Điểm $e^t=(1,0)$. Softmax cho $\\alpha^t\\approx(0.731,0.269)$. Vậy $a_t\\approx(0.731,\\;0.731+0.538)=(0.731,1.269)$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 70
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/language.py"
+ },
+ {
+  "id": "dl-hard-38",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong hàm `reparameterise`: `std = logvar.mul(0.5).exp_()`, $z=\\mu+\\mathrm{std}\\times\\varepsilon$. Với $\\mu=1$, logvar = 2, $\\varepsilon=0.5$ thì $z$ xấp xỉ bằng bao nhiêu?",
+  "options": [
+   "1.5",
+   "2.0",
+   "2.359",
+   "3.718"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "std $=e^{0.5\\times2}=e\\approx2.718$. $z=1+2.718\\times0.5\\approx2.359$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 27
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 34
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/generative.py"
+ },
+ {
+  "id": "dl-hard-39",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Với một mẫu có $D(x)=0.8$ và $D(G(z))=0.3$, giá trị $\\log D(x)+\\log(1-D(G(z)))$ (logarit tự nhiên) xấp xỉ bằng bao nhiêu?",
+  "options": [
+   "-1.386",
+   "-0.580",
+   "-0.223",
+   "0.580"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$\\ln0.8+\\ln0.7\\approx-0.223-0.357=-0.580$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 60
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/generative.py"
+ },
+ {
+  "id": "dl-hard-40",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Encoder của VAE trong bài giảng với d = 64: `Linear(784, d*8)` → ReLU → `Linear(d*8, d*4)` → ReLU → `Linear(d*4, d*2)`. Tổng số tham số (gồm cả bias) là bao nhiêu?",
+  "options": [
+   "401,920",
+   "565,248",
+   "566,144",
+   "1,132,288"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Ba lớp Linear 784→512→256→128 có lần lượt $401{,}920$, $131{,}328$ và $32{,}896$ tham số. Tổng $566{,}144$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 32
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/generative.py"
+ }
+]

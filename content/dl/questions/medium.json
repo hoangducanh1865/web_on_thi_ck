@@ -1,0 +1,1152 @@
+[
+ {
+  "id": "dl-med-01",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Mô hình có sai số huấn luyện thấp nhưng sai số kiểm tra cao. Biện pháp nào phù hợp?",
+  "options": [
+   "Thêm thật nhiều đặc trưng đầu vào",
+   "Giảm hệ số regularization",
+   "Thêm đặc trưng đa thức để tăng độ phức tạp",
+   "Thu thập thêm dữ liệu huấn luyện hoặc chỉ giữ các đặc trưng quan trọng"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Đây là overfitting (variance cao). Cách sửa: giảm đặc trưng, thêm dữ liệu. Thêm đặc trưng hay giảm regularization là cách sửa bias cao.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 15
+   },
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-02",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Với bộ phân loại softmax và điểm số $s$, xác suất lớp $k$ và loss của mẫu $i$ là gì?",
+  "options": [
+   "$P(Y=k|X=x_i)=\\frac{s_k}{\\sum_j s_j}$ và $L_i=\\sum_{j\\ne y_i}\\max(0,s_j-s_{y_i}+1)$",
+   "$P(Y=k|X=x_i)=\\frac{e^{s_k}}{\\sum_j e^{s_j}}$ và $L_i=-\\log P(Y=y_i|X=x_i)$",
+   "$P(Y=k|X=x_i)=\\frac{e^{s_k}}{\\sum_j e^{s_j}}$ và $L_i=\\sum_{j\\ne y_i}\\max(0,s_j-s_{y_i}+1)$",
+   "$P(Y=k|X=x_i)=s_k$ và $L_i=(s_k-y_i)^2$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Softmax biến điểm số thành xác suất bằng exp rồi chuẩn hóa; loss là âm log của xác suất lớp đúng. Biểu thức max(0, ...) là multiclass SVM loss.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 26
+   },
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 29
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-03",
+  "type": "mcq",
+  "topic": "nn-basics",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Định lý xấp xỉ tổng quát phát biểu điều gì?",
+  "options": [
+   "Mọi mạng nơ-ron đều tìm được trọng số tối ưu toàn cục bằng gradient descent",
+   "Mạng nơ-ron chỉ xấp xỉ được các hàm tuyến tính",
+   "Mạng phải có ít nhất 100 lớp mới xấp xỉ được hàm liên tục",
+   "Mạng nơ-ron từ hai lớp trở lên với số nơ-ron đủ lớn có thể xấp xỉ bất kỳ hàm liên tục nào với độ chính xác tùy ý"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Với hàm liên tục bất kỳ, nếu mạng 2 lớp có đủ nơ-ron ẩn thì tồn tại bộ trọng số xấp xỉ hàm đó. Định lý nói về sự tồn tại, không nói về việc tìm trọng số.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 24
+   },
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 40
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-04",
+  "type": "mcq",
+  "topic": "nn-basics",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Mạng một lớp ẩn đã là hàm xấp xỉ tổng quát. Vậy vì sao vẫn cần mạng nhiều lớp?",
+  "options": [
+   "Mạng nông có thể cần số nơ-ron cao gấp lũy thừa lần so với mạng nhiều tầng để biểu diễn cùng một hàm",
+   "Mạng một lớp ẩn không huấn luyện được bằng gradient descent",
+   "Mạng nhiều lớp không cần lan truyền ngược",
+   "Mạng nhiều lớp không cần hàm kích hoạt"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Muốn giảm độ sâu thì nhiều trường hợp phải tăng chiều rộng lên lũy thừa lần; mạng nhiều lớp cần ít nơ-ron hơn nhiều so với mạng nông.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 41
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-05",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Chiều sâu của một filter trong lớp tích chập bằng gì?",
+  "options": [
+   "Chiều sâu của khối dữ liệu đầu vào",
+   "Số filter của lớp đó",
+   "Giá trị stride",
+   "Luôn bằng 1"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Chiều sâu của nơ-ron tích chập bằng chiều sâu của khối dữ liệu đầu vào; chẳng hạn filter 1×1 trên 64 kênh có kích thước 1×1×64.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 11
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 26
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-06",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đầu vào $3\\times128\\times128$ đi qua lớp tích chập 16 filter với $K=4$, $S=2$, $P=1$. Đầu ra có kích thước bao nhiêu?",
+  "options": [
+   "$3\\times64\\times64$",
+   "$16\\times128\\times128$",
+   "$16\\times64\\times64$",
+   "$16\\times63\\times63$"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$H'=(128-4+2)/2+1=64$; số kênh đầu ra bằng số filter là 16.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-med-07",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Khối $16\\times64\\times64$ đi qua lớp tích chập 32 filter $3\\times3$, có bias. Số tham số học được là bao nhiêu?",
+  "options": [
+   "320",
+   "4,608",
+   "4,640",
+   "9,280"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mỗi filter có $16\\times3\\times3=144$ trọng số và 1 bias. Tổng $32\\times145=4{,}640$. Số tham số không phụ thuộc $H$, $W$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-med-08",
+  "type": "mcq",
+  "topic": "cnn-arch",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Mạng 56 lớp cho sai số cao hơn mạng nông hơn trên cả tập huấn luyện lẫn tập test. Theo ResNet, nguyên nhân là gì?",
+  "options": [
+   "Filter quá nhỏ nên không nhìn được toàn ảnh",
+   "Hiện tượng suy biến: mạng rất sâu khó tối ưu hơn, không phải do overfitting",
+   "Overfitting vì mạng có quá nhiều tham số",
+   "Dữ liệu test bị gán nhãn sai"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Mạng 56 lớp kém hơn cả trên tập huấn luyện nên không phải overfitting. Giả thiết của ResNet: mạng rất sâu khó tối ưu hơn.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 64
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 65
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-09",
+  "type": "mcq",
+  "topic": "cnn-arch",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao VGGNet dùng chồng các lớp conv $3\\times3$ thay vì một filter lớn?",
+  "options": [
+   "Vì filter $3\\times3$ làm tăng kích thước không gian của ảnh",
+   "Chồng 3 lớp $3\\times3$ có nhiều tham số hơn nên học tốt hơn một lớp $7\\times7$",
+   "Vì một lớp $7\\times7$ không huấn luyện được bằng lan truyền ngược",
+   "Chồng 3 lớp $3\\times3$ thu nhận thông tin như một lớp $7\\times7$ nhưng sâu hơn, nhiều phi tuyến hơn và ít tham số hơn"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Chồng 3 lớp $3\\times3$ (stride 1) có cùng hiệu quả thu nhận thông tin như một lớp $7\\times7$, nhưng sâu hơn, nhiều lớp phi tuyến hơn và ít tham số hơn: $3\\cdot3^2C^2$ so với $7^2C^2$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 53
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-10",
+  "type": "mcq",
+  "topic": "cnn-arch",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vai trò của lớp conv $1\\times1$ (bottleneck) trong khối Inception là gì?",
+  "options": [
+   "Tăng gấp đôi số kênh trước khi đưa vào conv $5\\times5$",
+   "Giảm chiều sâu khối dữ liệu để giảm khối lượng tính toán",
+   "Thay thế hoàn toàn hàm kích hoạt",
+   "Tăng kích thước không gian $H$, $W$ của khối dữ liệu"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Giải pháp cho khối Inception tính toán nặng là lớp nút cổ chai dùng conv 1×1 để giảm chiều sâu khối dữ liệu.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 58
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 59
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 60
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-11",
+  "type": "mcq",
+  "topic": "training",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hiện tượng ReLU chết (dying ReLU) là gì và thường hạn chế bằng cách nào?",
+  "options": [
+   "ReLU chạy chậm do tính exp(); thường thay bằng sigmoid",
+   "ReLU văng ra khỏi tập dữ liệu nên không còn được cập nhật trọng số; thường khởi tạo bias dương bé và cẩn thận với tốc độ học",
+   "ReLU bão hòa ở vùng dương; thường thêm Dropout",
+   "Đầu ra ReLU luôn bằng 1 nên gradient bùng nổ; thường tăng tốc độ học"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "ReLU bị văng ra khỏi tập dữ liệu dẫn tới không bao giờ được cập nhật trọng số nữa. Thường khởi tạo bias dương bé (ví dụ 0.01) và cẩn thận với tốc độ học.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 18
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-12",
+  "type": "mcq",
+  "topic": "training",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Khởi tạo Xavier đặt phương sai của trọng số bằng bao nhiêu?",
+  "options": [
+   "$\\mathrm{var}(w_i)=N_{in}+N_{out}$",
+   "$\\mathrm{var}(w_i)=0$",
+   "$\\mathrm{var}(w_i)=2/(N_{in}+N_{out})$",
+   "$\\mathrm{var}(w_i)=2/N_{in}$"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Chiều tiến cho $1/N_{in}$, chiều ngược cho $1/N_{out}$; lấy trung bình được $2/(N_{in}+N_{out})$. Biểu thức $2/N_{in}$ là của He/MSRA, tính đến ReLU.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 33
+   },
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 36
+   },
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 37
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-13",
+  "type": "mcq",
+  "topic": "training",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Layer Normalization khác Batch Normalization ở điểm nào?",
+  "options": [
+   "Chuẩn hóa theo chiều batch thay vì theo các đặc trưng",
+   "Chia các kênh thành $G$ nhóm rồi chuẩn hóa từng nhóm",
+   "Chuẩn hóa theo các đặc trưng thay vì theo chiều batch",
+   "Chỉ dùng khi suy diễn, không dùng khi huấn luyện"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Layer normalization chuẩn hóa đầu vào theo các đặc trưng thay vì theo chiều batch như batch normalization. Chia kênh thành nhóm là Group Normalization.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 45
+   },
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 49
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-14",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hàm mục tiêu thay đổi nhanh theo một chiều và chậm theo chiều khác (condition number lớn). SGD sẽ hoạt động thế nào?",
+  "options": [
+   "Hội tụ ngay sau một bước",
+   "Hướng gradient luôn chỉ thẳng tới điểm cực tiểu",
+   "Dừng ngay vì gradient bằng 0",
+   "Hội tụ rất chậm, nhảy từ bên này qua bên kia bề mặt hàm mục tiêu"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Với hàm này, hướng gradient không trùng với hướng tới cực tiểu nên thuật toán hội tụ rất chậm và nhảy qua lại.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-15",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "RMSProp cải tiến AdaGrad bằng cách nào?",
+  "options": [
+   "Tính thêm nghịch đảo ma trận Hessian",
+   "Cộng thêm vận tốc Nesterov vào gradient",
+   "Bỏ hẳn bước chia cho căn bậc hai của grad_squared",
+   "Thay tổng tích lũy bình phương gradient bằng trung bình có hệ số decay_rate, nên bước đi không nhỏ dần về 0"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "AdaGrad cộng dồn `grad_squared += dx * dx` nên bước đi giảm dần. RMSProp dùng `grad_squared = decay_rate * grad_squared + (1 - decay_rate) * dx * dx`.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 21
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-16",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao tối ưu bậc hai theo ma trận Hessian không tốt cho học sâu?",
+  "options": [
+   "Vì đạo hàm bậc hai của mọi hàm đều bằng 0",
+   "Vì không dùng được với dữ liệu ảnh",
+   "Độ phức tạp tính nghịch đảo ma trận Hessian là $O(n^3)$",
+   "Vì khai triển Taylor không áp dụng được cho hàm nhiều biến"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Tối ưu bậc hai dựa trên khai triển Taylor và ma trận Hessian, nhưng không tốt cho học sâu do độ phức tạp tính nghịch đảo là $O(n^3)$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 28
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 29
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-17",
+  "type": "multi",
+  "topic": "regularization",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Những tác dụng nào của Dropout được nêu trong bài giảng? (Chọn tất cả đáp án đúng)",
+  "options": [
+   "Giảm số tham số của mạng sau khi huấn luyện xong",
+   "Ép mạng học biểu diễn dư thừa",
+   "Có thể diễn giải như huấn luyện đồng thời nhiều mô hình khác nhau",
+   "Làm đầu ra của mạng tất định khi huấn luyện"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Dropout ép mạng học biểu diễn dư thừa, mỗi kiểu drop tương ứng một mô hình. Ngược lại, Dropout làm kết quả đầu ra ngẫu nhiên và không xóa tham số.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 42
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 43
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 44
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-18",
+  "type": "mcq",
+  "topic": "regularization",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Lúc suy diễn, mạng có Dropout được xử lý như thế nào?",
+  "options": [
+   "Tắt toàn bộ các lớp kết nối đầy đủ",
+   "Tất cả nơ-ron đều hoạt động và đầu ra được scale theo keeping rate để bằng kỳ vọng đầu ra khi huấn luyện",
+   "Vẫn drop ngẫu nhiên 50% nơ-ron như khi huấn luyện",
+   "Chỉ giữ lại các nơ-ron đã bị drop nhiều nhất"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Lúc suy diễn tất cả nơ-ron đều hoạt động, vì vậy phải scale đầu ra: đầu ra khi suy diễn bằng kỳ vọng đầu ra khi huấn luyện, tức nhân với keeping rate.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 46
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-19",
+  "type": "mcq",
+  "topic": "regularization",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao random search thường hiệu quả hơn grid search khi chọn siêu tham số?",
+  "options": [
+   "Grid search không chạy được với hơn một siêu tham số",
+   "Random search không cần tập validation",
+   "Random search luôn tìm được giá trị tối ưu toàn cục",
+   "Với cùng số lần thử, random search thử được nhiều giá trị khác nhau của tham số quan trọng"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Hình so sánh cho thấy với grid layout, tham số quan trọng chỉ được thử vài giá trị lặp lại; với random layout, mỗi lần thử là một giá trị khác.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 56
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-20",
+  "type": "mcq",
+  "topic": "hw-sw",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "So sánh đồ thị tính toán tĩnh và động, phát biểu nào đúng?",
+  "options": [
+   "PyTorch chỉ hỗ trợ đồ thị tĩnh, còn TensorFlow 2.0 không chạy được chế độ eager",
+   "Đồ thị tĩnh có thể được framework tối ưu trước khi chạy và chạy lại mà không cần code xây dựng đồ thị; đồ thị động được xây dựng đan xen với tính toán",
+   "Đồ thị động được xây xong một lần rồi dùng cho mọi bước lặp; đồ thị tĩnh xây lại ở mỗi bước lặp",
+   "Đồ thị tĩnh luôn cần code xây dựng đồ thị mỗi lần chạy"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Với đồ thị tĩnh, framework có thể tối ưu đồ thị trước khi chạy, và dùng tiếp mà không cần code xây dựng. Với đồ thị động, xây dựng và tính toán đan xen nên luôn cần code.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 53
+   },
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 54
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-21",
+  "type": "mcq",
+  "topic": "hw-sw",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong TensorFlow 2.0, @tf.function dùng để làm gì?",
+  "options": [
+   "Tải mô hình huấn luyện sẵn",
+   "Bật chế độ Eager Execution",
+   "Biên dịch đồ thị tính toán tĩnh, thường nhanh hơn đồ thị động",
+   "Tính gradient bằng tape.gradient()"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "@tf.function để biên dịch đồ thị tính toán tĩnh, đồ thị tĩnh thường nhanh hơn đồ thị động. Chế độ Eager là môi trường thực thi ngay tức thời.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 38
+   },
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 44
+   },
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 50
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-22",
+  "type": "mcq",
+  "topic": "detection",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Non-Maximum Suppression (NMS) thực hiện như thế nào?",
+  "options": [
+   "Loại các box có điểm thấp; lặp lại: chọn box điểm cao nhất rồi bỏ các box còn lại có IoU cao (ví dụ trên 0.5) với box đã chọn",
+   "Tính trung bình tọa độ tất cả các box trong ảnh",
+   "Chọn ngẫu nhiên một box cho mỗi lớp",
+   "Giữ lại tất cả các box có IoU cao với nhau để tăng độ tin cậy"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "NMS tránh phát hiện lặp cùng một đối tượng: sắp xếp theo confidence, bỏ box điểm thấp, chọn tham lam box điểm cao nhất, bỏ các box có IoU cao với box đó.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 34
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 36
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-23",
+  "type": "mcq",
+  "topic": "detection",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Fast R-CNN cải tiến R-CNN chủ yếu ở điểm nào?",
+  "options": [
+   "Crop thông tin ở đầu ra của CNN thay vì crop vùng trên ảnh gốc, nhờ đó dùng chung tính toán CNN",
+   "Chia ảnh thành lưới S×S và dự đoán trực tiếp",
+   "Bỏ hoàn toàn nhánh hồi quy tọa độ box",
+   "Dùng mạng RPN thay cho selective search"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Fast R-CNN đẩy các vùng qua CNN cùng một lúc và crop ở lớp đầu ra của CNN. Thay selective search bằng RPN là Faster R-CNN.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 42
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 45
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 52
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-24",
+  "type": "mcq",
+  "topic": "detection",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Faster R-CNN được huấn luyện đồng thời với 4 loss nào?",
+  "options": [
+   "RPN phân loại có/không có đối tượng, RPN hồi quy tọa độ box, điểm phân loại lớp cuối, tọa độ box cuối",
+   "Objectness, Dice, Focal, Tversky",
+   "Hai loss phân loại ảnh và hai loss phân đoạn ảnh",
+   "Reconstruction, KL, generator, discriminator"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Jointly train with 4 losses: RPN classify object/not object, RPN regress box coordinates, final classification score, final box coordinates.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 52
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-25",
+  "type": "mcq",
+  "topic": "yolo",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đâu KHÔNG phải cải tiến của YOLOv2 so với YOLOv1?",
+  "options": [
+   "Thêm Batch Normalization vào mô hình",
+   "Thêm 2 lớp fully-connected ở cuối mô hình",
+   "Tận dụng ý tưởng anchor box từ Faster R-CNN",
+   "Dùng K-Means để chọn kích thước anchor box"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "YOLOv2 bỏ các lớp fully-connected ở cuối, giúp tăng tốc độ tính toán và input động hơn. Anchor box, BatchNorm, K-Means đều là cải tiến của YOLOv2.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-26",
+  "type": "mcq",
+  "topic": "yolo",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Khi phân cụm anchor box trong YOLOv2, khoảng cách được định nghĩa như thế nào?",
+  "options": [
+   "$d(\\mathrm{box},\\mathrm{centroid})=1-\\mathrm{IOU}(\\mathrm{box},\\mathrm{centroid})$",
+   "$d(\\mathrm{box},\\mathrm{centroid})=1+\\mathrm{IOU}(\\mathrm{box},\\mathrm{centroid})$",
+   "$d(\\mathrm{box},\\mathrm{centroid})=\\mathrm{IOU}(\\mathrm{box},\\mathrm{centroid})$",
+   "Khoảng cách Euclid giữa hai tâm box"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Ta muốn anchor có IOU tốt so với bounding box. IOU càng lớn thì khoảng cách càng nhỏ, nên dùng $d=1-\\mathrm{IOU}$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 19
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-27",
+  "type": "mcq",
+  "topic": "yolo",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao YOLOv3 dùng independent logistic classifiers thay cho softmax?",
+  "options": [
+   "Softmax chỉ dùng được cho ảnh xám",
+   "Softmax giả định mỗi box chỉ có một lớp, sẽ thất bại với nhãn chồng lấp như Women và Person",
+   "Softmax không tính được đạo hàm",
+   "Logistic classifier không cần hàm mất mát"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Mỗi box dự đoán lớp theo Multi-label Classification. Trên tập có overlapping labels, softmax giả định mỗi box chỉ có một lớp nên fail; huấn luyện dùng Binary Cross-Entropy.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_YOLOv3.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv3.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-28",
+  "type": "mcq",
+  "topic": "segmentation",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Mục đích của nhân tử $(1-\\hat p)^\\gamma$ trong Focal Loss là gì?",
+  "options": [
+   "Thay thế hoàn toàn nhãn của mẫu",
+   "Tăng trọng số cho các mẫu dễ dự báo",
+   "Hạn chế ảnh hưởng của các mẫu dễ dự báo lên loss để mạng tập trung vào mẫu khó",
+   "Biến loss thành hàm tuyến tính"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mẫu dễ thường có $\\hat p$ cao nên $(1-\\hat p)^\\gamma$ nhỏ, làm giảm loss; mẫu khó có $\\hat p$ thấp nên bị phạt nặng hơn. Focal loss giải quyết mất cân bằng giữa lớp nền và lớp đối tượng.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 36
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-29",
+  "type": "mcq",
+  "topic": "segmentation",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong Weighted Cross Entropy, muốn giảm số lượng false negatives thì chọn $\\beta$ thế nào?",
+  "options": [
+   "$\\beta<1$",
+   "$\\beta=0$",
+   "$\\beta>1$",
+   "$\\beta=1$"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$\\beta$ điều chỉnh false negatives và false positives: muốn giảm false negatives thì $\\beta>1$, muốn giảm false positives thì $\\beta<1$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 35
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-30",
+  "type": "mcq",
+  "topic": "segmentation",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao mạng phân đoạn tích chập hoàn toàn dùng các lớp giảm rồi tăng độ phân giải?",
+  "options": [
+   "Vì lớp tích chập không chạy được trên ảnh lớn",
+   "Vì đầu ra phân đoạn cần có độ phân giải thấp hơn ảnh gốc",
+   "Để bỏ các lớp tích chập ở giữa mạng",
+   "Tích chập trên các lớp có độ phân giải cao đòi hỏi nhiều chi phí tính toán"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Mạng gồm toàn lớp tích chập giữ nguyên độ phân giải rất tốn kém, nên thiết kế downsampling rồi upsampling để phân lớp đồng thời mọi điểm ảnh.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 14
+   },
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 15
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-31",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo phân tích lan truyền ngược, gradient của RNN thông thường triệt tiêu khi nào?",
+  "options": [
+   "Khi giá trị riêng lớn nhất của $W_h$ nhỏ hơn 1",
+   "Khi giá trị riêng lớn nhất của $W_h$ lớn hơn 10",
+   "Khi dùng one-hot cho đầu vào",
+   "Khi chuỗi đầu vào chỉ có một phần tử"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$\\partial e/\\partial h_{t-1}$ chứa $W_h^T$ nhân lặp lại qua các bước, nên gradient sẽ triệt tiêu nếu giá trị riêng lớn nhất của $W_h$ nhỏ hơn 1.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 28
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 29
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-32",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao LSTM ít bị triệt tiêu gradient hơn RNN thông thường?",
+  "options": [
+   "LSTM chỉ xử lý chuỗi ngắn",
+   "Luồng gradient từ $c_t$ tới $c_{t-1}$ chỉ đi qua phép cộng và nhân từng phần tử, không đi qua phép nhân ma trận và hàm tanh",
+   "LSTM dùng ít tham số hơn RNN",
+   "LSTM không dùng lan truyền ngược"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Theo lan truyền ngược LSTM, gradient từ c_t tới c_{t-1} chỉ qua phép cộng và nhân từng phần tử; nhờ đó thực tế giữ được khoảng 100 bước thay vì khoảng 7.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 51
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 52
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-33",
+  "type": "multi",
+  "topic": "rnn",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "So với LSTM, GRU có đặc điểm nào? (Chọn tất cả đáp án đúng)",
+  "options": [
+   "Không dùng cell state riêng biệt, ghép chung với hidden state",
+   "Kết hợp cổng forget và output thành cổng update",
+   "Có 3 cổng: input, forget, output",
+   "Không có cổng nào"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "GRU không dùng cell state riêng biệt, kết hợp cổng forget và output thành cổng update, và có thêm cổng reset.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 53
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 57
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-34",
+  "type": "mcq",
+  "topic": "nlp",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Lũy thừa 3/4 trong phân bố lấy mẫu âm $P(w)=U(w)^{3/4}/Z$ có tác dụng gì?",
+  "options": [
+   "Làm các từ ít gặp được lấy mẫu nhiều hơn",
+   "Biến phân bố thành phân bố đều",
+   "Loại bỏ hoàn toàn các từ phổ biến",
+   "Làm các từ phổ biến được lấy mẫu nhiều hơn nữa"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The power makes less frequent words be sampled more often.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 44
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-35",
+  "type": "multi",
+  "topic": "nlp",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Những đặc điểm nào đúng với GloVe? (Chọn tất cả đáp án đúng)",
+  "options": [
+   "Kết hợp word2vec và ma trận đồng xuất hiện",
+   "Huấn luyện nhanh, có thể mở rộng cho corpus lớn",
+   "Hiệu năng tốt ngay cả với corpus nhỏ và véc-tơ bé",
+   "Chỉ dựa vào thông tin ngữ cảnh cục bộ"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "GloVe không chỉ dựa vào thống kê cục bộ mà kết hợp thống kê toàn cục về đồng xuất hiện để thu được véc-tơ từ.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 61
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-36",
+  "type": "mcq",
+  "topic": "nmt",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Nút thắt cổ chai của mô hình seq2seq là gì?",
+  "options": [
+   "Encoder phải sinh câu đích trước decoder",
+   "Bộ từ vựng phải có đúng $V^T$ từ",
+   "Một véc-tơ mã hóa duy nhất phải chứa toàn bộ thông tin của câu nguồn",
+   "Decoder không dùng được RNN"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Trạng thái mã hóa cuối của encoder phải nắm bắt tất cả thông tin về câu nguồn, tạo ra information bottleneck; hiệu năng giảm với câu dài.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 54
+   },
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 55
+   },
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 56
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-37",
+  "type": "mcq",
+  "topic": "nmt",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao cần chuẩn hóa điểm theo chiều dài khi chọn giả thuyết cuối cùng trong beam search?",
+  "options": [
+   "Vì giả thuyết càng dài điểm càng cao",
+   "Để loại bỏ token END khỏi câu",
+   "Vì mỗi giả thuyết có một bộ từ vựng khác nhau",
+   "Vì điểm là tổng log xác suất nên giả thuyết càng dài điểm càng thấp"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Mỗi số hạng log xác suất đều âm, nên giả thuyết càng dài điểm càng thấp. Phương án: chuẩn hóa $\\frac1t\\sum_{i=1}^t\\log P_{LM}(y_i|y_1,\\dots,y_{i-1},x)$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 37
+   },
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 51
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-38",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Với giả định trạng thái ẩn có phân phối Gaussian, đầu ra của Encoder trong VAE là gì?",
+  "options": [
+   "Hai véc-tơ mô tả trung bình và phương sai của phân bố trạng thái ẩn",
+   "Xác suất ảnh là thật hay giả",
+   "Một nhãn phân loại cho mỗi ảnh",
+   "Ảnh khôi phục đầy đủ"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Đầu ra của Encoder là hai véc-tơ mô tả trung bình và phương sai của phân bố trạng thái ẩn; Decoder lấy mẫu từ trạng thái ẩn rồi giải mã.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-39",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Conditional GAN như pix2pix khác GAN không điều kiện ở điểm nào?",
+  "options": [
+   "Chỉ discriminator được thấy dữ liệu thật",
+   "Cả generator và discriminator đều quan sát thông tin điều kiện, ví dụ edge map đầu vào",
+   "Generator được huấn luyện bằng reconstruction loss và KL",
+   "Không cần discriminator"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Unlike an unconditional GAN, both the generator and discriminator observe the input edge map.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 63
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 64
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-med-40",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao code VAE trong bài giảng dùng log của phương sai (logvar) trong hàm reparameterise?",
+  "options": [
+   "Để giảm số chiều không gian ẩn",
+   "Để bỏ qua bước lấy mẫu khi huấn luyện",
+   "Để loại bỏ thành phần KL",
+   "Để quá trình training ổn định hơn"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Trong hàm reparameterise ta sử dụng log của variance để quá trình training ổn định hơn.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 34
+   }
+  ],
+  "confidence": "high"
+ }
+]

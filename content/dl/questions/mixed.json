@@ -1,0 +1,1138 @@
+[
+ {
+  "id": "dl-mix-01",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Thành phần $\\lambda R(W)$ trong hàm mục tiêu có vai trò gì?",
+  "options": [
+   "Chuẩn hóa ảnh đầu vào",
+   "Xác định kích thước minibatch",
+   "Làm cho dự đoán của mô hình khớp dữ liệu huấn luyện",
+   "Hiệu chỉnh: ngăn mô hình khớp quá tốt trên dữ liệu huấn luyện"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Data loss khiến dự đoán khớp dữ liệu huấn luyện; regularization ngăn mô hình khớp quá tốt trên dữ liệu huấn luyện.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-02",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Biểu thức nào là hiệu chỉnh Elastic net?",
+  "options": [
+   "$R(W)=\\max_{k,l}|W_{k,l}|$",
+   "$R(W)=\\sum_k\\sum_l\\beta W_{k,l}^2+|W_{k,l}|$",
+   "$R(W)=\\sum_k\\sum_l|W_{k,l}|$",
+   "$R(W)=\\sum_k\\sum_lW_{k,l}^2$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Elastic net là L1 + L2. Hai biểu thức tổng bình phương và tổng trị tuyệt đối lần lượt là L2 và L1 regularization.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 28
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 39
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-03",
+  "type": "mcq",
+  "topic": "nn-basics",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Perceptron mềm (logistic) khác perceptron ở điểm nào?",
+  "options": [
+   "Chỉ dùng được cho dữ liệu ảnh",
+   "Dùng hàm khả vi như sigmoid thay cho hàm xung",
+   "Không có trọng số",
+   "Không có đầu vào bias"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Perceptron mềm dùng một hàm khả vi thay cho hàm xung; sigmoid được dùng để xấp xỉ hàm xung.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-04",
+  "type": "mcq",
+  "topic": "nn-basics",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo giải thuật lan truyền ngược, đạo hàm $\\partial C/\\partial w_{jk}^l$ được tính như thế nào?",
+  "options": [
+   "Lấy trung bình các trọng số của lớp sau",
+   "Tích theo tất cả các đường đi của tổng các đạo hàm riêng",
+   "Tổng theo tất cả các đường đi từ trọng số tới hàm mục tiêu, mỗi số hạng là tích các đạo hàm riêng dọc đường đi",
+   "Chỉ lấy đạo hàm theo đường đi dài nhất"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Sự thay đổi lan từ trọng số tới C theo nhiều đường đi. Mỗi đường đi cho một tích các đạo hàm riêng, và ta lấy tổng theo tất cả các đường đi.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 55
+   },
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 56
+   },
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 57
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-05",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Ma trận trọng số của một lớp tích chập có shape nào?",
+  "options": [
+   "$C_{out}\\times C_{in}\\times K_H\\times K_W$",
+   "$C_{in}\\times H\\times W$",
+   "$C_{out}\\times H'\\times W'$",
+   "$K_H\\times K_W$"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Weight matrix có shape $C_{out}\\times C_{in}\\times K_H\\times K_W$, tức $C_{out}$ filter kích thước $C_{in}\\times K_H\\times K_W$; bias vector có $C_{out}$ phần tử.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-06",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ảnh $28\\times28$ đi qua hai lớp max pooling $K=2$, $S=2$ liên tiếp. Kích thước không gian còn lại là bao nhiêu?",
+  "options": [
+   "$4\\times4$",
+   "$7\\times7$",
+   "$9\\times9$",
+   "$14\\times14$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Mỗi lớp giảm một nửa: $28\\to14\\to7$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 32
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 36
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-mix-07",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Đầu ra lớp conv2 của AlexNet có kích thước $192\\times27\\times27$. Mỗi phần tử là số thực 32-bit (4 bytes). Bộ nhớ của khối này là bao nhiêu? (1 KB = 1024 bytes)",
+  "options": [
+   "139.97 KB",
+   "546.75 KB",
+   "784 KB",
+   "1,640.25 KB"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$192\\times27\\times27=139{,}968$ phần tử, nhân 4 bytes được $559{,}872$ bytes, chia 1024 được $546.75$ KB.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 46
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 47
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-mix-08",
+  "type": "mcq",
+  "topic": "cnn-arch",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Tại ILSVRC 2014, VGGNet và GoogLeNet đạt kết quả nào ở tác vụ phân loại?",
+  "options": [
+   "GoogLeNet vô địch, VGGNet á quân",
+   "AlexNet vô địch, GoogLeNet á quân",
+   "ResNet vô địch, VGGNet á quân",
+   "VGGNet vô địch, GoogLeNet á quân"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "GoogLeNet vô địch ILSVRC'14 với 6.7% top-5 error; VGGNet á quân với 7.3%.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 51
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 52
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 56
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 57
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-09",
+  "type": "mcq",
+  "topic": "cnn-arch",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Phát biểu nào đúng về kiến trúc ResNet đầy đủ?",
+  "options": [
+   "Có nhiều lớp FC lớn ở cuối giống VGGNet",
+   "Không dùng kết nối phần dư ở các mạng sâu hơn 50 lớp",
+   "Mỗi khối phần dư gồm một lớp conv 11×11 và hai lớp FC",
+   "Chồng các khối phần dư, mỗi khối có hai lớp conv $3\\times3$; định kỳ tăng gấp đôi số filter và giảm độ phân giải bằng conv stride 2"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "ResNet chồng các khối phần dư, định kỳ tăng gấp đôi số filter, giảm độ phân giải bằng stride 2 và chỉ có lớp FC 1000 ở cuối. ResNet-50+ dùng lớp bottleneck để tăng hiệu quả.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 67
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 68
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-10",
+  "type": "mcq",
+  "topic": "cnn-arch",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong VGG16, lớp FC đầu tiên nhận đầu vào $7\\times7\\times512$ và có 4096 nơ-ron. Theo cách tính trong bài tập (bỏ qua bias), lớp này có bao nhiêu tham số?",
+  "options": [
+   "25,088",
+   "16,777,216",
+   "102,760,448",
+   "102,764,544"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Đầu vào có $7\\times7\\times512=25{,}088$ chiều. Số tham số $25{,}088\\times4{,}096=102{,}760{,}448$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 54
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-mix-11",
+  "type": "mcq",
+  "topic": "training",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hàm kích hoạt nào không bão hòa, không chết nhưng gấp đôi số tham số mỗi nơ-ron?",
+  "options": [
+   "Maxout",
+   "ReLU",
+   "tanh",
+   "Sigmoid"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Maxout tổng quát hóa ReLU và Leaky ReLU, tính toán tuyến tính, không bão hòa, không chết nhưng gấp đôi số tham số mỗi nơ-ron.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-12",
+  "type": "mcq",
+  "topic": "training",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Group Normalization có ưu điểm gì so với Batch Normalization?",
+  "options": [
+   "Tính toán không phụ thuộc batch size, độ chính xác ổn định hơn BN trên dải batch size rộng",
+   "Chỉ hoạt động khi batch size rất lớn",
+   "Không cần tính thống kê nào",
+   "Luôn dùng đúng một nhóm cho mọi kênh"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "GN chia các kênh thành nhóm và tính thống kê bậc nhất trong từng nhóm; G là siêu tham số, C/G là số kênh mỗi nhóm.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 49
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-13",
+  "type": "mcq",
+  "topic": "training",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Với dữ liệu ảnh, phát biểu nào đúng về tiền xử lý dữ liệu?",
+  "options": [
+   "Luôn bắt buộc dùng whitening cho ảnh",
+   "Không bao giờ được chuẩn hóa ảnh",
+   "Biến đổi về kỳ vọng 0 bằng cách trừ mẫu trung bình; thường ít sử dụng PCA hoặc whitening",
+   "Cộng thêm mẫu trung bình vào mọi ảnh"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Tiền xử lý: trừ tất cả mẫu dữ liệu cho mẫu trung bình, biến đổi về độ lệch chuẩn đơn vị. Với ảnh như CIFAR10 thường ít sử dụng PCA hoặc whitening.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 21
+   },
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-14",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Nesterov Momentum khác SGD + Momentum ở điểm nào?",
+  "options": [
+   "Chia gradient cho căn bậc hai tích lũy bình phương gradient",
+   "Dùng ma trận Hessian để cập nhật",
+   "Tính gradient tại điểm nhìn trước $x_t+\\rho v_t$ thay vì tại $x_t$",
+   "Không dùng đại lượng vận tốc"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$v_{t+1}=\\rho v_t-\\alpha\\nabla f(x_t+\\rho v_t)$. Bước nhìn trước giúp phản ứng nhanh hơn với thay đổi của gradient.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 17
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-15",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trong thực tế nên lựa chọn thuật toán tối ưu như thế nào?",
+  "options": [
+   "Adam là lựa chọn mặc định tốt; SGD + Momentum thường tốt hơn nhưng cần tinh chỉnh tốc độ học",
+   "Chỉ dùng SGD không có momentum vì luôn tốt nhất",
+   "Luôn dùng phương pháp Newton",
+   "Không cần thuật toán tối ưu nếu mạng đủ sâu"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Adam là lựa chọn mặc định tốt trong nhiều trường hợp; SGD + Momentum thường tốt hơn Adam nhưng cần tinh chỉnh tốc độ học và lên chiến lược thay đổi tốc độ học.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 30
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-16",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Giảm tốc độ học theo cosin $\\alpha_t=\\frac12\\alpha_0(1+\\cos(t\\pi/T))$ với $\\alpha_0=0.1$, $T=100$. Tốc độ học tại epoch $t=25$ xấp xỉ bằng bao nhiêu?",
+  "options": [
+   "0.02",
+   "0.05",
+   "0.075",
+   "0.0854"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$\\cos(\\pi/4)\\approx0.7071$, nên $\\alpha_{25}=0.05\\times1.7071\\approx0.0854$. Giảm tuyến tính sẽ cho 0.075.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 34
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 35
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/training.py"
+ },
+ {
+  "id": "dl-mix-17",
+  "type": "mcq",
+  "topic": "regularization",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "L2 regularization còn được gọi là gì?",
+  "options": [
+   "Early stopping",
+   "Dropout",
+   "Weight decay",
+   "Elastic net"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "L2 regularization $R(W)=\\sum_k\\sum_lW_{k,l}^2$ còn gọi là weight decay.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 39
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-18",
+  "type": "mcq",
+  "topic": "regularization",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Snapshot ensemble khác ensemble thông thường ở điểm nào?",
+  "options": [
+   "Chỉ kết hợp kết quả ở tập huấn luyện",
+   "Dùng nhiều snapshot của cùng một mô hình trong quá trình huấn luyện, thay vì huấn luyện nhiều mô hình độc lập",
+   "Huấn luyện đồng thời nhiều bộ dữ liệu khác nhau",
+   "Dùng cùng một trọng số nhiều lần khi suy diễn"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Thay vì huấn luyện nhiều mô hình độc lập, có thể dùng nhiều snapshot của cùng một mô hình trong quá trình huấn luyện.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 58
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 59
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-19",
+  "type": "mcq",
+  "topic": "regularization",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Khi huấn luyện lại các lớp trong transfer learning với tập dữ liệu lớn hơn, tốc độ học nên đặt như thế nào?",
+  "options": [
+   "Dùng tốc độ học gấp 10 lần tốc độ học gốc",
+   "Dùng tốc độ học bé, ví dụ khoảng 1/10 tốc độ học gốc ban đầu",
+   "Dùng tốc độ học lớn nhất có thể để nhanh hội tụ",
+   "Đặt tốc độ học bằng 0 cho mọi lớp"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Với dữ liệu nhiều hơn có thể huấn luyện nhiều lớp hơn, thường dùng tốc độ học bé, ví dụ khoảng 1/10 tốc độ học gốc ban đầu.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 61
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-20",
+  "type": "mcq",
+  "topic": "hw-sw",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Keras là gì?",
+  "options": [
+   "Thư viện tối ưu mô hình của NVIDIA",
+   "Phần cứng chuyên dụng cho học sâu",
+   "Lớp bao (wrapper) mức cao được xây dựng phía trên TensorFlow",
+   "Bộ dữ liệu ảnh lớn"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Keras là lớp bao (wrapper) được xây dựng phía trên TensorFlow.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 48
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-21",
+  "type": "mcq",
+  "topic": "hw-sw",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Tính năng Dynamic Tensor Memory trong TensorRT làm gì?",
+  "options": [
+   "Chạy mô hình đồng thời trên nhiều luồng",
+   "Gộp nhiều lớp thành một lớp duy nhất",
+   "Tự tìm cấu hình kernel tối ưu trên GPU",
+   "Chỉ phân bổ bộ nhớ cần thiết cho mỗi tensor, trong suốt thời gian sử dụng tensor đó"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Dynamic Tensor Memory chỉ phân bổ bộ nhớ cần thiết cho mỗi tensor trong suốt thời gian sử dụng, giảm dung lượng bộ nhớ và tăng tái sử dụng bộ nhớ.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 68
+   },
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 73
+   },
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 75
+   },
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 76
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-22",
+  "type": "mcq",
+  "topic": "detection",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hard negative mining là gì?",
+  "options": [
+   "Tìm các mẫu âm dễ bị phân loại nhầm trong lúc huấn luyện rồi đưa vào dữ liệu huấn luyện để cải thiện bộ phân loại",
+   "Loại bỏ toàn bộ mẫu âm khỏi tập huấn luyện",
+   "Sinh thêm ảnh bằng phép quay và lật",
+   "Chỉ giữ lại các box có điểm cao nhất lúc suy diễn"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Box không có đối tượng là mẫu âm; các hard negative dễ bị phân loại nhầm. Ta tìm các false positive này trong vòng lặp huấn luyện và đưa vào dữ liệu huấn luyện.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 39
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-23",
+  "type": "mcq",
+  "topic": "detection",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "RoI Pooling có tác dụng gì?",
+  "options": [
+   "Chọn box có điểm cao nhất cho mỗi đối tượng",
+   "Sinh ra các vùng đề xuất từ ảnh gốc",
+   "Chuyển đặc trưng của vùng có kích thước $h\\times w$ bất kỳ thành cửa sổ cố định $H\\times W$ bằng max pooling",
+   "Tăng độ phân giải của ảnh đầu vào lên gấp đôi"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "RoI Pooling là một dạng max pooling: chia vùng đầu vào thành lưới $H\\times W$, rồi max pooling trong mỗi ô để có đặc trưng độ dài cố định.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 43
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 45
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-24",
+  "type": "mcq",
+  "topic": "detection",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong Fast R-CNN, $\\mathcal L(p,u,t^u,v)=\\mathcal L_{cls}(p,u)+\\mathbb 1[u\\ge1]\\mathcal L_{box}(t^u,v)$. Với một RoI nền ($u=0$), loss gồm những gì?",
+  "options": [
+   "Chỉ còn $\\mathcal L_{cls}$, vì $\\mathcal L_{box}$ bị hàm chỉ thị bỏ qua",
+   "Cả $\\mathcal L_{cls}$ và $\\mathcal L_{box}$ với trọng số bằng nhau",
+   "Loss bằng 0, RoI nền không tham gia huấn luyện",
+   "Chỉ còn $\\mathcal L_{box}$"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Quy ước lớp nền có $u=0$. Với RoI nền, $\\mathbb 1[u\\ge1]=0$ nên $\\mathcal L_{box}$ bị bỏ qua, nhưng vẫn tính $\\mathcal L_{cls}=-\\log p_u$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 47
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 48
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-25",
+  "type": "mcq",
+  "topic": "yolo",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hạn chế điển hình của YOLOv1 là gì?",
+  "options": [
+   "Không dự đoán được tọa độ bounding box",
+   "Cần tới hai giai đoạn đề xuất vùng",
+   "Khó dự đoán các vật thể nhỏ xuất hiện gần nhau hoặc theo nhóm, ví dụ đàn chim",
+   "Không chạy được ở tốc độ real-time"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mỗi grid cell chỉ dự đoán 2 box và một lớp, nên YOLOv1 gặp khó khăn với vật thể nhỏ, gần nhau hoặc theo nhóm.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 90
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 91
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 94
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv1 v2.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv1 v2.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-26",
+  "type": "mcq",
+  "topic": "yolo",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao YOLOv2 dùng ảnh đầu vào $416\\times416$ thay vì $448\\times448$?",
+  "options": [
+   "Để feature map có số ô lẻ ($13\\times13$), khi đó có một ô nằm ở trung tâm",
+   "Để giảm số lớp đối tượng cần dự đoán",
+   "Để feature map có số ô chẵn ($14\\times14$)",
+   "Vì ảnh $448\\times448$ không chia hết cho 2"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Vật thể lớn hay nằm ở trung tâm ảnh, nên nên có một ô ở tâm. Mạng giảm kích thước 32 lần, nên ảnh 416 cho feature map $13\\times13$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-27",
+  "type": "mcq",
+  "topic": "yolo",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Kỹ thuật reorg giảm mỗi cạnh của feature map đi 2 lần. Feature map $52\\times52\\times256$ sẽ biến thành gì?",
+  "options": [
+   "$13\\times13\\times4096$",
+   "$26\\times26\\times1024$",
+   "$26\\times26\\times512$",
+   "$52\\times52\\times64$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Giảm dài, rộng đi 2 lần thì số channel tăng 4 lần: $256\\times4=1024$. Ví dụ trong slide: $26\\times26\\times512$ thành $13\\times13\\times2048$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 39
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 41
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/vision.py"
+ },
+ {
+  "id": "dl-mix-28",
+  "type": "mcq",
+  "topic": "segmentation",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Mask R-CNN giải quyết bài toán nào?",
+  "options": [
+   "Dịch máy",
+   "Sinh văn bản theo ký tự",
+   "Giảm chiều dữ liệu",
+   "Phân đoạn thể hiện (instance segmentation)"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Mask R-CNN là framework cho instance segmentation.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 53
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-29",
+  "type": "mcq",
+  "topic": "segmentation",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong các tên gọi của tích chập chuyển vị, tên nào không nên dùng vì dễ gây hiểu nhầm?",
+  "options": [
+   "Deconvolution",
+   "Upconvolution",
+   "Backward strided convolution",
+   "Fractionally strided convolution"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide liệt kê các tên gọi khác và ghi chú Deconvolution là không nên dùng vì dễ gây hiểu nhầm.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 29
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-30",
+  "type": "mcq",
+  "topic": "segmentation",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong tích chập chuyển vị, những vị trí đầu ra được tính nhiều lần thì xử lý thế nào?",
+  "options": [
+   "Chỉ giữ giá trị lớn nhất",
+   "Chỉ giữ giá trị được tính đầu tiên",
+   "Cộng các kết quả lại với nhau",
+   "Đặt về 0"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Đầu vào cho trọng số của filter; những chỗ nào được tính nhiều lần thì cộng các kết quả lại với nhau, như ví dụ 1D có az + bx.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 28
+   },
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 30
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-31",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "RNN hai chiều phổ biến trong ứng dụng nào?",
+  "options": [
+   "Chọn siêu tham số",
+   "Nén ảnh JPEG",
+   "Tính ma trận Hessian",
+   "Nhận dạng âm thanh"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "RNN có thể xử lý chuỗi đầu vào theo chiều ngược và chiều xuôi; phổ biến trong nhận dạng âm thanh.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 59
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-32",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "GRU: $h_t=(1-z_t)\\odot h_{t-1}+z_t\\odot h'_t$. Với một chiều có $z_t=0.25$, $h_{t-1}=4$, $h'_t=8$, giá trị $h_t$ là bao nhiêu?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$0.75\\times4+0.25\\times8=3+2=5$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 57
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/rnn.py"
+ },
+ {
+  "id": "dl-mix-33",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trong mô hình sinh mô tả ảnh, CNN và RNN phối hợp thế nào?",
+  "options": [
+   "CNN trích đặc trưng ảnh để khởi tạo RNN, RNN sinh từng từ đến khi gặp STOP",
+   "RNN trích đặc trưng ảnh, CNN sinh từng từ",
+   "CNN sinh toàn bộ câu trong một bước, không cần RNN",
+   "Hai mạng chạy độc lập, kết quả lấy trung bình"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Ảnh qua CNN tạo trạng thái $h_0$, từ START mạng hồi quy sinh lần lượt từng từ đến STOP.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 65
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-34",
+  "type": "mcq",
+  "topic": "nlp",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Phân biệt đánh giá véc-tơ từ kiểu intrinsic và extrinsic:",
+  "options": [
+   "Intrinsic đánh giá trên tác vụ trung gian, nhanh; extrinsic đánh giá trên tác vụ thực, có thể tốn nhiều thời gian",
+   "Cả hai đều không cần dữ liệu",
+   "Intrinsic chỉ dùng cho one-hot; extrinsic chỉ dùng cho WordNet",
+   "Intrinsic đánh giá trên tác vụ thực; extrinsic đánh giá trên tác vụ trung gian"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Intrinsic: trên tác vụ con, nhanh, nhưng chưa rõ có ích nếu chưa liên hệ với tác vụ thực. Extrinsic: trên tác vụ thực, có thể mất nhiều thời gian.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 64
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-35",
+  "type": "mcq",
+  "topic": "nlp",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Corpus: \"I like deep learning.\", \"I like NLP.\", \"I enjoy flying.\". Ma trận đồng xuất hiện cửa sổ 1, đối xứng, tính cả dấu chấm. Tổng các phần tử trên hàng của từ like bằng bao nhiêu?",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Hàng like có I = 2, deep = 1, NLP = 1, nên tổng bằng 4.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 51
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/language.py"
+ },
+ {
+  "id": "dl-mix-36",
+  "type": "mcq",
+  "topic": "nmt",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Beam search với k = 5: mỗi bước mở rộng mỗi giả thuyết thành k giả thuyết tiếp theo có điểm cao nhất. Có bao nhiêu giả thuyết mới trước khi giữ lại k giả thuyết tốt nhất?",
+  "options": [
+   "5",
+   "10",
+   "25",
+   "125"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mỗi trong $k$ giả thuyết sinh $k$ giả thuyết mới, tổng $k^2=25$, rồi chỉ giữ lại $k$ giả thuyết điểm cao nhất.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 40
+   },
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 41
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/language.py"
+ },
+ {
+  "id": "dl-mix-37",
+  "type": "multi",
+  "topic": "nmt",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Những ưu điểm nào của cơ chế chú ý được nêu trong bài giảng? (Chọn tất cả đáp án đúng)",
+  "options": [
+   "Giúp giảm vấn đề triệt tiêu gradient nhờ đường tắt tới các trạng thái xa",
+   "Cho khả năng diễn giải qua phân phối chú ý",
+   "Giải quyết nút thắt cổ chai của seq2seq",
+   "Loại bỏ nhu cầu dùng decoder"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Attention cải thiện đáng kể hiệu năng NMT, giải quyết bottleneck, hỗ trợ vanishing gradient và cho alignment. Mô hình vẫn dùng decoder.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 71
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-38",
+  "type": "multi",
+  "topic": "generative",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Mô hình sinh được dùng vào những việc nào theo bài giảng? (Chọn tất cả đáp án đúng)",
+  "options": [
+   "Chuyển trọng số từ FP32 sang INT8",
+   "Sinh dữ liệu đa dạng và cân bằng hơn (debias)",
+   "Khám phá thông tin ẩn nền tảng trong dữ liệu",
+   "Phát hiện ngoại lệ dựa trên phân bố học được"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Mô hình sinh khám phá thông tin ẩn, dùng phân bố ẩn để sinh dữ liệu cân bằng hơn và phát hiện ngoại lệ. Chuyển FP32 sang INT8 là việc của TensorRT.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-39",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Disentanglement trong VAE nghĩa là gì?",
+  "options": [
+   "Dùng hai discriminator cho hai miền ảnh",
+   "Bỏ decoder sau khi huấn luyện",
+   "Các biến ẩn độc lập với nhau, mỗi chiều của $z$ mã hóa một đặc trưng có ý nghĩa khác nhau",
+   "Mọi biến ẩn đều tương quan mạnh với nhau"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Lý tưởng là các biến ẩn hoàn toàn độc lập; có thể thêm ràng buộc dạng ma trận chéo để ép hệ số tương quan giữa các biến ẩn khác nhau xấp xỉ 0.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 29
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 30
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-mix-40",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong CycleGAN giữa hai miền X và Y, mô hình có bao nhiêu ánh xạ và bao nhiêu discriminator?",
+  "options": [
+   "1 ánh xạ G và 1 discriminator $D$",
+   "1 ánh xạ G và 2 discriminator $D_X$, $D_Y$",
+   "2 ánh xạ G, F và 1 discriminator $D$",
+   "2 ánh xạ G, F và 2 discriminator $D_X$, $D_Y$"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Hình CycleGAN có ánh xạ G: X → Y, ánh xạ F: Y → X và hai discriminator $D_X$, $D_Y$, học với dữ liệu không ghép cặp.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 65
+   }
+  ],
+  "confidence": "high"
+ }
+]

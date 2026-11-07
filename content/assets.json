@@ -1,0 +1,62 @@
+{
+ "materials/dl/slides/L10_NLP_word_embeddings.pdf": {
+  "url": "https://drive.google.com/file/d/1pbz75mV577d1tsWqnTPWomMTZysFm091/view",
+  "public": false
+ },
+ "materials/dl/slides/L11_NMT.pdf": {
+  "url": "https://drive.google.com/file/d/1_R1mKys4I2C5pkI-xJBtAqFWxsDIKR2U/view",
+  "public": false
+ },
+ "materials/dl/slides/L12_Generative_models.pdf": {
+  "url": "https://drive.google.com/file/d/1XVGGADXlOV4_tMUGmqeuSE-gBZjBP_WB/view",
+  "public": false
+ },
+ "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf": {
+  "url": "https://drive.google.com/file/d/1zAxmyDtgmzIphePqwHelXjoWrhac97ry/view",
+  "public": false
+ },
+ "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf": {
+  "url": "https://drive.google.com/file/d/15xndXKjQONiAHL_eWki4jgeAyWGWhOs0/view",
+  "public": false
+ },
+ "materials/dl/slides/L3_ConvNet 2025-2.pdf": {
+  "url": "https://drive.google.com/file/d/11C8-Iyncelonw9WxvX8AJ-Sz391VOXub/view",
+  "public": false
+ },
+ "materials/dl/slides/L4_Training_neural_networks.pdf": {
+  "url": "https://drive.google.com/file/d/18F7RRpF8bYJ8ZS6T5VV9J6gIfYASJHs0/view",
+  "public": false
+ },
+ "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf": {
+  "url": "https://drive.google.com/file/d/1D5T0Squ-8dyqyLcPHXuifugkaEFJS2ro/view",
+  "public": false
+ },
+ "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf": {
+  "url": "https://drive.google.com/file/d/1MYVikl0KE9kKGXKOnWIdyKc7DJthHOPi/view",
+  "public": false
+ },
+ "materials/dl/slides/L7_Object_detection_Full_2026.pdf": {
+  "url": "https://drive.google.com/file/d/1R760_WmcZSXFK7WfDuvOaotoJnr2asq1/view",
+  "public": false
+ },
+ "materials/dl/slides/L7_YOLOv1 v2.pdf": {
+  "url": "https://drive.google.com/file/d/1H8MMDHJyXPS__nfGBFEeRDy_IMjwI3-B/view",
+  "public": false
+ },
+ "materials/dl/slides/L7_YOLOv2.pdf": {
+  "url": "https://drive.google.com/file/d/1dPeSCDXNyT_Hl2tLS9ImygQnboMPpW9s/view",
+  "public": false
+ },
+ "materials/dl/slides/L7_YOLOv3.pdf": {
+  "url": "https://drive.google.com/file/d/18glkC67_laljXp4o5A8veYpj0PMTUHty/view",
+  "public": false
+ },
+ "materials/dl/slides/L8_Semantic_segmentation.pdf": {
+  "url": "https://drive.google.com/file/d/1Lz4VFyDT3wd9mOXvSBxtckx9Hu_NmjxV/view",
+  "public": false
+ },
+ "materials/dl/slides/L9_RNN.pdf": {
+  "url": "https://drive.google.com/file/d/1mnwVpE8wKsL1pz0FiJix11FyrXq2jUgQ/view",
+  "public": false
+ }
+}

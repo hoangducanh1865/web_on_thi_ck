@@ -1,0 +1,1305 @@
+[
+ {
+  "id": "dl-orig-01",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 1,
+  "source": "reconstructed",
+  "stem": "Cho bộ MNIST gồm 60,000 ảnh train và 10,000 ảnh test, kích thước $28\\times 28$, đen trắng. Batch size là 64. Huấn luyện bằng Adam với $\\beta_1=0.9$, $\\beta_2=0.999$, $\\eta=10^{-3}$. Cần bao nhiêu vòng lặp (iteration) để duyệt hết tập train trong một epoch?",
+  "options": [
+   "469",
+   "937",
+   "938",
+   "1,094"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mỗi vòng lặp dùng một minibatch 64 ảnh, nên một epoch cần $\\lceil 60000/64\\rceil = 938$ vòng lặp (vòng cuối còn 32 ảnh). Tập test và các tham số của Adam không ảnh hưởng đến số vòng lặp.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 40
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 36
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high",
+  "notes": "Điền: kích thước ảnh 28×28 (bản ghi để trống; L12 p37 view(-1, 28, 28), L2 p70 784 features). Sửa: bản ghi viết 'batch size trong mỗi vòng lặp' kèm [?]; hiểu đúng chữ thì đáp án là 64, nên khôi phục thành 'số vòng lặp mỗi epoch' theo yêu cầu đề bài khôi phục. Chọn 938 (giữ batch cuối 32 ảnh).",
+  "verify": "scripts/verify/training.py"
+ },
+ {
+  "id": "dl-orig-02",
+  "type": "mcq",
+  "topic": "nmt",
+  "difficulty": 2,
+  "source": "original",
+  "stem": "Sự khác biệt chính giữa Seq2Seq có cơ chế chú ý và Seq2Seq truyền thống là gì?",
+  "options": [
+   "Seq2Seq có chú ý chỉ dùng được khi câu nguồn và câu đích có cùng độ dài",
+   "Ở mỗi bước giải mã, decoder kết nối trực tiếp tới encoder để tập trung vào phần liên quan của câu nguồn, thay vì chỉ dựa vào một véc-tơ mã hóa duy nhất",
+   "Seq2Seq có chú ý bỏ hẳn encoder RNN, decoder đọc trực tiếp các từ của câu nguồn",
+   "Seq2Seq có chú ý huấn luyện encoder và decoder tách rời, còn Seq2Seq truyền thống huấn luyện end-to-end"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Attention giải quyết nút thắt cổ chai: ở mỗi bước giải mã, dùng kết nối trực tiếp tới encoder để tập trung vào một phần cụ thể của câu nguồn và bỏ qua phần không liên quan.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 54
+   },
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 57
+   },
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 71
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi chỉ có câu hỏi; các phương án do người khôi phục viết dựa trên slide."
+ },
+ {
+  "id": "dl-orig-03",
+  "type": "mcq",
+  "topic": "nmt",
+  "difficulty": 1,
+  "source": "reconstructed",
+  "stem": "Đặc điểm nào đúng với điểm BLEU?",
+  "options": [
+   "Chỉ đếm số từ đơn dịch đúng, không phạt độ dài câu",
+   "Chỉ xét đến ngữ pháp của câu dịch mà không xét đến từ",
+   "Điểm BLEU càng thấp thì bản dịch càng tốt",
+   "Đo độ chính xác của các N-gram (N từ 1 đến 4) so với câu do người dịch, và phạt các câu dịch quá ngắn"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "BLEU tính độ tương đồng giữa câu dịch của mô hình và câu nhãn do người dịch: đo độ chính xác các N-gram với N từ 1 tới 4 và phạt câu quá ngắn. Điểm càng cao thì chất lượng càng tốt.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 34
+   }
+  ],
+  "confidence": "high",
+  "notes": "Phương án 'Chỉ xét đến ngữ pháp...' lấy từ bản ghi (là phương án sai theo slide); các phương án còn lại do người khôi phục viết."
+ },
+ {
+  "id": "dl-orig-04",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Phân biệt pix2pix và CycleGAN:",
+  "options": [
+   "CycleGAN chỉ dùng một generator và một discriminator",
+   "pix2pix không cần dữ liệu ghép cặp, còn CycleGAN bắt buộc phải có nhãn từng pixel",
+   "pix2pix huấn luyện với các cặp ảnh tương ứng {đầu vào, đầu ra}, còn CycleGAN học chuyển đổi giữa hai miền với dữ liệu không ghép cặp",
+   "pix2pix là GAN không điều kiện: generator và discriminator đều không quan sát ảnh đầu vào"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "pix2pix là conditional GAN: discriminator phân loại các bộ {edge, photo} thật và giả, cả G và D đều quan sát ảnh đầu vào. CycleGAN học biến đổi giữa hai miền với dữ liệu không ghép cặp, dùng hai ánh xạ G, F và hai discriminator.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 63
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 65
+   }
+  ],
+  "confidence": "high",
+  "notes": "Mệnh đề trong bản ghi ('pix2pix không cần nhãn từng pixel còn cycleGAN thì có') được giữ làm phương án sai vì trái với L12 p63, p65."
+ },
+ {
+  "id": "dl-orig-05",
+  "type": "multi",
+  "topic": "generative",
+  "difficulty": 1,
+  "source": "reconstructed",
+  "stem": "Mô hình nào có thể sinh ảnh mới từ một véc-tơ nhiễu ngẫu nhiên? (Chọn tất cả đáp án đúng)",
+  "options": [
+   "VAE",
+   "Autoencoder thông thường",
+   "GAN",
+   "Mạng phân loại CNN như ResNet"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "GAN: generator biến véc-tơ nhiễu thành dữ liệu giả. VAE: sau khi huấn luyện chỉ cần lấy mẫu từ phân phối chuẩn rồi cho qua decoder. Autoencoder thông thường mã hóa mỗi đầu vào thành giá trị đơn để khôi phục dữ liệu, không lấy mẫu từ nhiễu.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 16
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 37
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 40
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi: 'VAE / GAN / AE?'. Slide ủng hộ cả GAN (L12 p40) và VAE (L12 p37) nên khôi phục dạng chọn nhiều. Nếu đề thật chỉ cho chọn một đáp án thì GAN là đáp án sát chữ nhất."
+ },
+ {
+  "id": "dl-orig-06a",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Bài toán sinh văn bản theo ký tự với 29 chữ cái tiếng Việt và 2 ký tự thêm (\"dấu\" và \"cuối\"); đầu vào $x_t$ mã hóa one-hot, số chiều không gian ẩn là 100. RNN thông thường: $h_t=\\tanh W\\begin{pmatrix}x_t\\\\h_{t-1}\\end{pmatrix}$, $y_t=\\mathrm{softmax}(W_y h_t)$. Tổng số tham số trong $W$ và $W_y$ là bao nhiêu?",
+  "options": [
+   "6,200",
+   "13,100",
+   "16,200",
+   "16,331"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$x_t\\in\\mathbb R^{31}$, $h_t\\in\\mathbb R^{100}$. $W$ có kích thước $100\\times(31+100)$, tức 13,100 tham số; $W_y$ có kích thước $31\\times100$, tức 3,100 tham số. Tổng 16,200.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 19
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high",
+  "notes": "Điền: chọn biến thể 29 + 2 = 31 ký tự, ẩn 100 (bản ghi: 29 hoặc 26 chữ cái; 100 hoặc 400). Đề thật cho sẵn công thức nhưng bản ghi không chép lại; ở đây dùng công thức L9 p19, p22, có tính W_y, không có bias.",
+  "verify": "scripts/verify/rnn.py"
+ },
+ {
+  "id": "dl-orig-06b",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Cùng bài toán: 31 ký tự one-hot, số chiều ẩn 100. LSTM theo công thức $g_t=\\tanh W_g\\begin{pmatrix}x_t\\\\h_{t-1}\\end{pmatrix}$, $i_t=\\sigma\\!\\left(W_i\\begin{pmatrix}x_t\\\\h_{t-1}\\end{pmatrix}+b_i\\right)$, $f_t=\\sigma\\!\\left(W_f\\begin{pmatrix}x_t\\\\h_{t-1}\\end{pmatrix}+b_f\\right)$, $o_t=\\sigma\\!\\left(W_o\\begin{pmatrix}x_t\\\\h_{t-1}\\end{pmatrix}+b_o\\right)$. Tổng số tham số trong các $W$ và các $b$ (không tính lớp đầu ra) là bao nhiêu?",
+  "options": [
+   "39,500",
+   "52,400",
+   "52,700",
+   "52,800"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mỗi $W$ có $100\\times131=13{,}100$ tham số, có 4 ma trận $W$. Có 3 véc-tơ bias, mỗi véc-tơ 100 chiều ($g_t$ không có bias). Tổng $4\\times13{,}100+3\\times100=52{,}700$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 44
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 45
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 46
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 47
+   }
+  ],
+  "confidence": "high",
+  "notes": "Điền: 31 ký tự, ẩn 100. Công thức lấy từ L9 p44-46 (slide tổng kết p47 không ghi bias). Không tính lớp đầu ra.",
+  "verify": "scripts/verify/rnn.py"
+ },
+ {
+  "id": "dl-orig-06c",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 3,
+  "source": "reconstructed",
+  "stem": "Bài toán tiếng Anh: 26 chữ cái và 2 ký tự thêm, đầu vào one-hot, số chiều ẩn 400. GRU theo công thức $r_t=\\sigma\\!\\left(W_r\\begin{pmatrix}x_t\\\\h_{t-1}\\end{pmatrix}+b_r\\right)$, $h'_t=\\tanh W\\begin{pmatrix}x_t\\\\r_t\\odot h_{t-1}\\end{pmatrix}$, $z_t=\\sigma\\!\\left(W_z\\begin{pmatrix}x_t\\\\h_{t-1}\\end{pmatrix}+b_z\\right)$, $h_t=(1-z_t)\\odot h_{t-1}+z_t\\odot h'_t$. Tổng số tham số trong các $W$ và các $b$ là bao nhiêu?",
+  "options": [
+   "513,600",
+   "514,400",
+   "515,200",
+   "686,400"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$x_t\\in\\mathbb R^{28}$, mỗi $W$ có $400\\times(28+400)=171{,}200$ tham số, có 3 ma trận $W$. Có 2 véc-tơ bias 400 chiều. Tổng $3\\times171{,}200+2\\times400=514{,}400$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 55
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 56
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 57
+   }
+  ],
+  "confidence": "high",
+  "notes": "Điền: biến thể 26 + 2 = 28 ký tự, ẩn 400. Slide ghi b_t ở công thức r_t, được viết lại thành b_r cho rõ.",
+  "verify": "scripts/verify/rnn.py"
+ },
+ {
+  "id": "dl-orig-07",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 1,
+  "source": "original",
+  "stem": "GRU có mấy cổng?",
+  "options": [
+   "1 cổng: cổng update",
+   "2 cổng: cổng reset và cổng update",
+   "3 cổng: input, forget, output",
+   "4 cổng: input, forget, output, update"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "GRU kết hợp cổng forget và output thành cổng update, và có thêm cổng reset, tổng cộng 2 cổng; 3 cổng input, forget, output là của LSTM.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 53
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 57
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi chỉ có câu hỏi; các phương án do người khôi phục viết dựa trên slide.",
+  "verify": "scripts/verify/rnn.py"
+ },
+ {
+  "id": "dl-orig-08",
+  "type": "mcq",
+  "topic": "yolo",
+  "difficulty": 2,
+  "source": "original",
+  "stem": "Với mỗi anchor box, YOLO v2 dự đoán những gì?",
+  "options": [
+   "4 offset của box, 1 objectness score và phân bố xác suất theo các lớp đối tượng",
+   "Chỉ 4 tọa độ của box, không có objectness score",
+   "4 offset của box và 1 confidence; xác suất lớp chỉ dự đoán một lần cho cả ô lưới",
+   "1 objectness score và phân bố xác suất lớp, không dự đoán tọa độ"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Mỗi anchor cho ra 4 offset, 1 objectness score và $C$ class scores. Với 5 anchor và 20 lớp, mỗi ô có $5\\times(4+1+20)=125$ số thực. Chỉ dự đoán một tập xác suất lớp cho mỗi ô là đặc điểm của YOLOv1.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 75
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 101
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv1 v2.pdf",
+    "page": 28
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 11
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv2.pdf",
+    "page": 30
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi chỉ có câu hỏi; các phương án do người khôi phục viết dựa trên slide."
+ },
+ {
+  "id": "dl-orig-09",
+  "type": "multi",
+  "topic": "optim",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Những phát biểu nào đúng về Adam? (Chọn tất cả đáp án đúng)",
+  "options": [
+   "Là phương pháp bậc hai, cần tính nghịch đảo ma trận Hessian",
+   "Có thể xem là sự kết hợp của RMSProp và Momentum",
+   "Có cơ chế hiệu chỉnh bias cho moment bậc nhất và bậc hai",
+   "Thường dùng $\\beta_1=0.9$ và $\\beta_2=0.999$"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Adam đơn giản có thể xem như RMSProp + Momentum, khuyến nghị beta1 = 0.9, beta2 = 0.999. Adam đầy đủ có thêm bước bias correction (first_unbias, second_unbias). Adam là phương pháp bậc nhất; tối ưu bậc hai mới dùng Hessian.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 24
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 25
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 27
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high",
+  "notes": "Ba mệnh đề đúng lấy từ bản ghi; đổi sang dạng chọn nhiều và thêm một phương án sai."
+ },
+ {
+  "id": "dl-orig-10a",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 1,
+  "source": "reconstructed",
+  "stem": "Đầu vào có kích thước $3\\times32\\times32$ đi qua lớp tích chập gồm 10 filter $5\\times5$, stride 1, padding 2. Kích thước đầu ra là?",
+  "options": [
+   "$3\\times32\\times32$",
+   "$10\\times32\\times32$",
+   "$10\\times28\\times28$",
+   "$10\\times30\\times30$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$H'=(H-K+2P)/S+1=(32-5+4)/1+1=32$. Số kênh đầu ra bằng số filter nên đầu ra là $10\\times32\\times32$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 25
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi: 'nhiều câu tính toán CNN'. Số liệu lấy từ Bài tập 1, L3 p25.",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-orig-10b",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 1,
+  "source": "reconstructed",
+  "stem": "Lớp tích chập nhận đầu vào $3\\times32\\times32$, gồm 10 filter $5\\times5$, stride 1, padding 2, có bias. Số tham số học được là?",
+  "options": [
+   "260",
+   "750",
+   "760",
+   "2,250"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mỗi filter có $3\\times5\\times5=75$ trọng số và 1 bias. Tổng $10\\times(75+1)=760$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 25
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high",
+  "notes": "Số liệu lấy từ Bài tập 1, L3 p25; tính cả bias.",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-orig-10c",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Lớp tích chập nhận đầu vào $3\\times32\\times32$, gồm 10 filter $5\\times5$, stride 1, padding 2. Số phép tính ops là bao nhiêu? (ops = 2 × MAC)",
+  "options": [
+   "153,600",
+   "768,000",
+   "1,536,000",
+   "3,072,000"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Đầu ra có $10\\times32\\times32=10{,}240$ phần tử, mỗi phần tử cần $3\\times5\\times5=75$ MAC, nên MAC $=768{,}000$. Do ops $=2\\times$ MAC nên ops $=1{,}536{,}000$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 25
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 47
+   }
+  ],
+  "confidence": "high",
+  "notes": "Quy ước ops = 2 × MAC theo ghi chú trong bản ghi.",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-orig-10d",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Lớp conv1 của AlexNet: đầu vào $3\\times227\\times227$, 64 filter $11\\times11$, stride 4, padding 2. Số phép tính ops là bao nhiêu? (ops = 2 × MAC)",
+  "options": [
+   "72,855,552",
+   "140,553,600",
+   "145,711,104",
+   "291,422,208"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$W'=(227-11+4)/4+1=56$. Đầu ra có $64\\times56\\times56=200{,}704$ phần tử, mỗi phần tử cần $3\\times11\\times11=363$ MAC. MAC $=72{,}855{,}552$, nên ops $=145{,}711{,}104$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 46
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 47
+   }
+  ],
+  "confidence": "high",
+  "notes": "Số liệu lấy từ Bài tập 3, L3 p46-47; slide ghi 72,855,552 là số phép nhân-cộng (MAC).",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-orig-10e",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 1,
+  "source": "reconstructed",
+  "stem": "Khối $64\\times56\\times56$ đi qua lớp max pooling với $K=3$, $S=2$. Kích thước đầu ra và số tham số học được của lớp này là?",
+  "options": [
+   "$32\\times27\\times27$; 0 tham số",
+   "$64\\times28\\times28$; 0 tham số",
+   "$64\\times27\\times27$; 0 tham số",
+   "$64\\times27\\times27$; 64 tham số"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$H'=(H-K)/S+1=(56-3)/2+1=27.5$, làm tròn xuống 27 như bảng AlexNet. Pooling hoạt động độc lập trên từng kênh nên giữ nguyên 64 kênh, và không có tham số học được.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 32
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 46
+   }
+  ],
+  "confidence": "high",
+  "notes": "Số liệu lấy từ lớp pool1 của AlexNet, L3 p46.",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-orig-10f",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Mạng: Input $1\\times28\\times28$ → Conv($C_{out}=20,K=5,P=2,S=1$) → ReLU → MaxPool($K=2,S=2$) → Conv($C_{out}=50,K=5,P=2,S=1$). Số tham số của lớp Conv thứ hai (gồm cả bias) là?",
+  "options": [
+   "1,300",
+   "5,050",
+   "25,000",
+   "25,050"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Lớp thứ hai nhận $C_{in}=20$ kênh. Số trọng số $50\\times20\\times5\\times5=25{,}000$, cộng 50 bias, được $25{,}050$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 27
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 36
+   }
+  ],
+  "confidence": "high",
+  "notes": "Mạng lấy từ Bài tập 2, L3 p36; đầu vào 1×28×28 suy ra từ Linear(2450 -> 500) = 50×7×7.",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-orig-10g",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Đầu vào $64\\times56\\times56$ đi qua lớp conv $1\\times1$ với 32 filter, có bias. Số tham số học được là?",
+  "options": [
+   "96",
+   "2,048",
+   "2,080",
+   "2,112"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mỗi filter có kích thước $1\\times1\\times64$, tức 64 trọng số và 1 bias. Tổng $32\\times65=2{,}080$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 26
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high",
+  "notes": "Số liệu lấy từ ví dụ conv 1×1, L3 p26.",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-orig-11a",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Trong thuật toán huấn luyện GAN, discriminator được cập nhật như thế nào?",
+  "options": [
+   "Đi lên theo gradient của $\\frac1m\\sum_{i=1}^m\\log D(G(z^{(i)}))$ trên dữ liệu giả",
+   "Đi lên theo gradient của $\\frac1m\\sum_{i=1}^m\\left[\\log D(x^{(i)})+\\log\\left(1-D(G(z^{(i)}))\\right)\\right]$",
+   "Đi xuống theo gradient của $\\frac1m\\sum_{i=1}^m\\left[\\log D(x^{(i)})+\\log\\left(1-D(G(z^{(i)}))\\right)\\right]$",
+   "Đi xuống theo gradient của $\\frac1m\\sum_{i=1}^m\\log\\left(1-D(G(z^{(i)}))\\right)$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Discriminator cố gắng phân biệt thật và giả nên cực đại hóa log D(x) + log(1 − D(G(z))): thuật toán dùng 'ascending its stochastic gradient'.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 60
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi: 'hỏi nhiều về GAN, VAE và các Loss liên quan'. Tách thành 6 câu 11a-11f theo L12."
+ },
+ {
+  "id": "dl-orig-11b",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Khi tối ưu generator của GAN với nhiễu $z$, ta dùng biểu thức nào và theo chiều nào?",
+  "options": [
+   "Đi lên theo gradient của $\\frac1m\\sum_{i=1}^m\\log\\left(1-D(G(z^{(i)}))\\right)$",
+   "Đi xuống theo gradient của $\\frac1m\\sum_{i=1}^m\\|x^{(i)}-G(z^{(i)})\\|^2$",
+   "Đi xuống theo gradient của $\\frac1m\\sum_{i=1}^m\\log D(x^{(i)})$",
+   "Đi xuống theo gradient của $\\frac1m\\sum_{i=1}^m\\log\\left(1-D(G(z^{(i)}))\\right)$"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Generator muốn đánh lừa discriminator, nên cực tiểu hóa log(1 − D(G(z))): thuật toán dùng 'descending its stochastic gradient' và chỉ lấy mẫu nhiễu z.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 59
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 60
+   }
+  ],
+  "confidence": "high",
+  "notes": "Tách từ mục 11 của bản ghi."
+ },
+ {
+  "id": "dl-orig-11c",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Theo lý thuyết trò chơi, mô hình GAN hội tụ khi nào?",
+  "options": [
+   "Khi discriminator phân loại đúng 100% dữ liệu thật và giả",
+   "Khi loss của generator bằng đúng 0 sau một số epoch cố định",
+   "Khi generator và discriminator đạt cân bằng Nash: không bên nào cải thiện được bằng cách đơn phương đổi chiến lược",
+   "Khi hai mạng có cùng số tham số"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "GAN bắt nguồn từ trò chơi đối kháng zero-sum. Mô hình hội tụ khi Generator và Discriminator đạt trạng thái Nash equilibrium: hai người chơi cân bằng và đi tiếp không làm tăng cơ hội thắng.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 61
+   }
+  ],
+  "confidence": "high",
+  "notes": "Tách từ mục 11 của bản ghi."
+ },
+ {
+  "id": "dl-orig-11d",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 1,
+  "source": "reconstructed",
+  "stem": "Hàm mục tiêu của VAE gồm những thành phần nào?",
+  "options": [
+   "Chỉ gồm thành phần KL",
+   "Reconstruction loss và thành phần hiệu chỉnh KL giữa $p_\\phi(z|x)$ và phân phối tiên nghiệm $p(z)$",
+   "Chỉ gồm reconstruction loss",
+   "Loss của generator và loss của discriminator"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$\\mathcal L(\\phi,\\theta,x)=$ (reconstruction loss) + (regularization term), trong đó thành phần hiệu chỉnh là độ đo $D(p_\\phi(z|x)\\,\\|\\,p(z))$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 20
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 21
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high",
+  "notes": "Tách từ mục 11 của bản ghi."
+ },
+ {
+  "id": "dl-orig-11e",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Nếu huấn luyện VAE chỉ với reconstruction loss (bỏ thành phần KL) thì không gian ẩn sẽ như thế nào?",
+  "options": [
+   "Phân phối không đều, không học được biểu diễn mịn của trạng thái ẩn",
+   "Không học được gì về dữ liệu gốc",
+   "Mọi chiều ẩn đều trở nên độc lập hoàn toàn với nhau",
+   "Trùng khớp hoàn toàn với phân phối chuẩn tiên nghiệm"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Chỉ dùng reconstruction loss thì phân phối không đều, không học được biểu diễn mịn. Ngược lại, chỉ dùng KL thì không học được biểu diễn của dữ liệu gốc.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high",
+  "notes": "Tách từ mục 11 của bản ghi."
+ },
+ {
+  "id": "dl-orig-11f",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 3,
+  "source": "reconstructed",
+  "stem": "Trong code VAE: `KLD = 0.5 * torch.sum(logvar.exp() - logvar - 1 + mu.pow(2))`. Với một chiều ẩn có $\\mu=0$ và logvar $=0$ thì KLD bằng?",
+  "options": [
+   "0",
+   "0.5",
+   "1",
+   "2"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$0.5\\times(e^0-0-1+0)=0$. KL bằng 0 khi phân phối ẩn trùng với phân phối tiên nghiệm $\\mathcal N(0,1)$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 35
+   }
+  ],
+  "confidence": "high",
+  "notes": "Tách từ mục 11 của bản ghi; số liệu do người khôi phục chọn.",
+  "verify": "scripts/verify/generative.py"
+ },
+ {
+  "id": "dl-orig-12",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 2,
+  "source": "original",
+  "stem": "Mục đích của Reparameterization Trick trong VAE là gì?",
+  "options": [
+   "Bỏ phần ngẫu nhiên, luôn dùng $z=\\mu$ khi huấn luyện",
+   "Viết $z=\\mu+\\sigma\\odot\\varepsilon$ với $\\varepsilon\\sim\\mathcal N(0,1)$ để lan truyền ngược được qua lớp lấy mẫu",
+   "Thay thành phần KL bằng hàm mất mát của discriminator",
+   "Giảm số chiều của không gian ẩn xuống một nửa"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Không thể lan truyền ngược qua lớp lấy mẫu. Tách phần ngẫu nhiên vào $\\varepsilon$ khiến $z$ trở thành nút tất định theo $\\mu,\\sigma$, nên gradient đi được tới encoder và có thể huấn luyện end-to-end.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 25
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 27
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 28
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 31
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi chỉ có câu hỏi; các phương án do người khôi phục viết dựa trên slide."
+ },
+ {
+  "id": "dl-orig-13",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 1,
+  "source": "reconstructed",
+  "stem": "Xét Autoencoder trên bộ dữ liệu không nhãn $D=\\{x_i\\}_{i=1}^{n}$, dữ liệu có $d$ chiều. Bottleneck $p$ ám chỉ điều gì?",
+  "options": [
+   "$p$ là số mẫu trong tập huấn luyện",
+   "$p$ là số lớp ẩn của encoder",
+   "$p$ là số chiều biểu diễn ẩn, với $p>d$",
+   "$p$ là số chiều của biểu diễn ẩn, với $p<d$"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Encoder ánh xạ $x$ vào không gian ẩn có số chiều thấp hơn. Số chiều không gian ẩn càng nhỏ thì nút thắt cổ chai càng lớn, ép mạng học biểu diễn nén.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high",
+  "notes": "Phát biểu trong bản ghi được giữ làm đáp án đúng; các phương án sai do người khôi phục viết."
+ },
+ {
+  "id": "dl-orig-14",
+  "type": "multi",
+  "topic": "segmentation",
+  "difficulty": 1,
+  "source": "reconstructed",
+  "stem": "Đâu là hàm mục tiêu được dùng trong bài toán phân đoạn ảnh? (Chọn tất cả đáp án đúng)",
+  "options": [
+   "Focal Loss",
+   "Dice Loss",
+   "Smooth L1 Loss",
+   "Cross Entropy"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "L8 liệt kê Cross Entropy, Focal Loss (dựa trên phân phối) và Dice Loss (dựa trên vùng). Smooth L1 Loss là hàm dùng để hồi quy tọa độ box trong Fast R-CNN.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 33
+   },
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 34
+   },
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 36
+   },
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 38
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 48
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi hỏi 'đâu là một loại Loss' với 3 phương án, nhưng cả 3 đều có trong L8, nên khôi phục dạng chọn nhiều và thêm Smooth L1 làm phương án sai."
+ },
+ {
+  "id": "dl-orig-15",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Trong lan truyền ngược theo thời gian (BPTT), gradient của hàm mục tiêu theo một trọng số dùng chung được tính như thế nào?",
+  "options": [
+   "Mỗi bước thời gian giữ một bản trọng số riêng và cập nhật độc lập",
+   "Chỉ tính gradient tại bước thời gian cuối cùng",
+   "Tính gradient tại mỗi bản sao của trọng số trong mạng duỗi theo các bước thời gian, rồi cộng lại (hoặc lấy trung bình) để cập nhật trọng số",
+   "Nhân gradient ở tất cả các bước thời gian rồi cập nhật trọng số bằng tích đó"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Gradient theo một trọng số được tính tại mỗi bản sao trong mạng duỗi rồi cộng lại hoặc lấy trung bình. $\\partial e/\\partial h_t$ gồm lỗi từ $y_t$ và lỗi từ dự đoán ở các bước tương lai.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 22
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 24
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi phân vân giữa hai cách diễn đạt 'tổng các đạo hàm ... của các bước thời gian sau'. Viết lại theo đúng câu của L9 p24."
+ },
+ {
+  "id": "dl-orig-16",
+  "type": "mcq",
+  "topic": "nlp",
+  "difficulty": 1,
+  "source": "original",
+  "stem": "Mục đích của việc sử dụng Negative Sampling trong skip-gram là gì?",
+  "options": [
+   "Giảm số chiều của véc-tơ từ",
+   "Loại bỏ các từ dừng khỏi văn bản",
+   "Tránh tính mẫu số softmax trên toàn bộ từ điển, vốn rất tốn thời gian, bằng cách chỉ lấy k từ nhiễu",
+   "Biến skip-gram thành mô hình CBOW"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mẫu số $\\sum_{w\\in V}\\exp(u_w^Tv_c)$ tính rất lâu. Negative sampling lấy $k$ mẫu âm: cực đại xác suất từ ngữ cảnh thật xuất hiện và cực tiểu xác suất các từ ngẫu nhiên xuất hiện quanh từ trung tâm.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 43
+   },
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 44
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi chỉ có câu hỏi; các phương án do người khôi phục viết dựa trên slide."
+ },
+ {
+  "id": "dl-orig-17",
+  "type": "mcq",
+  "topic": "nlp",
+  "difficulty": 1,
+  "source": "original",
+  "stem": "Skip-gram và CBOW khác nhau như thế nào?",
+  "options": [
+   "Skip-gram dùng từ trung tâm để dự đoán các từ ngữ cảnh; CBOW dùng các từ ngữ cảnh để đoán từ trung tâm",
+   "Skip-gram dùng cho từ, CBOW chỉ dùng cho câu",
+   "Skip-gram dùng các từ ngữ cảnh để đoán từ trung tâm; CBOW dùng từ trung tâm để dự đoán ngữ cảnh",
+   "Skip-gram dựa trên ma trận đồng xuất hiện; CBOW dựa trên WordNet"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Skip-gram có lớp input là one-hot của từ trung tâm. CBOW dùng các từ ngữ cảnh để đoán từ trung tâm.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 41
+   },
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 48
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi chỉ có câu hỏi; các phương án do người khôi phục viết dựa trên slide."
+ },
+ {
+  "id": "dl-orig-18",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 2,
+  "source": "original",
+  "stem": "Minibatch GD có ưu điểm gì so với SGD cập nhật theo từng mẫu?",
+  "options": [
+   "Luôn tìm được cực tiểu toàn cục",
+   "Gradient ước lượng trên nhiều mẫu nên ít nhiễu hơn, và tận dụng được tính toán véc-tơ hóa",
+   "Mỗi bước cập nhật phải tính trên toàn bộ tập dữ liệu",
+   "Không cần chọn tốc độ học"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide dùng minibatch (32/64/128) để xấp xỉ tổng đầy đủ vốn tốn kém khi N lớn. Gradient ước lượng trên ít mẫu thì nhiễu; và tính toán véc-tơ hóa nhanh hơn vòng lặp rất nhiều.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 40
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 11
+   },
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 58
+   }
+  ],
+  "confidence": "low",
+  "notes": "Bản ghi chỉ có câu hỏi. Slide không so sánh trực tiếp minibatch với SGD theo từng mẫu (L1 p40 gọi minibatch là SGD); đáp án được suy ra từ L5 p11 và L2 p58."
+ },
+ {
+  "id": "dl-orig-19",
+  "type": "mcq",
+  "topic": "training",
+  "difficulty": 2,
+  "source": "original",
+  "stem": "Phát biểu nào đúng về Batch Normalization?",
+  "options": [
+   "Không có tham số học được",
+   "Chỉ áp dụng được sau lớp kết nối đầy đủ, không áp dụng được sau lớp conv",
+   "Cho phép huấn luyện với tốc độ học cao hơn, hội tụ nhanh hơn và đỡ phụ thuộc vào khởi tạo trọng số",
+   "Hoạt động giống hệt nhau khi huấn luyện và khi suy diễn"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "BN cải thiện luồng gradient, dễ huấn luyện mạng sâu hơn. BN có tham số học được $\\gamma,\\beta$, áp dụng được sau lớp FC hoặc conv, và làm việc khác nhau khi huấn luyện và suy diễn.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 41
+   },
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 42
+   },
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 44
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi chỉ có câu hỏi; các phương án do người khôi phục viết dựa trên slide."
+ },
+ {
+  "id": "dl-orig-20",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 1,
+  "source": "original",
+  "stem": "Mục đích của momentum là gì?",
+  "options": [
+   "Xây dựng đại lượng vận tốc bằng trung bình dịch chuyển của gradient, giúp giảm dao động và vượt qua cực tiểu địa phương, điểm yên ngựa",
+   "Giảm số tham số của mô hình",
+   "Chuẩn hóa dữ liệu đầu vào về kỳ vọng 0",
+   "Tính nghịch đảo ma trận Hessian để chọn bước đi tối ưu"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "SGD + Momentum bước theo hướng vận tốc thay vì hướng gradient, tích lũy vận tốc theo các hướng có gradient nhất quán. Nhờ đó khắc phục dao động của SGD, cực tiểu địa phương và điểm yên ngựa.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 14
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 15
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi chỉ có câu hỏi; các phương án do người khôi phục viết dựa trên slide."
+ },
+ {
+  "id": "dl-orig-21",
+  "type": "mcq",
+  "topic": "regularization",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Một bộ dữ liệu có 10,000 bức ảnh RGB, mỗi bức kích thước $224\\times224$ (mỗi kênh 1 byte). Mỗi ảnh sinh thêm 4 ảnh bằng các kỹ thuật: lật trên xuống dưới, lật trái sang phải, quay trái 45°, quay phải 45° (giữ cả ảnh gốc, kích thước không đổi). Dung lượng bộ dữ liệu sau khi augment là bao nhiêu? Biết 1 GB = $2^{30}$ bytes.",
+  "options": [
+   "2.34 GB",
+   "5.61 GB",
+   "7.01 GB",
+   "7.53 GB"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mỗi ảnh chiếm $224\\times224\\times3=150{,}528$ bytes. Sau augment có $10{,}000\\times5$ ảnh, tức $7{,}526{,}400{,}000$ bytes. Chia cho $2^{30}$ được khoảng 7.01 GB.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 47
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 48
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 51
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 54
+   }
+  ],
+  "confidence": "high",
+  "notes": "Điền: 10,000 ảnh và 224×224 (bản ghi để trống; 224×224×3 theo L3 p54); 4 kỹ thuật cụ thể; mỗi kênh 1 byte; giữ cả ảnh gốc nên có 5 bản mỗi ảnh; ảnh quay giữ nguyên kích thước.",
+  "verify": "scripts/verify/training.py"
+ },
+ {
+  "id": "dl-orig-22",
+  "type": "mcq",
+  "topic": "regularization",
+  "difficulty": 1,
+  "source": "original",
+  "stem": "Lợi ích của transfer learning là gì?",
+  "options": [
+   "Không cần bất kỳ dữ liệu nào của bài toán mới",
+   "Chỉ dùng được khi tập dữ liệu mới lớn hơn tập gốc",
+   "Bắt buộc huấn luyện lại toàn bộ mạng từ đầu",
+   "Tận dụng mạng đã huấn luyện trên tập dữ liệu lớn có sẵn, nên chỉ cần huấn luyện tiếp một phần mạng với tập dữ liệu của mình"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Transfer learning huấn luyện mạng trên tập dữ liệu lớn có sẵn, sau đó huấn luyện tiếp với dữ liệu của mình: đóng băng phần lớn mạng, chỉ khởi tạo và huấn luyện các lớp cuối. Dùng được ngay cả khi có rất ít dữ liệu.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 61
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 62
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi chỉ có câu hỏi; các phương án do người khôi phục viết dựa trên slide."
+ },
+ {
+  "id": "dl-orig-23",
+  "type": "mcq",
+  "topic": "cnn-arch",
+  "difficulty": 1,
+  "source": "reconstructed",
+  "stem": "Phát biểu nào SAI về VGGNet?",
+  "options": [
+   "Chỉ dùng conv $3\\times3$ stride 1, pad 1 và max pool $2\\times2$ stride 2",
+   "Sử dụng khối Inception để giảm độ phức tạp tính toán",
+   "Sâu hơn rất nhiều so với AlexNet",
+   "Có khoảng 140 triệu tham số"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Khối Inception thuộc GoogLeNet. VGGNet sâu 16-19 lớp, 140 triệu tham số, chỉ dùng conv 3×3 stride 1 pad 1 và max pool 2×2 stride 2.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 51
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 52
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 57
+   }
+  ],
+  "confidence": "high",
+  "notes": "Các mệnh đề lấy từ bản ghi ('Interception block' sửa thành Inception); đổi thành dạng 'phát biểu nào SAI' vì ba mệnh đề còn lại đều đúng theo slide."
+ },
+ {
+  "id": "dl-orig-24",
+  "type": "mcq",
+  "topic": "nmt",
+  "difficulty": 1,
+  "source": "reconstructed",
+  "stem": "Phát biểu nào đúng về beam search?",
+  "options": [
+   "Có độ phức tạp $V^T$ giống phương pháp duyệt toàn bộ",
+   "Tại mỗi bước giải mã luôn duy trì k phương án bộ phận có điểm cao nhất",
+   "Luôn tìm được lời giải tối ưu toàn cục",
+   "Điểm của giả thuyết luôn dương, điểm càng thấp càng tốt"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Beam search giữ k giả thuyết có điểm cao nhất tại mỗi bước. Phương pháp không đảm bảo tìm được lời giải tối ưu, nhưng hiệu quả hơn rất nhiều so với duyệt. Điểm là log xác suất nên đều âm, điểm càng cao càng tốt.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 36
+   },
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 37
+   }
+  ],
+  "confidence": "high",
+  "notes": "Hai mệnh đề đầu lấy từ bản ghi; các phương án còn lại do người khôi phục viết. Số '25' bị gạch trong ảnh gốc được bỏ qua."
+ },
+ {
+  "id": "dl-orig-25",
+  "type": "mcq",
+  "topic": "nmt",
+  "difficulty": 1,
+  "source": "reconstructed",
+  "stem": "Khi suy diễn (sinh văn bản), Character-RNN hoạt động như thế nào?",
+  "options": [
+   "Sinh từng câu rồi mới tách thành ký tự",
+   "Mỗi lần sinh một ký tự, và ký tự này được dùng làm đầu vào cho bước tiếp theo",
+   "Sinh đồng thời toàn bộ văn bản trong một bước",
+   "Luôn dùng ký tự thật trong dữ liệu làm đầu vào cho bước tiếp theo"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Với từ vựng [h, e, l, o], khi suy diễn Character-RNN mỗi lần sinh một ký tự và ký tự này làm đầu vào cho bước kế tiếp.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi chỉ ghi 'Character-RNN'; người khôi phục chọn ý về quá trình suy diễn."
+ },
+ {
+  "id": "dl-orig-26",
+  "type": "mcq",
+  "topic": "nmt",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Thứ tự tính toán của cơ chế chú ý tại bước giải mã $t$ trong Seq2Seq là gì?",
+  "options": [
+   "Lấy softmax các $h_i$, cộng với $s_t$, rồi mới tính tích vô hướng",
+   "Tính $a_t=\\sum_ih_i$ trước, sau đó dùng $a_t$ để tính điểm $e^t$",
+   "Tính điểm $e^t=[s_t^Th_1,\\dots,s_t^Th_N]$, lấy softmax được $\\alpha^t$, tính $a_t=\\sum_i\\alpha_i^th_i$, rồi ghép $[a_t;s_t]$",
+   "Ghép $[h_1;\\dots;h_N]$ thành một véc-tơ rồi đưa thẳng vào softmax đầu ra"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Điểm attention là tích vô hướng giữa $s_t$ và từng trạng thái encoder. Softmax cho phân phối chú ý có tổng bằng 1. Đầu ra attention là tổng có trọng số các $h_i$, được gộp với $s_t\\in\\mathbb R^h$ thành $[a_t;s_t]\\in\\mathbb R^{2h}$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 70
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi chỉ ghi 'Attention trong Seq2Seq' (viết 'Attension'); người khôi phục chọn ý về công thức."
+ },
+ {
+  "id": "dl-orig-27",
+  "type": "mcq",
+  "topic": "nmt",
+  "difficulty": 2,
+  "source": "reconstructed",
+  "stem": "Ưu điểm của dịch máy nơ-ron (NMT) so với dịch máy thống kê (SMT) là gì?",
+  "options": [
+   "Chỉ dùng một mạng duy nhất nên huấn luyện end-to-end được, không cần tối ưu các mô-đun độc lập",
+   "NMT dễ dàng đưa thêm quy tắc dịch thủ công hơn SMT",
+   "NMT dễ giải thích và dễ gỡ rối hơn SMT",
+   "NMT cần kỹ nghệ đặc trưng thủ công nhiều hơn SMT"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "NMT có hiệu năng tốt hơn, huấn luyện end-to-end và cần ít sức người hơn. Nhược điểm là khó giải thích, khó gỡ rối và khó kiểm soát.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 25
+   },
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 52
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bản ghi chỉ ghi 'Machine Translation'; người khôi phục chọn ý so sánh NMT và SMT."
+ }
+]

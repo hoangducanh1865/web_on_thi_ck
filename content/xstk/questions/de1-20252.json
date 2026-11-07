@@ -1,0 +1,26 @@
+[
+ {
+  "id": "xstk-de1-cau1", "type": "essay", "topic": "probability", "difficulty": 2, "source": "original", "points": 2,
+  "stem": "**Câu 1 (2 điểm).** Một dây chuyền sản xuất có 4% sản phẩm bị lỗi. Một máy kiểm tra sản phẩm hoạt động như sau: nếu sản phẩm bị lỗi thì máy báo \"lỗi\" với xác suất 90%; nếu sản phẩm không bị lỗi thì máy báo \"lỗi\" với xác suất 5%.\n\na) Chọn ngẫu nhiên một sản phẩm từ dây chuyền. Tính xác suất sản phẩm được máy báo \"lỗi\".\n\nb) Một sản phẩm được kiểm tra hai lần độc lập bởi máy kiểm tra nói trên và cả hai lần đều bị báo \"lỗi\". Tính xác suất sản phẩm đó thực sự bị lỗi.",
+  "refs": [{ "file": "materials/xstk/samples/IMG_0661.JPG", "page": 1 }], "confidence": "high",
+  "notes": "Chép nguyên văn từ đề mẫu Đề số 1, MI2020, học kỳ 2025.2."
+ },
+ {
+  "id": "xstk-de1-cau2", "type": "essay", "topic": "random-variables", "difficulty": 2, "source": "original", "points": 2,
+  "stem": "**Câu 2 (2 điểm).** Thời gian hoàn thành một bài kiểm tra trắc nghiệm của sinh viên (đơn vị: phút) là biến ngẫu nhiên $X$ có phân phối đều trên đoạn $[2;8]$.\n\n(a) Giáo viên áp dụng công thức chuyển đổi điểm số $Y=2X+5$. Tính $E(Y)$ và $V(Y)$.\n\n(b) Gọi $X_1,X_2,\\dots,X_{50}$ là thời gian hoàn thành bài kiểm tra trắc nghiệm của 50 sinh viên được chọn ngẫu nhiên, độc lập và có cùng phân phối với $X$. Đặt $\\overline X=\\frac1{50}\\sum_{i=1}^{50}X_i$. Sử dụng định lý giới hạn trung tâm, tính $P(4{,}5102<\\overline X<5{,}4898)$.\n\n*Cho biết:* $\\Phi(2)=0{,}9772$.",
+  "refs": [{ "file": "materials/xstk/samples/IMG_0661.JPG", "page": 1 }], "confidence": "high",
+  "notes": "Chép nguyên văn từ đề mẫu; giá trị Φ(2) lấy từ phụ lục của đề."
+ },
+ {
+  "id": "xstk-de1-cau3", "type": "essay", "topic": "random-variables", "difficulty": 2, "source": "original", "points": 2,
+  "stem": "**Câu 3 (2 điểm).** Cho $(X,Y)$ là cặp biến ngẫu nhiên liên tục có hàm mật độ xác suất đồng thời\n\n$$f(x,y)=\\begin{cases}kx^2 & \\text{nếu } 0<y<x<3,\\\\ 0 & \\text{nếu trái lại.}\\end{cases}$$\n\n(a) Tìm hằng số $k$.\n\n(b) Tính $E(Y|X=x)$ với $0<x<3$.",
+  "refs": [{ "file": "materials/xstk/samples/IMG_0661.JPG", "page": 1 }], "confidence": "high",
+  "notes": "Chép nguyên văn từ đề mẫu."
+ },
+ {
+  "id": "xstk-de1-cau4", "type": "essay", "topic": "statistics", "difficulty": 3, "source": "original", "points": 4,
+  "stem": "**Câu 4 (4 điểm).** Để khảo sát trọng lượng sản phẩm do một nhà máy sản xuất, người ta cân thử 100 sản phẩm và thu được bảng số liệu:\n\n| Trọng lượng ($X$ gam) | 12 | 14 | 16 | 18 | 20 | 22 | 24 |\n|---|---|---|---|---|---|---|---|\n| Số sản phẩm | 11 | 12 | 16 | 20 | 14 | 18 | 9 |\n\nSản phẩm có trọng lượng lớn hơn 20 gam được xếp vào loại A.\n\n(a) Với độ tin cậy 95%, xác định cận trên của khoảng tin cậy một phía cho trọng lượng trung bình của sản phẩm.\n\n(b) Với độ tin cậy 95%, cần khảo sát thêm bao nhiêu sản phẩm để xây dựng khoảng tin cậy đối xứng cho tỷ lệ sản phẩm loại A với sai số không vượt quá 0,06?\n\n(c) Có ý kiến cho rằng trọng lượng trung bình của sản phẩm lớn hơn 20 gam. Hãy kết luận về ý kiến này với mức ý nghĩa 1%.\n\n(d) Hãy kết luận xem tỷ lệ sản phẩm loại A của nhà máy có bằng 20% hay không, với mức ý nghĩa 5%.\n\n*Cho biết:* $\\Phi(1{,}645)=0{,}95$; $\\Phi(1{,}96)=0{,}975$; $\\Phi(2{,}326)=0{,}99$.",
+  "refs": [{ "file": "materials/xstk/samples/IMG_0661.JPG", "page": 1 }], "confidence": "high",
+  "notes": "Chép nguyên văn từ đề mẫu; các giá trị Φ lấy từ phụ lục của đề."
+ }
+]

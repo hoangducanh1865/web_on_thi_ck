@@ -1,0 +1,27 @@
+{
+ "questionId": "xstk-de1-cau4",
+ "rubricVersion": 1,
+ "points": 4,
+ "reference": "Từ bảng: n=100, x̄=18,08, s²≈13,3269, s≈3,6506. Tần suất loại A (X>20): f=(18+9)/100=0,27.\n(a) n lớn, dùng phân phối chuẩn: cận trên = x̄+z₀,₀₅·s/√n=18,08+1,645·3,6506/10≈18,6805 (gam).\n(b) Sai số ε=1,96·√(f(1-f)/n)≤0,06 suy ra n≥1,96²·0,27·0,73/0,06²≈210,3, nên n≥211. Đã khảo sát 100 nên cần thêm ít nhất 111 sản phẩm.\n(c) H₀: μ=20, H₁: μ>20. Z=(18,08-20)/(3,6506/10)≈-5,2594. Miền bác bỏ Z>2,326. Z không thuộc miền bác bỏ, chưa đủ cơ sở bác bỏ H₀: ý kiến cho rằng trọng lượng trung bình lớn hơn 20 gam không được chấp nhận.\n(d) H₀: p=0,2, H₁: p≠0,2. Z=(0,27-0,2)/√(0,2·0,8/100)=0,07/0,04=1,75. Miền bác bỏ |Z|>1,96. |Z|=1,75<1,96 nên chưa đủ cơ sở bác bỏ H₀: có thể xem tỷ lệ loại A bằng 20%.",
+ "numeric": { "xbar": 18.08, "s": 3.6506, "a": 18.6805, "f": 0.27, "n_needed": 211, "n_more": 111, "z_mean": -5.2594, "z_prop": 1.75 },
+ "steps": [
+  { "id": "a1", "title": "Câu a: tính x̄ và s", "points": 0.5, "levels": [0, 0.25, 0.5],
+    "criteria": "0.5 nếu có x̄=18,08 và s≈3,65 (hoặc s²≈13,33). 0.25 nếu chỉ đúng x̄. 0 nếu sai x̄." },
+  { "id": "a2", "title": "Câu a: cận trên một phía", "points": 0.5, "levels": [0, 0.25, 0.5],
+    "criteria": "0.5 nếu dùng x̄+1,645·s/√n và ra ≈18,68. 0.25 nếu đúng công thức một phía nhưng sai số. 0 nếu dùng công thức hai phía hoặc sai giá trị tới hạn." },
+  { "id": "b1", "title": "Câu b: tần suất loại A", "points": 0.25, "levels": [0, 0.25],
+    "criteria": "0.25 nếu có f=0,27 (chỉ tính X>20, tức các nhóm 22 và 24). 0 nếu tính cả nhóm 20." },
+  { "id": "b2", "title": "Câu b: cỡ mẫu cần thiết", "points": 0.5, "levels": [0, 0.25, 0.5],
+    "criteria": "0.5 nếu lập đúng công thức và ra n≥211. 0.25 nếu công thức đúng nhưng sai số. 0 nếu sai công thức." },
+  { "id": "b3", "title": "Câu b: số sản phẩm khảo sát thêm", "points": 0.25, "levels": [0, 0.25],
+    "criteria": "0.25 nếu kết luận cần thêm ít nhất 111 sản phẩm. 0 nếu chỉ dừng ở n≥211 hoặc kết quả khác." },
+  { "id": "c1", "title": "Câu c: giả thuyết và thống kê kiểm định", "points": 0.5, "levels": [0, 0.25, 0.5],
+    "criteria": "0.5 nếu đặt H₀: μ=20, H₁: μ>20 và tính Z≈-5,26. 0.25 nếu chỉ đúng giả thuyết hoặc chỉ đúng giá trị Z. 0 nếu sai cả hai." },
+  { "id": "c2", "title": "Câu c: miền bác bỏ và kết luận", "points": 0.5, "levels": [0, 0.25, 0.5],
+    "criteria": "0.5 nếu dùng giá trị tới hạn 2,326 và kết luận chưa đủ cơ sở bác bỏ H₀, ý kiến không được chấp nhận. 0.25 nếu kết luận đúng nhưng sai giá trị tới hạn. 0 nếu kết luận sai." },
+  { "id": "d1", "title": "Câu d: giả thuyết và thống kê kiểm định", "points": 0.5, "levels": [0, 0.25, 0.5],
+    "criteria": "0.5 nếu đặt H₀: p=0,2, H₁: p≠0,2 và tính Z=1,75. 0.25 nếu chỉ đúng giả thuyết hoặc chỉ đúng giá trị Z. 0 nếu sai cả hai." },
+  { "id": "d2", "title": "Câu d: miền bác bỏ và kết luận", "points": 0.5, "levels": [0, 0.25, 0.5],
+    "criteria": "0.5 nếu dùng |Z|>1,96 và kết luận chưa đủ cơ sở bác bỏ H₀, tỷ lệ có thể xem bằng 20%. 0.25 nếu kết luận đúng nhưng sai giá trị tới hạn. 0 nếu kết luận sai." }
+ ]
+}

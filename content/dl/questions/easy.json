@@ -1,0 +1,1106 @@
+[
+ {
+  "id": "dl-easy-01",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hiện tượng underfitting có đặc điểm nào?",
+  "options": [
+   "Sai số thấp trên cả tập huấn luyện và tập kiểm tra",
+   "Mô hình quá đơn giản; sai số cao trên cả tập huấn luyện và tập kiểm tra",
+   "Bias thấp và variance cao",
+   "Mô hình quá phức tạp; sai số thấp trên tập huấn luyện nhưng cao trên tập kiểm tra"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Underfitting: mô hình quá đơn giản để biểu diễn dữ liệu, bias cao và variance thấp, sai số cao trên cả hai tập.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-02",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Điểm khác biệt chính của học sâu so với phương pháp học máy truyền thống là gì?",
+  "options": [
+   "Đòi hỏi trích xuất đặc trưng thủ công theo từng bài toán",
+   "Chỉ giải được bài toán hồi quy tuyến tính",
+   "Tự động trích xuất đặc trưng từ dữ liệu bằng mạng nơ-ron",
+   "Không cần dữ liệu huấn luyện"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Học máy truyền thống đòi hỏi trích xuất đặc trưng thủ công, phụ thuộc từng bài toán; học sâu trích chọn đặc trưng tự động từ dữ liệu.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/dl/slides/L1_Intro_to_Deep Learning 2025-2.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-03",
+  "type": "mcq",
+  "topic": "nn-basics",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Mục đích sử dụng hàm kích hoạt trong mạng nơ-ron là gì?",
+  "options": [
+   "Đưa các lớp phi tuyến vào mạng để xấp xỉ được các hàm phức tạp",
+   "Chuẩn hóa dữ liệu đầu vào về kỳ vọng 0",
+   "Thay thế hàm mất mát khi huấn luyện",
+   "Giảm số tham số của mạng"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Hàm kích hoạt tuyến tính luôn sinh ra đường phân cách tuyến tính bất kể mạng lớn cỡ nào; các lớp phi tuyến cho phép xấp xỉ hàm phức tạp.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-04",
+  "type": "mcq",
+  "topic": "nn-basics",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hàm kích hoạt ReLU6 được định nghĩa như thế nào?",
+  "options": [
+   "$x\\cdot\\sigma(6x)$",
+   "$\\min(\\max(0,x),6)$",
+   "$\\max(0,x-6)$",
+   "$\\max(0,6x)$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "ReLU6 giới hạn giá trị kích hoạt ở mức tối đa 6, để bền vững hơn khi tính toán với độ chính xác thấp.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L2_Intro_to_DNNs 2025-2.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-05",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Đầu vào kích thước $7\\times7$, filter $3\\times3$, stride 1, không padding. Đầu ra có kích thước bao nhiêu?",
+  "options": [
+   "$3\\times3$",
+   "$4\\times4$",
+   "$5\\times5$",
+   "$7\\times7$"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$H'=(H-K+2P)/S+1=(7-3+0)/1+1=5$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-easy-06",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Với filter $5\\times5$, stride 1, cần padding $P$ bằng bao nhiêu để giữ nguyên kích thước (\"same\" padding)?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "5"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "\"Same\" padding: $P=(K-1)/2=(5-1)/2=2$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 16
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-easy-07",
+  "type": "mcq",
+  "topic": "cnn",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Lớp max pooling có bao nhiêu tham số học được?",
+  "options": [
+   "Bằng số kênh $C$",
+   "$K\\times K$",
+   "$C\\times K\\times K$",
+   "0"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Pooling chỉ áp dụng hàm max hoặc avg trên từng bản đồ kích hoạt, không có tham số học được.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 30
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 32
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/cnn.py"
+ },
+ {
+  "id": "dl-easy-08",
+  "type": "mcq",
+  "topic": "cnn-arch",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "AlexNet có khoảng bao nhiêu tham số?",
+  "options": [
+   "5 triệu",
+   "60 triệu",
+   "140 triệu",
+   "60 nghìn"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "AlexNet có 60M tham số, so với 60k của LeNet-5. GoogLeNet có 5 triệu và VGGNet có 140 triệu.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 37
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 51
+   },
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 57
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-09",
+  "type": "mcq",
+  "topic": "cnn-arch",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "GoogLeNet sử dụng khối kiến trúc đặc trưng nào?",
+  "options": [
+   "Khối phần dư (residual block)",
+   "Khối LSTM",
+   "Khối passthrough (reorg)",
+   "Khối Inception"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "GoogLeNet có 22 lớp, dùng khối Inception và không có lớp kết nối đầy đủ. Khối phần dư thuộc ResNet.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 57
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-10",
+  "type": "mcq",
+  "topic": "cnn-arch",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "ResNet học biểu diễn nào thay vì học trực tiếp $H(x)$?",
+  "options": [
+   "$F(x)=H(x)+x$",
+   "$F(x)=x-H(x)^2$",
+   "$F(x)=H(x)\\cdot x$",
+   "$F(x)=H(x)-x$"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "ResNet dùng các lớp mạng để học phần dư, tức sự sai khác giữa đầu ra và đầu vào: $F(x)=H(x)-x$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L3_ConvNet 2025-2.pdf",
+    "page": 65
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-11",
+  "type": "mcq",
+  "topic": "training",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Đâu KHÔNG phải nhược điểm của hàm sigmoid được nêu trong bài giảng?",
+  "options": [
+   "Đầu ra có thể nhận giá trị âm rất lớn",
+   "Trung bình đầu ra khác 0",
+   "Tính toán hàm mũ exp() tốn kém",
+   "Nơ-ron bão hòa làm triệt tiêu gradient"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Sigmoid nhận giá trị trong khoảng [0,1]. Ba nhược điểm được nêu: bão hòa triệt tiêu gradient, trung bình đầu ra khác 0, tính exp() tốn kém.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-12",
+  "type": "mcq",
+  "topic": "training",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hàm tanh nhận giá trị trong khoảng nào?",
+  "options": [
+   "$[-1,1]$",
+   "$[0,+\\infty)$",
+   "$(-\\infty,+\\infty)$",
+   "$[0,1]$"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "tanh nhận giá trị trong [-1,1], trung bình đầu ra bằng 0, nhưng vẫn bị bão hòa và triệt tiêu gradient.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-13",
+  "type": "mcq",
+  "topic": "training",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Điều gì xảy ra nếu khởi tạo tất cả các trọng số bằng 0?",
+  "options": [
+   "Mạng tự trở thành một mạng tích chập",
+   "Mạng hội tụ nhanh hơn khởi tạo ngẫu nhiên",
+   "Gradient bùng nổ ngay ở bước đầu tiên",
+   "Tất cả các nơ-ron học và xử lý giống hệt nhau nên không có ý nghĩa"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Khởi tạo toàn 0 không có ý nghĩa do tất cả các nơ-ron đều học và xử lý giống hệt nhau.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L4_Training_neural_networks.pdf",
+    "page": 26
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-14",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hệ số ma sát $\\rho$ trong SGD + Momentum thường có giá trị nào?",
+  "options": [
+   "0.9 hoặc 0.99",
+   "1.5 hoặc 2",
+   "0.1 hoặc 0.01",
+   "Đúng bằng 0"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Lực ma sát $\\rho$ thường bằng 0.9 hoặc 0.99.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-15",
+  "type": "multi",
+  "topic": "optim",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Những chiến lược thay đổi tốc độ học nào được nêu trong bài giảng? (Chọn tất cả đáp án đúng)",
+  "options": [
+   "Tăng gấp đôi tốc độ học sau mỗi epoch",
+   "Step: thay đổi tại một số thời điểm cố định",
+   "Giảm theo cosin",
+   "Giảm tuyến tính"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Bài giảng nêu Step, giảm theo cosin, giảm tuyến tính và tỉ lệ nghịch căn bậc hai số epoch. Tốc độ học thường giảm dần, không tăng gấp đôi sau mỗi epoch.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 32
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 33
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 34
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 35
+   },
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 36
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-16",
+  "type": "mcq",
+  "topic": "optim",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Phát biểu nào đúng về tốc độ học?",
+  "options": [
+   "Chỉ tồn tại trong thuật toán Adam",
+   "Thường bắt đầu rất nhỏ và tăng dần đến cuối quá trình huấn luyện",
+   "Là tham số được học bằng lan truyền ngược",
+   "Là siêu tham số của các thuật toán tối ưu, thường bắt đầu với giá trị lớn và giảm dần theo thời gian"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Tốc độ học là siêu tham số của tất cả các thuật toán tối ưu SGD, SGD+Momentum, Adagrad, RMSProp, Adam; thường bắt đầu với giá trị lớn và giảm dần.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 32
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-17",
+  "type": "mcq",
+  "topic": "regularization",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Xác suất drop thường dùng trong Dropout là bao nhiêu?",
+  "options": [
+   "0.95",
+   "0.5",
+   "0.05",
+   "1.0"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Trong forward pass, Dropout ngẫu nhiên đặt đầu ra một số nơ-ron về 0; xác suất drop thường là 0.5.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 40
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-18",
+  "type": "mcq",
+  "topic": "regularization",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Kỹ thuật dừng sớm dừng huấn luyện khi nào?",
+  "options": [
+   "Khi độ chính xác trên tập val bắt đầu giảm",
+   "Khi tốc độ học bằng 0",
+   "Khi độ chính xác trên tập train bắt đầu tăng",
+   "Ngay sau epoch đầu tiên"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Dừng huấn luyện khi độ chính xác trên tập val bắt đầu giảm.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 38
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-19",
+  "type": "mcq",
+  "topic": "regularization",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Kỹ thuật kết hợp nhiều mô hình (model ensemble) thường giúp độ chính xác tăng khoảng bao nhiêu?",
+  "options": [
+   "50%",
+   "20%",
+   "2%",
+   "0.01%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Huấn luyện nhiều mô hình độc lập rồi kết hợp kết quả khi test; độ chính xác thường tăng 2%.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L5_Training_neural_networks_part_2_2025.pdf",
+    "page": 58
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-20",
+  "type": "mcq",
+  "topic": "hw-sw",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Phát biểu nào đúng khi so sánh GPU với CPU?",
+  "options": [
+   "GPU có ít nhân nhưng mỗi nhân rất nhanh, tốt cho tác vụ tuần tự",
+   "CPU có nhiều nhân hơn GPU nên luôn nhanh hơn khi huấn luyện",
+   "GPU có nhiều nhân, mỗi nhân chậm hơn nhưng rất tốt cho các tác vụ song song",
+   "GPU không phù hợp cho phép nhân ma trận"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "CPU ít nhân, mỗi nhân rất nhanh, tốt cho tác vụ tuần tự. GPU nhiều nhân, mỗi nhân chậm hơn, rất tốt cho tác vụ song song như nhân ma trận.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-21",
+  "type": "mcq",
+  "topic": "hw-sw",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Vì sao trong PyTorch cần gán gradient bằng 0 sau mỗi bước lặp?",
+  "options": [
+   "Vì PyTorch tích lũy (accumulate) gradient",
+   "Vì PyTorch tự xóa trọng số sau mỗi bước",
+   "Vì autograd chỉ chạy được một lần trong chương trình",
+   "Để chuyển tensor từ CPU sang GPU"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Gán gradient bằng 0 sau mỗi bước lặp vì PyTorch tích lũy gradient, điều này thuận tiện khi Backprop trong mạng RNN.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L6_Hardware_and_software_for_DL.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-22",
+  "type": "mcq",
+  "topic": "detection",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "IoU giữa hai box được tính như thế nào?",
+  "options": [
+   "Diện tích phần hợp chia cho diện tích phần giao",
+   "Khoảng cách giữa hai tâm box",
+   "Tổng diện tích hai box",
+   "Diện tích phần giao chia cho diện tích phần hợp"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "IoU = Area of Overlap / Area of Union.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 37
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-23",
+  "type": "mcq",
+  "topic": "detection",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "R-CNN tạo ra các vùng đề xuất bằng phương pháp nào?",
+  "options": [
+   "Anchor box từ k-means",
+   "Quét cửa sổ qua tất cả các vị trí",
+   "Selective Search, khoảng 2000 vùng",
+   "Mạng đề xuất vùng RPN"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "R-CNN dùng thuật toán thô như selective search để sinh khoảng 2,000 vùng đề xuất. RPN thuộc Faster R-CNN.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 24
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-24",
+  "type": "mcq",
+  "topic": "detection",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "So với mạng hai giai đoạn, mạng một giai đoạn (one-stage) thường có đặc điểm gì?",
+  "options": [
+   "Không dùng mạng CNN",
+   "Nhanh và đơn giản hơn, nhưng độ chính xác có thể không cao bằng",
+   "Luôn cần selective search",
+   "Chậm hơn nhưng luôn chính xác hơn"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Các mạng một giai đoạn thường nhanh hơn và đơn giản hơn mạng hai giai đoạn, nhưng độ chính xác có thể không cao bằng.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 69
+   },
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 110
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-25",
+  "type": "mcq",
+  "topic": "yolo",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "YOLOv1 với $S=7$, $B=2$ trên PASCAL VOC ($C=20$) có tensor đầu ra kích thước bao nhiêu?",
+  "options": [
+   "$7\\times7\\times25$",
+   "$7\\times7\\times30$",
+   "$7\\times7\\times50$",
+   "$13\\times13\\times125$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$S\\times S\\times(B\\times5+C)=7\\times7\\times(2\\times5+20)=7\\times7\\times30$.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 78
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/vision.py"
+ },
+ {
+  "id": "dl-easy-26",
+  "type": "mcq",
+  "topic": "yolo",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trong YOLOv1, ô lưới nào chịu trách nhiệm tìm kiếm một vật thể?",
+  "options": [
+   "Tất cả các ô mà vật thể phủ lên",
+   "Ô chứa tâm của vật thể",
+   "Ô có confidence thấp nhất",
+   "Ô nằm ở chính giữa ảnh"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Nếu tâm của một vật thể rơi vào ô nào thì ô đó chịu trách nhiệm tìm kiếm vật thể đó.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_Object_detection_Full_2026.pdf",
+    "page": 71
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-27",
+  "type": "mcq",
+  "topic": "yolo",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "YOLOv3 sử dụng backbone nào?",
+  "options": [
+   "VGG-16",
+   "Darknet-53",
+   "ResNet-152",
+   "Darknet-19"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "YOLOv3 xây dựng backbone mới Darknet-53, gồm 53 lớp tích chập; Darknet-19 là của YOLOv2.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L7_YOLOv3.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/dl/slides/L7_YOLOv3.pdf",
+    "page": 26
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-28",
+  "type": "mcq",
+  "topic": "segmentation",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Phân vùng ngữ nghĩa (semantic segmentation) là bài toán gì?",
+  "options": [
+   "Vẽ box quanh từng đối tượng trong ảnh",
+   "Phân lớp từng điểm ảnh, không phân biệt các đối tượng cùng lớp trong ảnh",
+   "Gán một nhãn duy nhất cho toàn bộ ảnh",
+   "Sinh ảnh mới từ véc-tơ nhiễu"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Phân vùng là phân lớp từng điểm ảnh và không phân biệt các đối tượng cùng lớp trong ảnh.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-29",
+  "type": "mcq",
+  "topic": "segmentation",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Lớp tăng độ phân giải nào có tham số học được?",
+  "options": [
+   "Tích chập chuyển vị (transposed convolution)",
+   "Unpooling kiểu Bed of Nails",
+   "Unpooling kiểu Nearest Neighbor",
+   "Max Unpooling"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Các lớp unpooling không có tham số; tích chập chuyển vị là phép upsampling có tham số huấn luyện được.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 19
+   },
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-30",
+  "type": "mcq",
+  "topic": "segmentation",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Mạng U-Net được sử dụng rộng rãi trong lĩnh vực nào?",
+  "options": [
+   "Sinh văn bản",
+   "Y tế",
+   "Nhận dạng giọng nói",
+   "Dịch máy"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "U-Net được sử dụng rộng rãi trong y tế.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L8_Semantic_segmentation.pdf",
+    "page": 48
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-31",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Phát biểu nào đúng về trọng số của RNN qua các bước thời gian?",
+  "options": [
+   "Trọng số được đặt lại về 0 sau mỗi bước",
+   "Dùng chung trọng số ở mọi bước thời gian",
+   "Mỗi bước thời gian có một bộ trọng số riêng",
+   "Chỉ bước đầu tiên có trọng số"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Khi duỗi RNN, các bước thời gian dùng chung trọng số (shared weights).",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-32",
+  "type": "multi",
+  "topic": "rnn",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "LSTM có những cổng nào? (Chọn tất cả đáp án đúng)",
+  "options": [
+   "Input gate",
+   "Reset gate",
+   "Forget gate",
+   "Output gate"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "LSTM có cổng input, output và forget. Cổng reset thuộc GRU.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 44
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 45
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 46
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 55
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-33",
+  "type": "mcq",
+  "topic": "rnn",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Bài toán phân loại sắc thái câu thuộc dạng dự đoán nào?",
+  "options": [
+   "Một đầu vào - một đầu ra",
+   "Một đầu vào - nhiều đầu ra",
+   "Nhiều đầu vào - một đầu ra",
+   "Không có đầu vào"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Phân loại sắc thái câu nhận một chuỗi từ và trả về một nhãn, tức many to one.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 15
+   },
+   {
+    "file": "materials/dl/slides/L9_RNN.pdf",
+    "page": 61
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-34",
+  "type": "mcq",
+  "topic": "nlp",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Độ dài của véc-tơ one-hot biểu diễn một từ bằng gì?",
+  "options": [
+   "Số từ trong từ điển",
+   "Kích thước cửa sổ ngữ cảnh",
+   "Số câu trong văn bản",
+   "Số ký tự của từ đó"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Biểu diễn one-hot xem từ là ký hiệu rời rạc; độ dài véc-tơ bằng số từ trong từ điển.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-35",
+  "type": "mcq",
+  "topic": "nlp",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Word2vec dùng bao nhiêu véc-tơ cho mỗi từ?",
+  "options": [
+   "3 véc-tơ: cho quá khứ, hiện tại, tương lai",
+   "Bằng số ngữ cảnh mà từ xuất hiện",
+   "1 véc-tơ duy nhất",
+   "2 véc-tơ: $v_w$ khi là từ trung tâm và $u_w$ khi là từ ngữ cảnh"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Ta dùng hai véc-tơ cho mỗi từ: $v_w$ khi $w$ là từ trung tâm và $u_w$ khi $w$ là từ ngữ cảnh ngoài.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 31
+   },
+   {
+    "file": "materials/dl/slides/L10_NLP_word_embeddings.pdf",
+    "page": 33
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-36",
+  "type": "mcq",
+  "topic": "nmt",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Các hệ thống dịch máy đầu tiên từ những năm 1950 chủ yếu dựa trên gì?",
+  "options": [
+   "Quy tắc (rule-based) và từ điển",
+   "Cơ chế chú ý",
+   "Mạng nơ-ron hồi quy",
+   "Mô hình xác suất học từ dữ liệu"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Dịch máy bắt đầu từ những năm 1950 với hệ thống chủ yếu theo quy tắc, dùng từ điển để ánh xạ các từ tiếng Nga sang tiếng Anh.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-37",
+  "type": "mcq",
+  "topic": "nmt",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Nhược điểm của giải mã tham lam (lấy argmax tại từng bước) là gì?",
+  "options": [
+   "Không sinh được token kết thúc",
+   "Chỉ dùng được khi câu đích dài hơn câu nguồn",
+   "Nếu lỡ sai ở một bước thì các bước sau sai theo, không có cách quay lại sửa",
+   "Phải duyệt toàn bộ $V^T$ phương án"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Giải mã tham lam lấy argmax tại từng bước; nếu lỡ sai ở một bước thì sai luôn các bước sau, không có cách nào quay lại để sửa.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L11_NMT.pdf",
+    "page": 33
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-38",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Autoencoder thuộc loại mô hình nào?",
+  "options": [
+   "Mô hình phát hiện đối tượng hai giai đoạn",
+   "Mô hình dịch máy thống kê",
+   "Mô hình có giám sát, cần nhãn cho từng mẫu",
+   "Mô hình không giám sát, học biểu diễn từ dữ liệu không có nhãn"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Autoencoder là mô hình không giám sát, học biểu diễn đặc trưng số chiều nhỏ hơn từ tập huấn luyện không có nhãn.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-39",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "GAN gồm những thành phần nào?",
+  "options": [
+   "Generator và discriminator đối chọi lẫn nhau",
+   "Một mạng CNN duy nhất",
+   "RNN và cơ chế chú ý",
+   "Encoder và decoder dùng chung reconstruction loss"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "GAN chứa hai mạng đối chọi: generator tạo dữ liệu giả để đánh lừa discriminator, discriminator phân biệt thật và giả.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 40
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "dl-easy-40",
+  "type": "mcq",
+  "topic": "generative",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Mục đích của mô hình sinh là gì?",
+  "options": [
+   "Học một mô hình $p_{model}(x)$ tương tự phân bố dữ liệu $p_{data}(x)$",
+   "Giảm tốc độ học theo thời gian",
+   "Gán nhãn cho từng mẫu dữ liệu có sẵn",
+   "Tăng độ phân giải của feature map"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Mô hình sinh nhận tập mẫu huấn luyện từ một phân bố và học một mô hình để biểu diễn lại phân bố đó.",
+  "refs": [
+   {
+    "file": "materials/dl/slides/L12_Generative_models.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ }
+]

@@ -218,3 +218,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# web_on_thi_ck
+materials/
+.env
+.env.*
+!.env.example
+node_modules/
+public/data/
+.vercel/
+.DS_Store
+.ruff_cache/
+tmp_*.txt
+PROMPT.md
+.vercel

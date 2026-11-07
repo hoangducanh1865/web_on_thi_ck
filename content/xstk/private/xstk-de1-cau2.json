@@ -1,0 +1,17 @@
+{
+ "questionId": "xstk-de1-cau2",
+ "rubricVersion": 1,
+ "points": 2,
+ "reference": "X~U[2;8] nên E(X)=(2+8)/2=5, V(X)=(8-2)²/12=3.\n(a) E(Y)=2E(X)+5=15; V(Y)=2²V(X)=12.\n(b) Theo định lý giới hạn trung tâm, X̄ xấp xỉ N(5; 3/50), độ lệch chuẩn √0,06≈0,2449. P(4,5102<X̄<5,4898)=Φ((5,4898-5)/0,2449)-Φ((4,5102-5)/0,2449)=Φ(2)-Φ(-2)=2Φ(2)-1=2·0,9772-1=0,9544.",
+ "numeric": { "ey": 15, "vy": 12, "b": 0.9544 },
+ "steps": [
+  { "id": "a1", "title": "Câu a: E(X)=5 và V(X)=3", "points": 0.5, "levels": [0, 0.25, 0.5],
+    "criteria": "0.5 nếu có đủ E(X)=5 và V(X)=3. 0.25 nếu chỉ đúng một trong hai. 0 nếu sai cả hai. Nếu không viết riêng E(X), V(X) nhưng E(Y), V(Y) đúng theo cách tính hợp lệ thì cho 0.5." },
+  { "id": "a2", "title": "Câu a: E(Y)=15 và V(Y)=12", "points": 0.5, "levels": [0, 0.25, 0.5],
+    "criteria": "0.5 nếu có đủ E(Y)=15 và V(Y)=12. 0.25 nếu chỉ đúng một trong hai. 0 nếu sai cả hai." },
+  { "id": "b1", "title": "Câu b: phân phối xấp xỉ của trung bình mẫu", "points": 0.5, "levels": [0, 0.5],
+    "criteria": "0.5 nếu nêu X̄ xấp xỉ phân phối chuẩn N(5; 3/50) hoặc độ lệch chuẩn ≈0,2449. 0 nếu sai tham số." },
+  { "id": "b2", "title": "Câu b: tính xác suất 0,9544", "points": 0.5, "levels": [0, 0.25, 0.5],
+    "criteria": "0.5 nếu chuẩn hóa về Φ(2)-Φ(-2) và ra 0,9544. 0.25 nếu chuẩn hóa đúng nhưng kết quả số sai. 0 nếu không chuẩn hóa đúng." }
+ ]
+}

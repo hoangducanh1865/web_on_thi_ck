@@ -1,0 +1,17 @@
+{
+ "questionId": "xstk-de1-cau1",
+ "rubricVersion": 1,
+ "points": 2,
+ "reference": "Gọi L là biến cố sản phẩm bị lỗi, B là biến cố máy báo lỗi. P(L)=0,04; P(B|L)=0,9; P(B|L̄)=0,05.\na) Công thức xác suất đầy đủ: P(B)=P(L)P(B|L)+P(L̄)P(B|L̄)=0,04·0,9+0,96·0,05=0,084.\nb) Hai lần kiểm tra độc lập khi đã biết tình trạng sản phẩm: P(B1B2|L)=0,9²=0,81; P(B1B2|L̄)=0,05²=0,0025. Công thức Bayes: P(L|B1B2)=0,04·0,81/(0,04·0,81+0,96·0,0025)=0,0324/0,0348≈0,9310.",
+ "numeric": { "a": 0.084, "b": 0.931 },
+ "steps": [
+  { "id": "a1", "title": "Câu a: lập công thức xác suất đầy đủ", "points": 0.5, "levels": [0, 0.5],
+    "criteria": "0.5 nếu viết đúng P(B)=P(L)P(B|L)+P(L̄)P(B|L̄) hoặc thay số đúng cấu trúc đó. 0 nếu không có công thức đúng." },
+  { "id": "a2", "title": "Câu a: kết quả 0,084", "points": 0.5, "levels": [0, 0.5],
+    "criteria": "0.5 nếu ra P(B)=0,084 (chấp nhận 8,4%). 0 nếu kết quả khác." },
+  { "id": "b1", "title": "Câu b: xác suất hai lần báo lỗi theo từng trường hợp", "points": 0.5, "levels": [0, 0.25, 0.5],
+    "criteria": "0.5 nếu có cả P(B1B2|L)=0,81 và P(B1B2|L̄)=0,0025. 0.25 nếu chỉ đúng một trong hai giá trị. 0 nếu không đúng giá trị nào." },
+  { "id": "b2", "title": "Câu b: công thức Bayes và kết quả", "points": 0.5, "levels": [0, 0.25, 0.5],
+    "criteria": "0.5 nếu dùng Bayes đúng và ra xấp xỉ 0,9310 (chấp nhận 0,931 hoặc 93,1%). 0.25 nếu công thức Bayes đúng nhưng kết quả số sai. 0 nếu không dùng Bayes đúng." }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "dl",
+  "name": "Học sâu và ứng dụng",
+  "code": "IT4653",
+  "description": "Trắc nghiệm theo slide kỳ 20252: một đề gốc khôi phục và bốn đề mới.",
+  "topics": [
+    { "id": "intro", "label": "Nhập môn và hàm mục tiêu", "slides": "L1" },
+    { "id": "nn-basics", "label": "Mạng nơ-ron và lan truyền ngược", "slides": "L2" },
+    { "id": "cnn", "label": "Tính toán CNN", "slides": "L3 p11-33" },
+    { "id": "cnn-arch", "label": "Kiến trúc CNN", "slides": "L3 p34-72" },
+    { "id": "training", "label": "Kích hoạt, khởi tạo, chuẩn hóa", "slides": "L4" },
+    { "id": "optim", "label": "Tối ưu và tốc độ học", "slides": "L5 p3-36" },
+    { "id": "regularization", "label": "Chống overfitting, augmentation, transfer", "slides": "L5 p37-62" },
+    { "id": "hw-sw", "label": "Phần cứng và phần mềm", "slides": "L6" },
+    { "id": "detection", "label": "Phát hiện đối tượng", "slides": "L7 Object detection" },
+    { "id": "yolo", "label": "Họ YOLO", "slides": "L7 Object detection p68-105, L7 YOLOv1 v2, YOLOv2, YOLOv3" },
+    { "id": "segmentation", "label": "Phân đoạn ảnh", "slides": "L8" },
+    { "id": "rnn", "label": "RNN, LSTM, GRU", "slides": "L9" },
+    { "id": "nlp", "label": "Biểu diễn từ", "slides": "L10" },
+    { "id": "nmt", "label": "Dịch máy và chú ý", "slides": "L11" },
+    { "id": "generative", "label": "Mô hình sinh", "slides": "L12" }
+  ],
+  "exams": ["dl-original", "dl-easy", "dl-medium", "dl-hard", "dl-mixed"]
+}

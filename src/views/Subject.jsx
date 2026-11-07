@@ -1,0 +1,181 @@
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import { loadExam, loadSubject } from '../data.js';
+import { go } from '../router.js';
+import { start } from '../session.js';
+import { getHistory, getSession, getWrong } from '../store.js';
+
+const LEVELS = { easy: 'Dễ', medium: 'Trung bình', hard: 'Khó', mixed: 'Tổng hợp' };
+const DIFFICULTIES = [
+  [1, 'Dễ'],
+  [2, 'Trung bình'],
+  [3, 'Khó'],
+];
+
+const toggled = (set, value) => {
+  const next = new Set(set);
+  if (next.has(value)) next.delete(value);
+  else next.add(value);
+  return next;
+};
+
+export const percent = (score, max) => (max ? Math.round((score / max) * 100) : 0);
+export const when = (ms) =>
+  new Date(ms).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+function Exams({ meta, history, subject }) {
+  const best = (title) => {
+    const runs = history.filter((a) => a.title === title && a.mode === 'exam');
+    return runs.length ? Math.max(...runs.map((a) => percent(a.score, a.max))) : null;
+  };
+  const begin = async (exam, mode) => {
+    const full = await loadExam(subject, exam.id);
+    start({ subject, title: exam.title, mode, ids: full.questions.map((q) => q.id), timeLimitMin: exam.timeLimitMin });
+  };
+  const essay = meta.index.every(([, , , , type]) => type === 'essay');
+  return (
+    <ul class="rows">
+      {meta.exams.map((exam) => {
+        const score = best(exam.title);
+        return (
+          <li key={exam.id} class="row" onPointerEnter={() => loadExam(subject, exam.id)}>
+            <span class="grow">
+              <strong>{exam.title}</strong>
+              <span class="muted small">
+                {exam.count} câu · {exam.timeLimitMin} phút · {LEVELS[exam.difficulty] ?? exam.difficulty}
+                {score !== null && ` · Tốt nhất ${score}%`}
+              </span>
+              <span class="muted small">{exam.description}</span>
+            </span>
+            <span class="actions">
+              {!essay && (
+                <button type="button" onClick={() => begin(exam, 'practice')}>
+                  Luyện tập
+                </button>
+              )}
+              <button type="button" class="primary" onClick={() => begin(exam, essay ? 'practice' : 'exam')}>
+                {essay ? 'Làm bài' : 'Thi thử'}
+              </button>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function Filter({ meta, subject }) {
+  const [topics, setTopics] = useState(() => new Set());
+  const [levels, setLevels] = useState(() => new Set());
+  const ids = useMemo(
+    () =>
+      meta.index
+        .filter(([, topic, level]) => (!topics.size || topics.has(topic)) && (!levels.size || levels.has(level)))
+        .map(([id]) => id),
+    [meta, topics, levels],
+  );
+  return (
+    <>
+      <div class="chips" role="group" aria-label="Chủ đề">
+        {meta.topics.map((t) => (
+          <button type="button" key={t.id} class="chip" aria-pressed={topics.has(t.id)} onClick={() => setTopics(toggled(topics, t.id))}>
+            {t.label} <span class="muted">{t.count}</span>
+          </button>
+        ))}
+      </div>
+      <div class="chips" role="group" aria-label="Độ khó">
+        {DIFFICULTIES.map(([value, label]) => (
+          <button type="button" key={value} class="chip" aria-pressed={levels.has(value)} onClick={() => setLevels(toggled(levels, value))}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        class="primary"
+        disabled={!ids.length}
+        onClick={() => start({ subject, title: `Luyện tập ${ids.length} câu`, mode: 'practice', ids, shuffled: true })}
+      >
+        Luyện {ids.length} câu
+      </button>
+    </>
+  );
+}
+
+export function Subject({ subject }) {
+  const [meta, setMeta] = useState(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    loadSubject(subject)
+      .then(setMeta)
+      .catch(() => setFailed(true));
+  }, [subject]);
+  if (failed) return <p class="notice bad">Không tìm thấy môn học này.</p>;
+  if (!meta) return <p class="muted loading">Đang tải…</p>;
+
+  const session = getSession(subject);
+  const wrong = getWrong(subject);
+  const history = getHistory(subject);
+  return (
+    <>
+      <h1>{meta.name}</h1>
+      <p class="muted">{meta.description}</p>
+
+      {session && (
+        <section class="notice">
+          <span class="grow">
+            Bài đang làm: <strong>{session.title}</strong>
+          </span>
+          <button type="button" class="primary" onClick={() => go(`s/${subject}/quiz`)}>
+            Tiếp tục
+          </button>
+        </section>
+      )}
+
+      <h2>Đề thi</h2>
+      <Exams meta={meta} history={history} subject={subject} />
+
+      <h2>Luyện theo chủ đề và độ khó</h2>
+      <p class="muted small">Không chọn gì nghĩa là lấy tất cả.</p>
+      <Filter meta={meta} subject={subject} />
+
+      {wrong.length > 0 && (
+        <>
+          <h2>Câu đã làm sai</h2>
+          <div class="row">
+            <span class="grow">{wrong.length} câu chờ làm lại</span>
+            <button
+              type="button"
+              class="primary"
+              onClick={() => start({ subject, title: `Làm lại ${wrong.length} câu sai`, mode: 'practice', ids: wrong, shuffled: true })}
+            >
+              Làm lại
+            </button>
+          </div>
+        </>
+      )}
+
+      {history.length > 0 && (
+        <>
+          <h2>Lịch sử</h2>
+          <ul class="rows">
+            {history.slice(0, 10).map((a) => (
+              <li key={a.id}>
+                <a class="row" href={`#/s/${subject}/review/${a.id}`}>
+                  <span class="grow">
+                    <strong>{a.title}</strong>
+                    <span class="muted small">
+                      {a.mode === 'exam' ? 'Thi thử' : 'Luyện tập'} · {when(a.at)}
+                    </span>
+                  </span>
+                  <span class="tag">
+                    {+a.score.toFixed(2)}/{a.max}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </>
+  );
+}
