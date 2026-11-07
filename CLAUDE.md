@@ -17,6 +17,7 @@ Exam-review web app for HUST courses. Subject 1: Deep Learning (multiple choice)
 ### Repo weight
 - `materials/` (slides, raw exams, samples) is gitignored and stays local.
 - Heavy files the web must display go to Google Drive (public link), mapped in `content/assets.json`. Never commit PDFs, images or videos larger than ~1 MB.
+- Link to a PDF page with `/view#p=N`. Drive's viewer ignores `#page=N`.
 
 ## Accuracy (most important)
 
@@ -111,4 +112,4 @@ Docusaurus was not used: its runtime conflicts with the latency goal. The app is
 - After changing the DL bank: `python3 scripts/coverage.py`
 - Drive links: `python3 scripts/check_assets.py --write`
 - Grader consistency: `node --env-file=.env scripts/grade_consistency.mjs <question-id> <file>...`
-- Deploy: `vercel build --prod --token "$VERCEL_ACCESS_TOKEN"`, then `vercel deploy --prebuilt --prod --token "$VERCEL_ACCESS_TOKEN"`
+- Deploy: `npx vercel@latest build --prod --yes --token "$VERCEL_ACCESS_TOKEN"`, then `npx vercel@latest deploy --prebuilt --prod --yes --token "$VERCEL_ACCESS_TOKEN"`. The global CLI 46 rejects Node 24, and the build needs `pnpm` on PATH (`corepack enable`).

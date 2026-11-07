@@ -40,7 +40,8 @@ function render(source, inline = false) {
 function refLink(ref, assets) {
   const name = path.basename(ref.file).replace(/\.[^.]+$/, '').replaceAll('_', ' ');
   const asset = assets[ref.file];
-  return { label: `${name}, trang ${ref.page}`, url: asset ? `${asset.url}#page=${ref.page}` : null };
+  // Drive's viewer opens a page with #p=N; it ignores the usual #page=N.
+  return { label: `${name}, trang ${ref.page}`, url: asset ? `${asset.url}#p=${ref.page}` : null };
 }
 
 function compile(q, assets) {
