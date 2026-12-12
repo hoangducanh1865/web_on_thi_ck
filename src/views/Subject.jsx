@@ -63,39 +63,38 @@ function Exams({ meta, history, subject }) {
   );
 }
 
-// Outlines to read and learn by heart. A section with a topic also offers its questions.
-function Docs({ meta, subject }) {
-  const byTopic = useMemo(() => {
-    const map = new Map();
-    for (const [id, topic] of meta.index) map.set(topic, [...(map.get(topic) ?? []), id]);
-    return map;
-  }, [meta]);
-  return meta.docs.map((doc) => (
-    <section key={doc.url} class="doc">
-      <div class="doc-head">
-        <span class="grow">
-          <strong>{doc.title}</strong>
-          <span class="muted small">
-            {doc.pages} trang{doc.note && ` · ${doc.note}`}
-          </span>
-        </span>
-        <a class="button" href={doc.url} target="_blank" rel="noopener">
-          Mở đề cương
-        </a>
-      </div>
+// Questions of each outline entry's topic, for its Luyện button.
+export function topicIds(meta) {
+  const map = new Map();
+  for (const [id, topic] of meta.index) map.set(topic, [...(map.get(topic) ?? []), id]);
+  return map;
+}
+
+// Outlines to read and learn by heart: each entry opens in the reader, or in the PDF when
+// it has no text version. A topic adds a button that practises that topic's questions.
+function Outline({ meta, subject }) {
+  const byTopic = useMemo(() => topicIds(meta), [meta]);
+  return (
+    <>
       <ol class="toc">
-        {doc.sections.map((section) => {
-          const ids = section.topic && byTopic.get(section.topic);
+        {meta.outline.map((entry) => {
+          const ids = entry.topic && byTopic.get(entry.topic);
           return (
-            <li key={section.url}>
-              <a class="grow" href={section.url} target="_blank" rel="noopener">
-                {section.label} <span class="muted small">· tr. {section.page}</span>
-              </a>
+            <li key={entry.id}>
+              {entry.read ? (
+                <a class="grow" href={`#/s/${subject}/read/${entry.id}`}>
+                  {entry.label}
+                </a>
+              ) : (
+                <a class="grow" href={entry.pdf} target="_blank" rel="noopener">
+                  {entry.label} <span class="muted small">· PDF tr. {entry.page}</span>
+                </a>
+              )}
               {ids && (
                 <button
                   type="button"
                   class="chip"
-                  onClick={() => start({ subject, title: section.label, mode: 'practice', ids, shuffled: true })}
+                  onClick={() => start({ subject, title: entry.label, mode: 'practice', ids, shuffled: true })}
                 >
                   Luyện {ids.length}
                 </button>
@@ -104,8 +103,20 @@ function Docs({ meta, subject }) {
           );
         })}
       </ol>
-    </section>
-  ));
+      <p class="muted small">
+        Bản PDF gốc:{' '}
+        {meta.docs.map((doc, i) => (
+          <span key={doc.url}>
+            {i > 0 && ' · '}
+            <a href={doc.url} target="_blank" rel="noopener">
+              {doc.title}
+            </a>{' '}
+            ({doc.pages} trang)
+          </span>
+        ))}
+      </p>
+    </>
+  );
 }
 
 function Filter({ meta, subject }) {
@@ -176,11 +187,11 @@ export function Subject({ subject }) {
         </section>
       )}
 
-      {meta.docs?.length > 0 && (
+      {meta.outline?.length > 0 && (
         <>
           <h2>Đề cương</h2>
-          <p class="muted small">Bấm vào một câu để mở đề cương đúng trang đó; nút Luyện mở trắc nghiệm của câu.</p>
-          <Docs meta={meta} subject={subject} />
+          <p class="muted small">Bấm vào một câu để đọc ngay trên web; nút Luyện mở trắc nghiệm của câu đó.</p>
+          <Outline meta={meta} subject={subject} />
         </>
       )}
 

@@ -2,83 +2,107 @@
   "id": "tthcm",
   "name": "Tư tưởng Hồ Chí Minh",
   "code": "SSH1151",
-  "description": "Trắc nghiệm bám 11 vấn đề ôn tập kỳ 2026.1 (vấn đề 6 theo đề cương giữa kỳ: tự chỉnh đốn, tự đổi mới).",
+  "description": "Đọc đề cương 11 vấn đề ôn tập kỳ 2026.1 ngay trên web, kèm trắc nghiệm theo từng vấn đề (vấn đề 6 theo đề cương giữa kỳ: tự chỉnh đốn, tự đổi mới).",
   "docs": [
     {
       "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
-      "title": "Đề cương ôn tập Tư tưởng Hồ Chí Minh, kỳ 2026.1",
-      "note": "Vấn đề 6 học theo đề cương giữa kỳ bên dưới.",
-      "sections": [
-        {
-          "label": "Phạm vi thi và cách làm bài",
-          "page": 2
-        },
-        {
-          "label": "Vấn đề 1. Cơ sở lý luận hình thành tư tưởng",
-          "page": 4,
-          "topic": "v1"
-        },
-        {
-          "label": "Vấn đề 2. Con đường cách mạng vô sản",
-          "page": 9,
-          "topic": "v2"
-        },
-        {
-          "label": "Vấn đề 3. Lực lượng cách mạng giải phóng dân tộc",
-          "page": 13,
-          "topic": "v3"
-        },
-        {
-          "label": "Vấn đề 4. Nguyên tắc tập trung dân chủ",
-          "page": 16,
-          "topic": "v4"
-        },
-        {
-          "label": "Vấn đề 5. Tự phê bình và phê bình",
-          "page": 19,
-          "topic": "v5"
-        },
-        {
-          "label": "Vấn đề 7. Nhà nước pháp quyền",
-          "page": 25,
-          "topic": "v7"
-        },
-        {
-          "label": "Vấn đề 8. Lực lượng khối đại đoàn kết",
-          "page": 28,
-          "topic": "v8"
-        },
-        {
-          "label": "Vấn đề 9. Phương thức xây dựng khối đại đoàn kết",
-          "page": 31,
-          "topic": "v9"
-        },
-        {
-          "label": "Vấn đề 10. Chuẩn mực đạo đức cách mạng",
-          "page": 34,
-          "topic": "v10"
-        },
-        {
-          "label": "Vấn đề 11. Văn hóa và quan hệ với các lĩnh vực",
-          "page": 38,
-          "topic": "v11"
-        },
-        {
-          "label": "Phụ lục: ngân hàng ý liên hệ cho phần mở rộng",
-          "page": 42
-        }
-      ]
+      "title": "Đề cương ôn tập kỳ 2026.1 (11 vấn đề)"
     },
     {
       "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
-      "title": "Đề cương giữa kỳ 2026.1",
-      "sections": [
-        {
-          "label": "Vấn đề 6. Đảng thường xuyên tự chỉnh đốn, tự đổi mới",
-          "page": 27,
-          "topic": "v6"
-        }
-      ]
+      "title": "Đề cương giữa kỳ 2026.1 (vấn đề 1-7, bản cập nhật)"
+    }
+  ],
+  "outline": [
+    {
+      "id": "intro",
+      "label": "Phạm vi thi và cách làm bài",
+      "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+      "page": 2,
+      "note": "Bảng phạm vi ghi vấn đề 6 là “liên hệ mật thiết với nhân dân”; trên web, vấn đề 6 học theo đề cương giữa kỳ: Đảng thường xuyên tự chỉnh đốn, tự đổi mới."
+    },
+    {
+      "id": "v1",
+      "label": "Vấn đề 1. Cơ sở lý luận hình thành tư tưởng",
+      "topic": "v1",
+      "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+      "page": 4
+    },
+    {
+      "id": "v2",
+      "label": "Vấn đề 2. Con đường cách mạng vô sản",
+      "topic": "v2",
+      "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+      "page": 10
+    },
+    {
+      "id": "v3",
+      "label": "Vấn đề 3. Lực lượng cách mạng giải phóng dân tộc",
+      "topic": "v3",
+      "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+      "page": 15
+    },
+    {
+      "id": "v4",
+      "label": "Vấn đề 4. Nguyên tắc tập trung dân chủ",
+      "topic": "v4",
+      "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+      "page": 19
+    },
+    {
+      "id": "v5",
+      "label": "Vấn đề 5. Tự phê bình và phê bình",
+      "topic": "v5",
+      "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+      "page": 23
+    },
+    {
+      "id": "v6",
+      "label": "Vấn đề 6. Đảng thường xuyên tự chỉnh đốn, tự đổi mới",
+      "topic": "v6",
+      "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+      "page": 27
+    },
+    {
+      "id": "v7",
+      "label": "Vấn đề 7. Nhà nước pháp quyền",
+      "topic": "v7",
+      "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+      "page": 31
+    },
+    {
+      "id": "v8",
+      "label": "Vấn đề 8. Lực lượng khối đại đoàn kết",
+      "topic": "v8",
+      "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+      "page": 28
+    },
+    {
+      "id": "v9",
+      "label": "Vấn đề 9. Phương thức xây dựng khối đại đoàn kết",
+      "topic": "v9",
+      "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+      "page": 31
+    },
+    {
+      "id": "v10",
+      "label": "Vấn đề 10. Chuẩn mực đạo đức cách mạng",
+      "topic": "v10",
+      "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+      "page": 34
+    },
+    {
+      "id": "v11",
+      "label": "Vấn đề 11. Văn hóa và quan hệ với các lĩnh vực",
+      "topic": "v11",
+      "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+      "page": 38
+    },
+    {
+      "id": "appendix",
+      "label": "Phụ lục: ngân hàng ý liên hệ cho phần mở rộng",
+      "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+      "page": 42
     }
   ],
   "topics": [

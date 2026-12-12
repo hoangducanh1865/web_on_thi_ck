@@ -44,17 +44,22 @@ function refLink(ref, assets) {
   return { label: `${name}, trang ${ref.page}`, url: asset ? `${asset.url}#p=${ref.page}` : null };
 }
 
-// Outlines to read: each section opens the Drive viewer at its page.
-function compileDocs(docs = [], assets, manifest) {
-  return docs.map(({ file, sections, ...doc }) => {
-    const { url } = assets[file];
-    return {
-      ...doc,
-      url,
-      pages: manifest[file].pages,
-      sections: sections.map((s) => ({ ...s, url: `${url}#p=${s.page}` })),
-    };
-  });
+// Outlines (đề cương): full PDFs, and one entry per question that opens in the reader when
+// content/<subject>/outline/<id>.md exists, else in the Drive viewer at its page.
+async function buildOutline(id, subject, assets, manifest) {
+  const docs = (subject.docs ?? []).map(({ file, ...doc }) => ({ ...doc, url: assets[file].url, pages: manifest[file].pages }));
+  const outline = [];
+  for (const { file, ...entry } of subject.outline ?? []) {
+    const md = await readFile(path.join(CONTENT, id, 'outline', `${entry.id}.md`), 'utf8').catch(() => null);
+    if (md !== null) {
+      const html = marked.parse(md);
+      const stray = html.replace(/<[^>]+>/g, '').match(/.{0,30}\*\*.{0,30}/);
+      if (stray) throw new Error(`${id}/outline/${entry.id}.md: unrendered emphasis near "${stray[0]}"`);
+      await emit(`${id}/outline/${entry.id}.json`, { html });
+    }
+    outline.push({ ...entry, pdf: `${assets[file].url}#p=${entry.page}`, read: md !== null });
+  }
+  return { docs, outline };
 }
 
 function compile(q, assets) {
@@ -101,7 +106,7 @@ async function buildSubject(id, assets, manifest) {
 
   await emit(`${id}/index.json`, {
     ...subject,
-    docs: compileDocs(subject.docs, assets, manifest),
+    ...(await buildOutline(id, subject, assets, manifest)),
     exams,
     topics,
     index: all.map((q) => [q.id, q.topic, q.difficulty, owner.get(q.id), q.type]),

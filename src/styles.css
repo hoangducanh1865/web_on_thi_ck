@@ -150,14 +150,32 @@ a.button {
   text-decoration: none;
 }
 
-.doc { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.doc + .doc { margin-top: 10px; }
-.doc-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 12px 14px; }
-.doc-head .grow { display: grid; gap: 2px; flex-basis: 240px; }
-.toc li { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-top: 1px solid var(--line); }
-.toc a { padding: 10px 0; color: var(--ink); text-decoration: none; }
+a.button.ghost-link { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 400; }
+
+.toc { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.toc li { display: flex; align-items: center; gap: 10px; padding: 0 14px; }
+.toc li + li { border-top: 1px solid var(--line); }
+.toc a { padding: 11px 0; color: var(--ink); text-decoration: none; }
 .toc a:hover { color: var(--accent); }
 .toc .chip { flex-shrink: 0; min-height: 34px; }
+
+.reader-top { margin: 16px 0 0; }
+.reader-top + h1 { margin-top: 4px; }
+.prose { font-size: 1.0625rem; line-height: 1.7; overflow-wrap: anywhere; }
+.prose p { margin: 10px 0; }
+.prose h3 { margin: 26px 0 8px; font-size: 1.1rem; line-height: 1.35; }
+.prose ul, .prose ol { margin: 8px 0; padding-left: 1.4em; list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose ul ul { list-style: circle; }
+.prose li { margin: 5px 0; }
+.prose li > p { margin: 5px 0; }
+.prose blockquote { margin: 12px 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); font-style: italic; }
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.5; }
+.prose th, .prose td { min-width: 7.5em; padding: 6px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose th { background: var(--accent-soft); }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 32px 0 8px; }
+.pager .next { text-align: right; }
+@media (max-width: 520px) { .pager { grid-template-columns: 1fr; } }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .chip { min-height: 38px; padding: 0 12px; border-radius: 999px; font-size: 0.9rem; }

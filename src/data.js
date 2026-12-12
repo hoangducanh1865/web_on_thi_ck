@@ -22,6 +22,7 @@ export const loadRegistry = () => getJSON('/data/registry.json');
 export const loadSubject = (id) => getJSON(`/data/${id}/index.json`);
 export const loadExam = (subject, exam) => getJSON(`/data/${subject}/exams/${exam}.json`);
 export const loadTopic = (subject, topic) => getJSON(`/data/${subject}/topics/${topic}.json`);
+export const loadOutline = (subject, id) => getJSON(`/data/${subject}/outline/${id}.json`);
 
 // Fetch only the files that hold these questions, then return them in the given order.
 export async function loadQuestions(subject, ids) {

@@ -110,6 +110,7 @@ Docusaurus was not used: its runtime conflicts with the latency goal. The app is
 - Build: `corepack pnpm build` (validate, content, Vite, leak check on `dist/`)
 - After changing `materials/`: `python3 scripts/make_manifest.py`
 - After changing the DL bank: `python3 scripts/coverage.py`
+- After changing an outline source (LaTeX in `materials/*/tex`, KTCT PDF): `python3 scripts/import_outlines.py --check`
 - Drive links: `python3 scripts/check_assets.py --write`
 - Grader consistency: `node --env-file=.env scripts/grade_consistency.mjs <question-id> <file>...`
 - Deploy: `npx vercel@latest build --prod --yes --token "$VERCEL_ACCESS_TOKEN"`, then `npx vercel@latest deploy --prebuilt --prod --yes --token "$VERCEL_ACCESS_TOKEN"`. The global CLI 46 rejects Node 24, and the build needs `pnpm` on PATH (`corepack enable`).

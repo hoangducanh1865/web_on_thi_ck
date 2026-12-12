@@ -119,6 +119,10 @@
   "pages": 25,
   "bytes": 174987
  },
+ "materials/lsd/tex/body.tex": {
+  "pages": 1,
+  "bytes": 75636
+ },
  "materials/tthcm/De_cuong_TTHCM_20261.pdf": {
   "pages": 44,
   "bytes": 251340
@@ -126,6 +130,38 @@
  "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf": {
   "pages": 37,
   "bytes": 246890
+ },
+ "materials/tthcm/tex/c2.tex": {
+  "pages": 1,
+  "bytes": 19329
+ },
+ "materials/tthcm/tex/c3.tex": {
+  "pages": 1,
+  "bytes": 32306
+ },
+ "materials/tthcm/tex/c4.tex": {
+  "pages": 1,
+  "bytes": 43839
+ },
+ "materials/tthcm/tex/c5.tex": {
+  "pages": 1,
+  "bytes": 19719
+ },
+ "materials/tthcm/tex/c6.tex": {
+  "pages": 1,
+  "bytes": 26573
+ },
+ "materials/tthcm/tex/gioi_thieu.tex": {
+  "pages": 1,
+  "bytes": 3716
+ },
+ "materials/tthcm/tex/ngan_hang.tex": {
+  "pages": 1,
+  "bytes": 8348
+ },
+ "materials/tthcm/tex/tu_chinh_don.tex": {
+  "pages": 1,
+  "bytes": 14989
  },
  "materials/xstk/fixtures/blank.jpg": {
   "pages": 1,
