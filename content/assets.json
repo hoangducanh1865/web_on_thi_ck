@@ -58,5 +58,61 @@
  "materials/dl/slides/L9_RNN.pdf": {
   "url": "https://drive.google.com/file/d/1mnwVpE8wKsL1pz0FiJix11FyrXq2jUgQ/view",
   "public": true
+ },
+ "materials/hgy/slides/L0_Gioi_thieu_mon_hoc.pdf": {
+  "url": "https://drive.google.com/file/d/1chJpLyLoRSro2dglqWmPlWRNxViQQSP6/view",
+  "public": true
+ },
+ "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf": {
+  "url": "https://drive.google.com/file/d/1ddpVQ8KVV9jr7zgTVnbJBQRw_NRHf0gV/view",
+  "public": true
+ },
+ "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf": {
+  "url": "https://drive.google.com/file/d/140zeqDITb5Rb9vMIR6gOUm0RtJAvcdnb/view",
+  "public": true
+ },
+ "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf": {
+  "url": "https://drive.google.com/file/d/1mBdKZWHMlylTB6Cx-880paxhIPGkMFGt/view",
+  "public": true
+ },
+ "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf": {
+  "url": "https://drive.google.com/file/d/1C3m9TFXPYmLwSbbi7Kus3DEeyICqRbcn/view",
+  "public": true
+ },
+ "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf": {
+  "url": "https://drive.google.com/file/d/15CZaCtuWAbNRlWUI3cwvnZE1r5bUSpwX/view",
+  "public": true
+ },
+ "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf": {
+  "url": "https://drive.google.com/file/d/1inq0vSSa0iK7CairQQNvV4X6akdi8ymu/view",
+  "public": true
+ },
+ "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf": {
+  "url": "https://drive.google.com/file/d/1uOleJ3YYhzatQyLwg_5E6Si8kMaod1yi/view",
+  "public": true
+ },
+ "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf": {
+  "url": "https://drive.google.com/file/d/1M5VZuqzpHRsb4HEDQtJQGQzF11vnlKuI/view",
+  "public": true
+ },
+ "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf": {
+  "url": "https://drive.google.com/file/d/1Z3t6iNMHp-GCKwkAOMNej3V2KbaI72Q5/view",
+  "public": true
+ },
+ "materials/ktct/KTCT_Bai_tap_20252.pdf": {
+  "url": "https://drive.google.com/file/d/1Q9Q0rNt0-rEh9hw7VKCByufD1cguVLe3/view",
+  "public": true
+ },
+ "materials/lsd/De_cuong_Lich_su_Dang.pdf": {
+  "url": "https://drive.google.com/file/d/1I7zA3zCbWDxSZPLksBmzUsR59c0sg0ZS/view",
+  "public": true
+ },
+ "materials/tthcm/De_cuong_TTHCM_20261.pdf": {
+  "url": "https://drive.google.com/file/d/1L52ryGd8p5yzjp_HS0pDMMMPNZt332hZ/view",
+  "public": true
+ },
+ "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf": {
+  "url": "https://drive.google.com/file/d/1SHLoPsEqrR3ssEwxDZwtWC28PhIQ3uV3/view",
+  "public": true
  }
 }

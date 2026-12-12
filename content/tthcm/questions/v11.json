@@ -1,0 +1,306 @@
+[
+ {
+  "id": "tthcm-v11-01",
+  "type": "mcq",
+  "topic": "v11",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh đưa ra định nghĩa văn hóa vào thời gian nào, trong hoàn cảnh nào?",
+  "options": [
+   "Tháng 8/1943, khi bị giam trong nhà tù Tưởng Giới Thạch",
+   "Tháng 9/1945, sau khi đọc Tuyên ngôn độc lập",
+   "Năm 1925, khi ở Quảng Châu",
+   "Năm 1969, trong Di chúc"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Định nghĩa văn hóa (8/1943, trong nhà tù Tưởng Giới Thạch).",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 38
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v11-02",
+  "type": "mcq",
+  "topic": "v11",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo định nghĩa năm 1943, loài người sáng tạo và phát minh ra văn hóa vì lý do gì?",
+  "options": [
+   "Vì nhu cầu giải trí",
+   "Vì muốn thống trị các dân tộc khác",
+   "Vì yêu cầu của tôn giáo",
+   "Vì lẽ sinh tồn cũng như mục đích của cuộc sống"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "\"Vì lẽ sinh tồn cũng như mục đích của cuộc sống, loài người mới sáng tạo và phát minh ra ngôn ngữ, chữ viết, đạo đức, pháp luật, khoa học, tôn giáo, văn học, nghệ thuật...\"",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 38
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v11-03",
+  "type": "mcq",
+  "topic": "v11",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Định nghĩa văn hóa năm 1943 của Hồ Chí Minh là quan niệm theo nghĩa nào?",
+  "options": [
+   "Chỉ là văn học, nghệ thuật",
+   "Nghĩa hẹp hơn: chỉ trường học, xóa mù chữ",
+   "Nghĩa hẹp: chỉ đời sống tinh thần của xã hội",
+   "Nghĩa rộng: tổng hợp mọi phương thức sinh hoạt, gồm cả giá trị vật chất và tinh thần"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Đây là quan niệm theo nghĩa rộng duy nhất của Người, bao gồm cả giá trị vật chất và tinh thần.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 38
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v11-04",
+  "type": "mcq",
+  "topic": "v11",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Cách tiếp cận văn hóa theo nghĩa \"hẹp hơn\" (trường học, xóa mù chữ, biết đọc biết viết) thường được Hồ Chí Minh dùng khi nào?",
+  "options": [
+   "Khi làm việc với Quốc tế Cộng sản",
+   "Khi nói chuyện với đồng bào miền núi",
+   "Khi viết Tuyên ngôn độc lập",
+   "Khi soạn Hiến pháp"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Nghĩa hẹp hơn: trường học, số người đi học, xóa mù chữ, biết đọc biết viết (thường dùng khi nói với đồng bào miền núi).",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 38
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v11-05",
+  "type": "mcq",
+  "topic": "v11",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Sau năm 1945, Hồ Chí Minh chủ yếu bàn về văn hóa theo nghĩa nào?",
+  "options": [
+   "Nghĩa rộng: tổng hợp mọi phương thức sinh hoạt",
+   "Phương thức sử dụng công cụ sinh hoạt",
+   "Văn hóa vật chất",
+   "Nghĩa hẹp: đời sống tinh thần của xã hội, thuộc kiến trúc thượng tầng"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Sau 1945, Người chủ yếu dùng nghĩa hẹp (kiến trúc thượng tầng, đời sống tinh thần).",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 38
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v11-06",
+  "type": "mcq",
+  "topic": "v11",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, bốn vấn đề nào trong đời sống xã hội được coi là quan trọng ngang nhau?",
+  "options": [
+   "Chính trị, kinh tế, văn hóa, xã hội",
+   "Đảng, Nhà nước, Mặt trận, đoàn thể",
+   "Giáo dục, y tế, khoa học, môi trường",
+   "Quân sự, ngoại giao, kinh tế, văn hóa"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Chính trị, kinh tế, văn hóa, xã hội là bốn vấn đề quan trọng ngang nhau, tác động qua lại.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 38
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v11-07",
+  "type": "mcq",
+  "topic": "v11",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, quan hệ giữa văn hóa và chính trị ở nước thuộc địa là gì?",
+  "options": [
+   "Văn hóa hoàn toàn độc lập với chính trị",
+   "Văn hóa phải được giải phóng trước chính trị",
+   "Chính trị phục vụ văn hóa, văn hóa không phục vụ chính trị",
+   "Phải giải phóng chính trị trước để mở đường cho văn hóa; văn hóa không thể đứng ngoài mà phải ở trong chính trị"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Ở nước thuộc địa phải giải phóng chính trị trước để mở đường cho văn hóa; văn hóa \"không thể đứng ngoài mà phải ở trong chính trị\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 38
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v11-08",
+  "type": "mcq",
+  "topic": "v11",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, văn hóa có quan hệ thế nào với kinh tế?",
+  "options": [
+   "Văn hóa hoàn toàn phụ thuộc thụ động vào kinh tế",
+   "Văn hóa và kinh tế không liên quan",
+   "Văn hóa quyết định hoàn toàn kinh tế",
+   "Cơ sở hạ tầng kiến thiết rồi văn hóa mới kiến thiết được, nhưng văn hóa tác động tích cực trở lại kinh tế"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "\"Cơ sở hạ tầng của xã hội có kiến thiết rồi, văn hóa mới kiến thiết được\"; nhưng văn hóa không hoàn toàn phụ thuộc mà tác động tích cực trở lại kinh tế.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 38
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v11-09",
+  "type": "mcq",
+  "topic": "v11",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Câu \"xã hội thế nào văn hóa thế ấy\" thể hiện quan hệ giữa văn hóa với lĩnh vực nào?",
+  "options": [
+   "Xã hội",
+   "Đạo đức",
+   "Kinh tế",
+   "Chính trị"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Văn hóa - xã hội: \"xã hội thế nào văn hóa thế ấy\"; dưới chế độ nô lệ thì văn nghệ cũng bị nô lệ.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 38
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v11-10",
+  "type": "mcq",
+  "topic": "v11",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Về nội dung, bản sắc văn hóa dân tộc theo Hồ Chí Minh bao gồm những gì?",
+  "options": [
+   "Cách cảm, cách nghĩ",
+   "Yêu nước, thương nòi, độc lập, tự cường, tự tôn dân tộc",
+   "Kiến trúc, trang phục, ẩm thực",
+   "Ngôn ngữ, phong tục, tập quán, lễ hội"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Bản sắc: nội dung - yêu nước, thương nòi, độc lập, tự cường, tự tôn dân tộc; hình thức - ngôn ngữ, phong tục, tập quán, lễ hội, cách cảm, cách nghĩ.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 38
+   },
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 39
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v11-11",
+  "type": "mcq",
+  "topic": "v11",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, nguyên tắc tiếp thu văn hóa nhân loại là gì?",
+  "options": [
+   "Tiếp thu nguyên vẹn văn hóa phương Tây",
+   "Khép kín, không tiếp thu văn hóa nước ngoài",
+   "Lấy văn hóa dân tộc làm gốc",
+   "Chỉ tiếp thu văn hóa phương Đông"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mục đích tiếp thu: làm giàu văn hóa Việt Nam; nội dung: toàn diện Đông, Tây, kim, cổ; tiêu chí: cái gì hay, cái gì tốt thì học; nguyên tắc: lấy văn hóa dân tộc làm gốc.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 39
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v11-12",
+  "type": "mcq",
+  "topic": "v11",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, tiêu chí tiếp thu văn hóa nhân loại là gì?",
+  "options": [
+   "Cái gì phổ biến trên mạng thì học",
+   "Cái gì của nước lớn thì học",
+   "Cái gì mới thì học",
+   "Cái gì hay, cái gì tốt thì học"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Tiêu chí: cái gì hay, cái gì tốt thì học; \"Tây phương hay Đông phương có cái gì tốt ta học lấy để tạo ra một nền văn hóa Việt Nam\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 39
+   }
+  ],
+  "confidence": "high"
+ }
+]

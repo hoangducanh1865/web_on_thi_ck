@@ -1,0 +1,302 @@
+[
+ {
+  "id": "tthcm-v3-01",
+  "type": "mcq",
+  "topic": "v3",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, lực lượng của cách mạng giải phóng dân tộc là ai?",
+  "options": [
+   "Giai cấp công nhân và tư sản dân tộc",
+   "Toàn dân tộc, lấy liên minh công - nông làm nền tảng",
+   "Chỉ giai cấp công nhân",
+   "Tầng lớp trí thức yêu nước"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Cách mạng giải phóng dân tộc phải dựa trên lực lượng đại đoàn kết toàn dân tộc, lấy liên minh công - nông làm nền tảng.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v3-02",
+  "type": "mcq",
+  "topic": "v3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Câu \"Không có sự đồng tình ủng hộ của đại đa số nhân dân lao động đối với đội tiên phong của mình... thì cách mạng vô sản không thể thực hiện được\" là của ai?",
+  "options": [
+   "Hồ Chí Minh",
+   "V.I.Lênin",
+   "C.Mác",
+   "Ph.Ăngghen"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Cơ sở lý luận của quan điểm: Lênin khẳng định câu trên; chủ nghĩa Mác - Lênin coi cách mạng là sự nghiệp của quần chúng.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v3-03",
+  "type": "mcq",
+  "topic": "v3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh viết: \"cách mệnh là việc chung cả dân chúng chứ không phải việc...\" Vế còn thiếu là gì?",
+  "options": [
+   "\"của giai cấp tư sản\"",
+   "\"của riêng Đảng\"",
+   "\"một hai người\"",
+   "\"của tầng lớp trí thức\""
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "\"cách mệnh là việc chung cả dân chúng chứ không phải việc một hai người\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v3-04",
+  "type": "mcq",
+  "topic": "v3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Câu \"Dân tộc cách mệnh thì chưa phân giai cấp, nghĩa là sĩ, nông, công, thương đều nhất trí chống lại cường quyền\" thể hiện quan điểm gì?",
+  "options": [
+   "Liên minh công - nông là gốc của cách mạng",
+   "Cách mạng phải do giai cấp tư sản lãnh đạo",
+   "Cách mạng chỉ cần giai cấp công nhân",
+   "Lực lượng cách mạng giải phóng dân tộc là toàn dân"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Câu trích thuộc luận điểm \"lực lượng cách mạng là toàn dân\": ở thuộc địa, mọi giai cấp, tầng lớp (trừ tay sai) đều mâu thuẫn với đế quốc.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v3-05",
+  "type": "mcq",
+  "topic": "v3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo Sách lược vắn tắt (1930), đối với phú nông, trung, tiểu địa chủ và tư sản Việt Nam chưa rõ mặt phản cách mạng, Đảng phải làm gì?",
+  "options": [
+   "Lợi dụng, ít ra làm cho họ trung lập",
+   "Đánh đổ ngay",
+   "Tịch thu tài sản chia cho dân nghèo",
+   "Coi là gốc của cách mạng"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Sách lược vắn tắt: thu phục công nhân, tập hợp dân cày, liên lạc tiểu tư sản, trí thức, trung nông; với phú nông, trung, tiểu địa chủ, tư sản Việt Nam chưa rõ mặt phản cách mạng thì lợi dụng, ít ra làm cho họ trung lập.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v3-06",
+  "type": "mcq",
+  "topic": "v3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong Sách lược vắn tắt (1930), Đảng chủ trương dựa vào lực lượng nào để làm thổ địa cách mạng?",
+  "options": [
+   "Tư sản dân tộc",
+   "Dân cày nghèo",
+   "Phú nông",
+   "Trung, tiểu địa chủ"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Sách lược vắn tắt: tập hợp đại bộ phận dân cày, dựa vào dân cày nghèo làm thổ địa cách mạng.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v3-07",
+  "type": "mcq",
+  "topic": "v3",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Câu \"Hễ là người Việt Nam thì phải đứng lên đánh thực dân Pháp để cứu Tổ quốc\" trích từ văn kiện nào?",
+  "options": [
+   "Đường cách mệnh (1927)",
+   "Lời kêu gọi toàn quốc kháng chiến (12/1946)",
+   "Di chúc (1969)",
+   "Tuyên ngôn độc lập (9/1945)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Lời kêu gọi toàn quốc kháng chiến (12/1946): \"Bất kỳ đàn ông, đàn bà... Hễ là người Việt Nam thì phải đứng lên đánh thực dân Pháp để cứu Tổ quốc\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v3-08",
+  "type": "mcq",
+  "topic": "v3",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, lực lượng nào là \"người chủ cách mệnh\", là \"gốc cách mệnh\"?",
+  "options": [
+   "Trí thức",
+   "Công nông",
+   "Tiểu tư sản",
+   "Tư sản dân tộc"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "\"Công nông là người chủ cách mệnh... là gốc cách mệnh\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v3-09",
+  "type": "mcq",
+  "topic": "v3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong Đường cách mệnh, Hồ Chí Minh giải thích vì sao công nông \"gan góc\"?",
+  "options": [
+   "Vì công nông \"tay không chân rồi\", thua chỉ mất kiếp khổ, được thì được cả thế giới",
+   "Vì công nông được Quốc tế Cộng sản trực tiếp chỉ đạo",
+   "Vì công nông có nhiều tài sản cần bảo vệ",
+   "Vì công nông có trình độ học vấn cao nhất"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Công nông là hai giai cấp đông đảo nhất, cách mạng nhất, bị bóc lột nặng nề nhất; \"công nông là tay không chân rồi, nếu thua thì chỉ mất một cái kiếp khổ, nếu được thì được cả thế giới, cho nên họ gan góc\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v3-10",
+  "type": "mcq",
+  "topic": "v3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Quan điểm \"lực lượng là toàn dân, lấy công nông làm gốc\" giúp tránh những khuynh hướng sai lầm nào?",
+  "options": [
+   "Khuynh hướng tả khuynh và khuynh hướng hữu khuynh trong quân sự",
+   "Khuynh hướng hẹp hòi (chỉ thấy công nông) và khuynh hướng mơ hồ (bỏ quên nền tảng)",
+   "Khuynh hướng quan liêu và khuynh hướng mệnh lệnh",
+   "Khuynh hướng giáo điều và khuynh hướng xét lại"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Không chỉ nhấn mạnh công nông mà còn tranh thủ mọi lực lượng, tránh cả hai khuynh hướng: hẹp hòi (chỉ thấy công nông) và mơ hồ (bỏ quên nền tảng).",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v3-11",
+  "type": "mcq",
+  "topic": "v3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Thực tiễn nào được đề cương nêu để chứng minh quan điểm tập hợp toàn dân?",
+  "options": [
+   "Khởi nghĩa Yên Bái (1930)",
+   "Mặt trận Việt Minh (1941) tập hợp toàn dân đưa tới Cách mạng Tháng Tám 1945",
+   "Phong trào Đông Du (1905-1908)",
+   "Phong trào Cần Vương (1885-1896)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Mặt trận Việt Minh (1941) tập hợp toàn dân ⇒ Cách mạng Tháng Tám 1945; chiến tranh nhân dân \"toàn dân, toàn diện\" trong hai cuộc kháng chiến.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v3-12",
+  "type": "mcq",
+  "topic": "v3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo đề cương, điểm khác giữa vấn đề lực lượng ở Vấn đề 3 (Chương 3) với Vấn đề 8 (Chương 5) là gì?",
+  "options": [
+   "Vấn đề 3 bàn lực lượng của cách mạng giải phóng dân tộc (công nông là gốc); Vấn đề 8 bàn chủ thể, nền tảng, hạt nhân của khối đại đoàn kết nói chung",
+   "Vấn đề 3 lấy trí thức làm gốc, Vấn đề 8 lấy công nông làm gốc",
+   "Hai vấn đề hoàn toàn giống nhau",
+   "Vấn đề 3 bàn về Đảng, Vấn đề 8 bàn về Nhà nước"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Phân biệt: Chương 3 là lực lượng của cách mạng giải phóng dân tộc (Sách lược vắn tắt, công nông là gốc); Chương 5 là chủ thể, nền tảng, hạt nhân của khối đại đoàn kết (liên minh công - nông - trí, đoàn kết trong Đảng).",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 15
+   }
+  ],
+  "confidence": "high"
+ }
+]

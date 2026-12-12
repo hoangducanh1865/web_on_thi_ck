@@ -1,0 +1,638 @@
+[
+ {
+  "id": "hgy-eval-01",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hệ gợi ý trả về 10 item cho một người dùng, trong đó 4 item thực sự phù hợp; tổng số item phù hợp với người dùng này là 8. Độ đo F1 bằng bao nhiêu?",
+  "options": [
+   "0.45",
+   "0.50",
+   "0.44",
+   "0.40"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Precision = 4/10 = 0.4; Recall = 4/8 = 0.5; $F_1 = 2 \\cdot \\dfrac{0.4 \\cdot 0.5}{0.4 + 0.5} \\approx 0.44$ (slide tr. 11). 0.45 là trung bình cộng của precision và recall, không phải trung bình điều hòa.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-eval-02",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo định nghĩa RECALL trong hệ gợi ý $RECALL = \\frac{1}{U}\\sum_{u} \\dfrac{TP_u}{\\min\\{P_u, K\\}}$ với K = 5: user A có 2 item đúng trong top-5 và tổng cộng 3 item phù hợp trong tập test; user B có 3 item đúng trong top-5 và 10 item phù hợp. RECALL bằng?",
+  "options": [
+   "0.67",
+   "0.63",
+   "0.50",
+   "0.48"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "A: 2 / min(3, 5) = 2/3; B: 3 / min(10, 5) = 3/5. RECALL = (0.667 + 0.6)/2 ≈ 0.63. 0.48 là recall thông thường (2/3 + 3/10)/2; 0.50 là precision@5 trung bình.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-eval-03",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ba người dùng có item phù hợp đầu tiên lần lượt ở vị trí 2, 1 và 4 trong danh sách gợi ý. MRR bằng bao nhiêu?",
+  "options": [
+   "0.33",
+   "0.43",
+   "0.58",
+   "1.75"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "MRR = (1/2 + 1/1 + 1/4)/3 = 1.75/3 ≈ 0.58 (slide tr. 17). 0.43 là nghịch đảo của vị trí trung bình (3/7); 1.75 là quên chia cho số người dùng.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-eval-04",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một danh sách top-5 có item phù hợp ở vị trí 1 và 3 (rel = 1), các vị trí khác không phù hợp. Với $DCG_K = \\sum_{i=1}^{K} \\dfrac{rel_i}{\\log_2(i+1)}$ và IDCG đặt 2 item đúng lên đầu, nDCG@5 xấp xỉ bằng?",
+  "options": [
+   "0.63",
+   "0.75",
+   "0.92",
+   "0.87"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "DCG = 1/log₂2 + 1/log₂4 = 1 + 0.5 = 1.5; IDCG = 1/log₂2 + 1/log₂3 = 1 + 0.631 = 1.631; nDCG = 1.5/1.631 ≈ 0.92. Ví dụ slide tr. 22 (đúng ở vị trí 2, 3, 4): DCG = 1.56, IDCG = 2.13, nDCG ≈ 0.73.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 21
+   },
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-eval-05",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Danh sách 5 gợi ý có hit ở vị trí 1, 3 và 5. Average Precision (trung bình precision sau mỗi lần dự đoán đúng) bằng?",
+  "options": [
+   "0.67",
+   "0.60",
+   "0.82",
+   "0.76"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Precision tại các hit: 1/1, 2/3, 3/5 ⇒ AP = (1 + 0.667 + 0.6)/3 ≈ 0.76. Slide tr. 24: hit ở 2, 3, 4 cho AP ≈ 0.639; hit ở 1, 4, 5 cho AP = 0.7. 0.60 là precision@5.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 24
+   },
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-eval-06",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bốn rating thật là 4, 3, 5, 2; hệ thống dự đoán lần lượt 3.5, 3, 4, 3. RMSE bằng bao nhiêu?",
+  "options": [
+   "0.866",
+   "0.625",
+   "0.75",
+   "0.5625"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Sai số: 0.5, 0, 1, 1. MAE = 2.5/4 = 0.625; MSE = (0.25 + 0 + 1 + 1)/4 = 0.5625; RMSE = √0.5625 = 0.75 (công thức slide tr. 26).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 26
+   },
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-eval-07",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Một bộ dữ liệu có 1 000 người dùng, 2 000 item và 50 000 rating. Theo công thức $Sparsity = 1 - \\dfrac{|R|}{|I| \\cdot |U|}$, độ thưa bằng?",
+  "options": [
+   "0.9975",
+   "0.95",
+   "0.975",
+   "0.025"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "|I|·|U| = 2 000 · 1 000 = 2 000 000 ô; |R|/(|I|·|U|) = 0.025 ⇒ Sparsity = 0.975 (slide tr. 27). 0.025 là mật độ, không phải độ thưa.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-eval-08",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Có |T| = 2 item được quan tâm, ranking half life α = 2, và hai item đó xuất hiện ở vị trí 1 và 3. Với $rankscore_p = \\sum_{i\\in h} 2^{-\\frac{rank(i)-1}{\\alpha}}$ và $rankscore_{max} = \\sum_{i=1}^{|T|} 2^{-\\frac{i-1}{\\alpha}}$, rankscore bằng?",
+  "options": [
+   "0.94",
+   "0.88",
+   "0.75",
+   "0.71"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$rankscore_p = 2^0 + 2^{-1} = 1.5$; $rankscore_{max} = 2^0 + 2^{-0.5} \\approx 1.707$; rankscore ≈ 1.5/1.707 ≈ 0.88. Ví dụ slide tr. 22: hit ở 2, 3, 4 với |T| = 3, α = 2 cho 1.56/2.21 ≈ 0.71.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 19
+   },
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-eval-09",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Một bộ phân loại gợi ý có TP = 30, FP = 20, FN = 10, TN = 140. FPR (False Positive Rate) bằng?",
+  "options": [
+   "0.25",
+   "0.125",
+   "0.4",
+   "0.875"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "FPR = FP/(TN + FP) = 20/160 = 0.125 = 1 − Specificity (slide tr. 14). 0.875 là Specificity; 0.4 là FP/(TP + FP); 0.25 là FN/(TP + FN).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-eval-10",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo slide, phương pháp nghiên cứu thực nghiệm đánh giá hệ gợi ý gồm những loại nào?",
+  "options": [
+   "Chỉ nghiên cứu trong phòng thí nghiệm",
+   "Đánh giá offline, online và theo lý thuyết",
+   "Nghiên cứu thực nghiệm, bán thực nghiệm và phi thực nghiệm",
+   "Chỉ khảo sát trực tuyến"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L8 tr. 6: đặc trưng nghiên cứu: đối tượng (khách hàng online, sinh viên, phiên online…), phương pháp (thực nghiệm, bán thực nghiệm, phi thực nghiệm), bối cảnh (phòng thí nghiệm, thế giới thật).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-eval-11",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Precision và Recall trong đánh giá hệ gợi ý được định nghĩa thế nào?",
+  "options": [
+   "Precision: TN/(TN + FP); Recall: FP/(FP + TN)",
+   "Precision: tỉ lệ item liên quan trong số item được gợi ý; Recall: tỉ lệ item liên quan được gợi ý trên tổng số item liên quan",
+   "Precision: tỉ lệ item liên quan được gợi ý trên tổng số item liên quan; Recall: tỉ lệ item liên quan trong số item được gợi ý",
+   "Precision và Recall đều bằng TP/(TP + FP + FN)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L8 tr. 9: precision là thước đo tính chính xác (tỉ lệ phần liên quan được truy xuất trên tổng được truy xuất, TP/(TP + FP)); recall là thước đo tính đầy đủ (trên tổng số có liên quan, TP/(TP + FN)).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-eval-12",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Phát biểu nào đúng về precision, recall và F1?",
+  "options": [
+   "Điều chỉnh để tăng precision thường làm recall giảm; F1 đặt trọng số tương đương cho hai độ đo, còn $F_\\beta$ đặt trọng số β cho recall",
+   "Precision và recall luôn tăng cùng nhau",
+   "$F_\\beta$ đặt trọng số β cho precision",
+   "F1 là trung bình cộng của precision và recall"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L8 tr. 10-11: thường khi tăng precision thì recall giảm (hoặc ngược lại); $F_1 = 2PR/(P + R)$ đặt trọng số tương đương; $F_\\beta$ đặt trọng số của recall với hệ số β.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-eval-13",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao định nghĩa RECALL mới trong hệ gợi ý dùng mẫu số $\\min\\{P_u, K\\}$?",
+  "options": [
+   "Vì danh sách chỉ có K vị trí: khi số item phù hợp $P_u$ lớn hơn K thì tối đa chỉ đúng được K item, nên chuẩn hóa theo K",
+   "Để RECALL luôn bằng precision",
+   "Vì K luôn nhỏ hơn $P_u$",
+   "Để phạt những user có ít item phù hợp"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L8 tr. 12: K là số items gợi ý, $TP_u$ số item thực sự phù hợp trong top-K, $P_u$ số item phù hợp trong tập test; RECALL = trung bình $TP_u / \\min\\{P_u, K\\}$. Mẫu số min bảo đảm giá trị đạt 1 khi top-K toàn đúng.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-eval-14",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đường cong dùng để tính AUC biểu diễn quan hệ giữa hai đại lượng nào?",
+  "options": [
+   "TPR (Recall, Sensitivity) và FPR = 1 − Specificity",
+   "MAE và RMSE",
+   "DCG và IDCG",
+   "Precision và Recall"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L8 tr. 13-14: AUC là diện tích dưới đường cong của TPR = TP/(TP + FN) theo FPR = FP/(TN + FP) = 1 − Specificity.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-eval-15",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trong MRR (Mean Reciprocal Rank), $k_u$ là gì?",
+  "options": [
+   "Vị trí đầu tiên của một item phù hợp trong danh sách gợi ý cho user u",
+   "Vị trí cuối cùng của item phù hợp",
+   "Số item phù hợp của user u",
+   "Số item được gợi ý cho user u"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L8 tr. 17: $MRR = \\frac{1}{|U|}\\sum_{u} \\frac{1}{k_u}$ với $k_u$ là vị trí đầu tiên của relevant item. Ví dụ slide: (1/3 + 1/2 + 1)/3 = 0.61.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-eval-16",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong Rank Score, tham số α (ranking half life) có ý nghĩa gì?",
+  "options": [
+   "Điều khiển mức giảm theo cấp số nhân của giá trị một hit theo vị trí; α càng nhỏ thì hit ở vị trí thấp càng mất giá trị nhanh",
+   "Số item được gợi ý",
+   "Số người dùng trong tập test",
+   "Ngưỡng rating để coi là hit"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L8 tr. 18-19: rank metrics coi item phù hợp hữu ích hơn khi xuất hiện sớm; rank score cộng $2^{-(rank-1)/\\alpha}$ cho mỗi hit, α là ranking half life (giảm theo cấp số nhân). Ví dụ tr. 22-23: α = 2 cho 0.71, α = 1 cho 0.5.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-eval-17",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Liftindex giảm trọng số theo vị trí như thế nào?",
+  "options": [
+   "Giảm theo cấp số nhân với half life α",
+   "Giảm theo $1/\\log_2(i+1)$",
+   "Không giảm, mọi vị trí như nhau",
+   "Chia danh sách thành 10 phần bằng nhau, trọng số giảm tuyến tính 1; 0.9; …; 0.1"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L8 tr. 20: liftindex = (1·S₁ + 0.9·S₂ + … + 0.1·S₁₀)/Σ Sᵢ nếu |h| > 0 (hệ số giảm tuyến tính). Ví dụ tr. 22: (0.8 + 0.6 + 0.4)/3 = 0.6.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 20
+   },
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-eval-18",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo nhận xét ở slide L8 tr. 23 cho ví dụ hit ở vị trí 2, 3, 4, thứ tự các độ đo xếp hạng là gì?",
+  "options": [
+   "Ba độ đo luôn bằng nhau",
+   "Liftindex < Rankscore < nDCG",
+   "nDCG < Liftindex < Rankscore",
+   "Rankscore (giảm theo cấp số nhân) < Liftindex (giảm tuyến tính) < nDCG (giảm theo log)"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L8 tr. 23: «Rankscore (exponential reduction) < Liftscore (linear red.) < NDCG (log. red.)»; trong ví dụ: rankscore 0.5 (α = 1) hoặc 0.71 (α = 2), liftindex 0.6, nDCG ≈ 0.73.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 22
+   },
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-eval-19",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong ví dụ MAE/RMSE ở slide L8 tr. 28, bỏ dòng 4 (sai số 2) làm MAE giảm từ 0.46 xuống 0.29 nhưng RMSE giảm mạnh hơn, từ 0.75 xuống 0.42. Điều này cho thấy gì?",
+  "options": [
+   "RMSE luôn nhỏ hơn MAE",
+   "Hai độ đo không phụ thuộc vào sai số lớn",
+   "RMSE phạt các sai số lớn nặng hơn MAE vì bình phương sai số",
+   "MAE nhạy với sai số lớn hơn RMSE"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L8 tr. 26-28: MAE = trung bình |pᵢ − rᵢ|, RMSE = căn trung bình (pᵢ − rᵢ)². Dòng 4 có sai số 2 (bình phương 4) chiếm phần lớn tổng 5.6 nên RMSE thay đổi mạnh hơn MAE.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-eval-20",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo slide, ground truth trong đánh giá offline trên các bộ dữ liệu như MovieLens, Netflix được lấy từ đâu?",
+  "options": [
+   "Từ kết quả A/B testing trực tuyến",
+   "Từ các rating của người dùng trong quá khứ",
+   "Từ ý kiến chuyên gia gán cho từng item",
+   "Từ mô tả nội dung của item"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L8 tr. 26: các tập dữ liệu (MovieLens 100K-10M ratings, Netflix 100M ratings); xếp hạng của người dùng trong quá khứ tạo thành ground truth. Tr. 27: dữ liệu gồm explicit ratings hoặc log web server (implicit feedback).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 26
+   },
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-eval-21",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong đánh giá offline, các item chưa được đánh giá thường được xử lý thế nào và hệ quả là gì?",
+  "options": [
+   "Được gán rating trung bình của hệ thống",
+   "Bị loại khỏi danh sách gợi ý trước khi đánh giá",
+   "Coi là «good» nên recall luôn bằng 1",
+   "Coi là «bad» (người dùng thường chỉ đánh giá item tốt); nếu giả định này sai, kết quả offline dự đoán hạn chế hành vi người dùng online"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L8 tr. 29: offline, ratings của item chưa đánh giá không biết nhưng được hiểu là «bad»; nếu giả định sai, true positives và false negatives có thể quá nhỏ, precision có thể tăng, recall dao động. Kết quả offline có khả năng dự đoán hạn chế hơn với hành vi online.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 29
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-eval-22",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Slide khuyến nghị dùng chiến lược nào để đánh giá hệ gợi ý trên một tập người dùng nhất định?",
+  "options": [
+   "A/B testing",
+   "Chỉ đánh giá offline bằng RMSE",
+   "Chỉ phỏng vấn chuyên gia",
+   "Cross-validation trên ma trận đã điền đầy"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L8 tr. 30: tùy khía cạnh cần đánh giá mà chọn độ đo; đánh giá offline và online vẫn khác nhau; nên dùng A/B testing để đánh giá trên một tập users nhất định.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 30
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-eval-23",
+  "type": "mcq",
+  "topic": "eval",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trong bảng nhầm lẫn dùng để đánh giá hệ gợi ý như một bài toán truy xuất thông tin, False Positive (fp) là gì?",
+  "options": [
+   "Item được dự đoán là tốt (được gợi ý) nhưng thực tế không tốt",
+   "Item thực tế không tốt và không được gợi ý",
+   "Item thực tế tốt nhưng bị dự đoán là không tốt",
+   "Item thực tế tốt và được gợi ý"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L8 tr. 8: ground truth do chuyên gia thiết lập; tp: rated good và actually good; fp: rated good nhưng actually bad; fn: rated bad nhưng actually good; tn: rated bad và actually bad. Hàng «rated good» là tất cả items được gợi ý, cột «actually good» là tất cả items tốt.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ }
+]

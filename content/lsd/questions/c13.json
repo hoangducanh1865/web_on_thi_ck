@@ -1,0 +1,152 @@
+[
+ {
+  "id": "lsd-c13-01",
+  "type": "mcq",
+  "topic": "c13",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH (bổ sung, phát triển năm 2011) được thông qua tại đại hội nào?",
+  "options": [
+   "Đại hội XIII (1-2021)",
+   "Đại hội XI (1-2011)",
+   "Đại hội X (4-2006)",
+   "Đại hội VII (6-1991)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Cương lĩnh (bổ sung, phát triển năm 2011) được thông qua tại Đại hội XI của Đảng (tháng 1-2011).",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c13-02",
+  "type": "mcq",
+  "topic": "c13",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Cương lĩnh 2011, thành phần kinh tế nào giữ vai trò chủ đạo?",
+  "options": [
+   "Kinh tế tập thể",
+   "Kinh tế tư nhân",
+   "Kinh tế nhà nước",
+   "Kinh tế có vốn đầu tư nước ngoài"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Kinh tế nhà nước giữ vai trò chủ đạo; kinh tế tập thể không ngừng được củng cố; kinh tế tư nhân là một trong những động lực của nền kinh tế.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c13-03",
+  "type": "mcq",
+  "topic": "c13",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Cương lĩnh 2011, văn hóa có vị trí như thế nào đối với xã hội?",
+  "options": [
+   "Là nền tảng tinh thần vững chắc của xã hội, vừa là mục tiêu vừa là động lực phát triển kinh tế - xã hội",
+   "Là khâu then chốt của công cuộc đổi mới",
+   "Là nhiệm vụ trung tâm của thời kỳ quá độ",
+   "Là lĩnh vực thứ yếu so với kinh tế"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Văn hóa trở thành nền tảng tinh thần vững chắc của xã hội, là mục tiêu và động lực phát triển kinh tế - xã hội.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c13-04",
+  "type": "mcq",
+  "topic": "c13",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Cương lĩnh 2011, giáo dục - đào tạo và khoa học - công nghệ được xác định là gì?",
+  "options": [
+   "Lĩnh vực do tư nhân hoàn toàn đảm nhiệm",
+   "Nhiệm vụ trung tâm của cả thời kỳ quá độ",
+   "Quốc sách hàng đầu, động lực then chốt để phát triển đất nước",
+   "Mặt trận mũi nhọn mang tính quyết định"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Giáo dục - đào tạo và khoa học - công nghệ được xác định là quốc sách hàng đầu, là động lực then chốt để phát triển đất nước.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c13-05",
+  "type": "mcq",
+  "topic": "c13",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Cương lĩnh 2011, con người có vị trí như thế nào trong chiến lược phát triển?",
+  "options": [
+   "Là đối tượng thụ hưởng duy nhất",
+   "Là yếu tố phụ thuộc vào văn hóa",
+   "Là phương tiện để tăng trưởng kinh tế",
+   "Là trung tâm của chiến lược phát triển, là chủ thể phát triển"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Con người là trung tâm của chiến lược phát triển, là chủ thể phát triển.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c13-06",
+  "type": "mcq",
+  "topic": "c13",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Cương lĩnh 2011, bảo vệ tài nguyên và môi trường là trách nhiệm của ai?",
+  "options": [
+   "Chủ yếu của các tổ chức quốc tế",
+   "Riêng của Bộ Tài nguyên và Môi trường",
+   "Của cả hệ thống chính trị và toàn xã hội",
+   "Chỉ của các doanh nghiệp nhà nước"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Bảo vệ tài nguyên và môi trường là trách nhiệm của cả hệ thống chính trị và toàn xã hội; kết hợp kiểm soát ô nhiễm với bảo vệ môi trường sinh thái, chủ động ứng phó biến đổi khí hậu.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ }
+]

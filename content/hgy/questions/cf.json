@@ -1,0 +1,556 @@
+[
+ {
+  "id": "hgy-cf-01",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Cho ma trận rating:\n\n| | Item1 | Item2 | Item3 | Item4 | Item5 |\n|---|---|---|---|---|---|\n| Alice | 5 | 3 | 4 | 4 | ? |\n| User1 | 3 | 1 | 2 | 3 | 3 |\n| User2 | 4 | 3 | 4 | 3 | 5 |\n| User3 | 3 | 3 | 1 | 5 | 4 |\n| User4 | 1 | 5 | 5 | 2 | 1 |\n\nĐộ tương đồng Pearson giữa Alice và User1 (trung bình lấy trên các item cả hai cùng đánh giá) xấp xỉ bằng bao nhiêu?",
+  "options": [
+   "0.85",
+   "0.60",
+   "0.97",
+   "0.71"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Item chung: Item1-Item4. $\\bar r_{Alice} = 4$, $\\bar r_{User1} = 2.25$. Độ lệch Alice: (1, −1, 0, 0); User1: (0.75, −1.25, −0.25, 0.75). Tử số = 0.75 + 1.25 = 2; mẫu số = $\\sqrt{2}\\cdot\\sqrt{2.75} \\approx 2.345$ ⇒ sim ≈ 0.85, đúng giá trị in trên slide tr. 15.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 14
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 15
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-cf-02",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Với cùng ma trận rating ở slide L2 tr. 12 (Alice: 5, 3, 4, 4, ?; User4: 1, 5, 5, 2, 1), độ tương đồng Pearson giữa Alice và User4 xấp xỉ bằng bao nhiêu?",
+  "options": [
+   "$-0.41$",
+   "$0.79$",
+   "$-0.95$",
+   "$-0.79$"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Item chung: Item1-Item4. $\\bar r_{Alice} = 4$, $\\bar r_{User4} = 3.25$. Độ lệch User4: (−2.25, 1.75, 1.75, −1.25). Tử số = 1·(−2.25) + (−1)·1.75 = −4; mẫu số = $\\sqrt{2}\\cdot\\sqrt{12.75} \\approx 5.05$ ⇒ sim ≈ −0.79 (slide tr. 15). Hai người có sở thích ngược nhau nên sim âm.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 14
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 15
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-cf-03",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Dự đoán rating của Alice cho Item5 bằng lọc cộng tác dựa trên user với 2 láng giềng User1 (sim = 0.85, ratings 3, 1, 2, 3, 3) và User2 (sim = 0.71, ratings 4, 3, 4, 3, 5). Ratings của Alice: 5, 3, 4, 4. Dùng $pred(a,p) = \\bar r_a + \\dfrac{\\sum_b sim(a,b)(r_{b,p} - \\bar r_b)}{\\sum_b sim(a,b)}$, trung bình mỗi user lấy trên mọi rating của họ. Kết quả xấp xỉ bằng bao nhiêu?",
+  "options": [
+   "4.87",
+   "5.36",
+   "4.40",
+   "3.91"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$\\bar r_{Alice} = 4$, $\\bar r_{User1} = 12/5 = 2.4$, $\\bar r_{User2} = 19/5 = 3.8$.\n\npred = 4 + (0.85·(3 − 2.4) + 0.71·(5 − 3.8)) / (0.85 + 0.71) = 4 + 1.362/1.56 ≈ 4.87.\n\n3.91 là trung bình có trọng số của rating thô (bỏ bước trừ trung bình); 5.36 là quên chia cho tổng sim.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high",
+  "notes": "Slide L2 tr. 15 in sim = 0,00 cạnh User2 và 0,70 cạnh User3; tính lại từ bảng tr. 12 thì sim(Alice, User2) ≈ 0,71 và sim(Alice, User3) = 0 (hai giá trị bị in đổi chỗ). Đề cho sẵn sim nên đáp án không phụ thuộc chỗ này.",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-cf-04",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong lọc cộng tác dựa trên item, tính độ tương đồng cosin điều chỉnh (adjusted cosine) giữa Item1 và Item5 trên ma trận rating L2 tr. 12 (các user đã đánh giá cả hai: User1-User4; trừ đi trung bình rating của từng user lấy trên mọi rating của user đó). Kết quả xấp xỉ bằng?",
+  "options": [
+   "0.85",
+   "0.80",
+   "0.43",
+   "0.97"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Trung bình: User1 2.4, User2 3.8, User3 3.2, User4 2.8. Độ lệch Item1: (0.6, 0.2, −0.2, −1.8); Item5: (0.6, 1.2, 0.8, −1.8). Tử số = 0.36 + 0.24 − 0.16 + 3.24 = 3.68; mẫu số = $\\sqrt{3.68}\\cdot\\sqrt{5.68} \\approx 4.57$ ⇒ sim ≈ 0.80. Công thức ở slide tr. 21.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 20
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-cf-05",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Alice đã đánh giá Item1 = 5 và Item3 = 4. Biết sim(Item1, Item5) = 0.80 và sim(Item3, Item5) = 0.40. Theo hàm gợi ý dựa trên item $pred(u,p) = \\dfrac{\\sum_{i} sim(i,p)\\, r_{u,i}}{\\sum_{i} sim(i,p)}$, rating dự đoán của Alice cho Item5 là bao nhiêu?",
+  "options": [
+   "4.33",
+   "4.50",
+   "5.60",
+   "4.67"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "pred = (0.80·5 + 0.40·4) / (0.80 + 0.40) = 5.6/1.2 ≈ 4.67 (slide tr. 22). 4.50 là trung bình không trọng số; 5.60 là quên chia cho tổng sim.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-cf-06",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong lọc cộng tác bằng phân tích ma trận, rating dự đoán là tích vô hướng $\\mathbf{w}_u^T\\mathbf{h}_i$. Với $\\mathbf{w}_u = (1.2,\\ 0.5)$ và $\\mathbf{h}_i = (2.0,\\ -1.0)$, rating dự đoán bằng?",
+  "options": [
+   "0.7",
+   "1.9",
+   "2.9",
+   "3.4"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$\\mathbf{w}_u^T\\mathbf{h}_i = 1.2 \\cdot 2.0 + 0.5 \\cdot (-1.0) = 2.4 - 0.5 = 1.9$. Slide tr. 33-36: user và item được biểu diễn trên cùng không gian ẩn, rating dự đoán là tích vô hướng hai vector.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 33
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 34
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 36
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-cf-07",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Giả thiết cốt lõi của lọc cộng tác là gì?",
+  "options": [
+   "Item phổ biến nhất phù hợp với mọi người dùng",
+   "Các item có nội dung giống nhau sẽ được cùng một người dùng thích",
+   "Những user có sở thích tương tự nhau trong quá khứ cũng sẽ có sở thích tương tự trong tương lai",
+   "Người dùng luôn mô tả rõ nhu cầu của mình bằng các ràng buộc"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L2 tr. 7: dựa trên «wisdom of the crowd»; users đưa ra ratings (implicit hoặc explicit); «Users có sở thích tương tự nhau trong quá khứ, cũng sẽ có sở thích tương tự trong tương lai».",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cf-08",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Đầu vào và đầu ra của lọc cộng tác là gì?",
+  "options": [
+   "Đầu vào là chuỗi item trong phiên; đầu ra là item kế tiếp",
+   "Đầu vào chỉ là ma trận rating user-item; đầu ra là dự đoán mức độ thích một item hoặc danh sách top-N",
+   "Đầu vào là các ràng buộc của người dùng; đầu ra là tập sản phẩm thỏa mãn",
+   "Đầu vào là mô tả nội dung item; đầu ra là tập luật IF-THEN"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L2 tr. 8: «Input: Only a matrix of given user–item ratings. Output types: A (numerical) prediction… or a top-N list of recommended items».",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cf-09",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Đặc điểm nào thuộc về lọc cộng tác dựa trên bộ nhớ (memory-based), không phải dựa trên mô hình?",
+  "options": [
+   "Huấn luyện có thể đòi hỏi khối lượng tính toán lớn nhưng lúc gợi ý chỉ cần dùng mô hình",
+   "Phải xây dựng và huấn luyện mô hình trước, rồi cập nhật mô hình sau một khoảng thời gian",
+   "Học biểu diễn ẩn của user và item bằng SGD",
+   "Dùng trực tiếp ma trận ratings để tìm láng giềng, chỉ lưu dữ liệu ở bước training và khó làm việc với dữ liệu lớn"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L2 tr. 9: lọc cộng tác dựa trên láng giềng là tiếp cận dựa trên bộ nhớ: dùng trực tiếp ma trận ratings, chỉ lưu trữ dữ liệu trong bước training, khó làm việc với dữ liệu lớn. Các phương án còn lại là đặc điểm của tiếp cận dựa trên mô hình (tr. 10).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cf-10",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo slide, độ đo tương đồng phổ biến cho lọc cộng tác dựa trên user là gì và nhận giá trị trong khoảng nào?",
+  "options": [
+   "Khoảng cách Euclid, từ 0 đến vô cùng",
+   "Pearson correlation, trong khoảng từ −1 đến 1",
+   "Cosine, trong khoảng từ 0 đến 1",
+   "Jaccard, trong khoảng từ 0 đến 1"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L2 tr. 14: «Độ đo tương đồng phổ biến cho user-based CF: Pearson correlation… Possible similarity values between −1 and 1»; P là tập items được cả a và b đánh giá.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cf-11",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo slide, độ đo tương đồng cosin cho kết quả tốt trong trường hợp nào?",
+  "options": [
+   "Lọc dựa trên item-to-item",
+   "Gợi ý dựa trên ràng buộc",
+   "Đo khoảng cách giữa hai phiên làm việc",
+   "Lọc dựa trên user khi dữ liệu rất dày"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L2 tr. 21: độ đo cosin «đưa ra kết quả tốt trong lọc dựa trên item-to-item»; ratings xem như vector n chiều, độ tương đồng dựa trên góc giữa các vector. Với user-based, tr. 16 nói Pearson làm việc tốt hơn cosine trong nhiều bài toán.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 16
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cf-12",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong hàm dự đoán $pred(a,p) = \\bar r_a + \\dfrac{\\sum_{b\\in N} sim(a,b)(r_{b,p}-\\bar r_b)}{\\sum_{b\\in N} sim(a,b)}$, thành phần $\\bar r_a$ có vai trò gì?",
+  "options": [
+   "Trọng số tương đồng giữa a và từng láng giềng",
+   "Chuẩn hóa tổng trọng số của các láng giềng",
+   "Cộng thêm mức độ bias (rating trung bình) của chính user a",
+   "Rating trung bình của item p trên toàn hệ thống"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L2 tr. 17: tính điểm mỗi láng giềng trên item p so với điểm trung bình của họ, kết hợp với trọng số tương đồng, rồi «cộng với mức độ bias của user a» ($\\bar r_a$).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cf-13",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Cải tiến nào của hàm dự đoán user-based được slide nêu?",
+  "options": [
+   "Giảm trọng số khi hai user có ít item tương tác chung, và đặt trọng số cao hơn cho item có đánh giá phương sai lớn",
+   "Bỏ qua độ tương đồng và lấy trung bình rating của tất cả user",
+   "Đặt trọng số cao hơn cho các item được mọi người đồng thuận thích",
+   "Tăng trọng số khi hai user có ít item tương tác chung"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L2 tr. 18-19: đồng thuận trên items được thích phổ biến ít thông tin hơn items có đánh giá trái ngược ⇒ trọng số cao hơn cho items có higher variance; trọng số giảm khi 2 users có ít items tương tác chung; tăng trọng số láng giềng rất tương đồng (gần 1); chọn láng giềng theo ngưỡng tương đồng hoặc số cố định.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cf-14",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo phân tích thực nghiệm trên MovieLens (Herlocker et al. 2002), số láng giềng nên chọn là bao nhiêu?",
+  "options": [
+   "Từ 1 tới 5",
+   "Từ 100 tới 200",
+   "Từ 20 tới 50",
+   "Toàn bộ người dùng"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L2 tr. 22: «số lượng láng giềng nên đặt 20 tới 50» (Herlocker et al. 2002); không phải láng giềng nào cũng nên dùng để dự đoán.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cf-15",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Về tiền xử lý cho lọc dựa trên item (như Amazon.com năm 2003), phát biểu nào đúng?",
+  "options": [
+   "Gợi ý dựa trên item luôn rất đa dạng nên không cần tiền xử lý",
+   "Tính trước tất cả các cặp tương đồng của items; về lý thuyết có thể phải lưu tới $N^2$ cặp (N là số items)",
+   "Tính độ tương đồng giữa các user ngay tại thời điểm gợi ý",
+   "Bộ nhớ cần lưu luôn đúng bằng $N^2$ cặp và không thể giảm"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L2 tr. 23-24: tính trước mọi cặp tương đồng của items; gợi ý item-based thường không đa dạng; lý thuyết tới $N^2$ cặp nhưng thực tế nhỏ hơn đáng kể và có thể giảm bằng ngưỡng co-ratings tối thiểu hoặc giới hạn số láng giềng.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 23
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cf-16",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Cách đơn giản nào được slide đề xuất để xử lý cold start cho người dùng mới?",
+  "options": [
+   "Tăng số láng giềng lên bằng toàn bộ người dùng",
+   "Yêu cầu người dùng mới đánh giá một tập items, hoặc dùng phương pháp khác (content-based, demographic, non-personalized) ở giai đoạn đầu",
+   "Đổi độ đo Pearson sang cosine",
+   "Loại người dùng mới khỏi hệ thống cho tới khi đủ dữ liệu"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L2 tr. 25: yêu cầu/ép users mới đánh giá một tập items; dùng phương pháp khác (content-based, demographic hoặc non-personalized) trong giai đoạn đầu; hoặc gán giá trị mặc định (Breese et al. 1998).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cf-17",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong phương pháp «spreading activation» (Huang et al. 2004) để gợi ý cho User1, nếu xét đường đi độ dài 5 thay vì 3 thì kết quả thay đổi thế nào?",
+  "options": [
+   "Không còn item nào được gợi ý",
+   "Chỉ Item3 được gợi ý, giống đường đi độ dài 3",
+   "Ngoài Item3, Item1 cũng được gợi ý cho User1",
+   "Item2 và Item4 được gợi ý lại"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L2 tr. 28-30: với đường đi độ dài 3 (User1–Item2–User2–Item3), Item3 được gợi ý; dùng đường đi độ dài 5 thì Item1 cũng được gợi ý. Ý tưởng là khai thác tính bắc cầu của sở thích để bù cho dữ liệu thưa.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 28
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 29
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 30
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cf-18",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Phát biểu nào đúng về lọc cộng tác bằng phân tích ma trận (matrix factorization)?",
+  "options": [
+   "Là tiếp cận dựa trên mô hình, biểu diễn user và item trên cùng một không gian ẩn",
+   "Là tiếp cận dựa trên bộ nhớ, dùng trực tiếp ma trận rating để tìm láng giềng",
+   "Biểu diễn user và item trên hai không gian khác chiều nhau",
+   "Chỉ áp dụng được khi có mô tả nội dung của item"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L2 tr. 31: phân tích ma trận là tiếp cận dựa trên mô hình, xem như doubly linear regression, giả thiết users và items biểu diễn trên cùng không gian ẩn; gợi ý dựa trên học biểu diễn ẩn.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 31
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 32
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cf-19",
+  "type": "mcq",
+  "topic": "cf",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong hàm mục tiêu của phân tích ma trận, số hạng $\\lambda(\\sum\\|\\mathbf{w}\\|^2 + \\sum\\|\\mathbf{h}\\|^2)$ dùng để làm gì, và mô hình được học bằng cách nào?",
+  "options": [
+   "Hiệu chỉnh (regularization) độ lớn các vector ẩn để tránh quá khớp; học bằng SGD trên các cặp (u, i) có tương tác",
+   "Phạt các item phổ biến; học bằng cách tính Pearson cho mọi cặp user",
+   "Tăng tốc độ học; học bằng thuật toán Apriori",
+   "Bảo đảm rating dự đoán nằm trong đoạn 1-5; học bằng cách đếm tần suất"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L2 tr. 35-37: dữ liệu huấn luyện Z là các cặp user-item có tương tác; hàm mục tiêu bình phương sai số cộng đại lượng hiệu chỉnh λ; dùng SGD (stochastic gradient descent) để học.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 35
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 36
+   },
+   {
+    "file": "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf",
+    "page": 37
+   }
+  ],
+  "confidence": "high"
+ }
+]

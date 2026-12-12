@@ -1,0 +1,426 @@
+[
+ {
+  "id": "ktct-d4-01",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Ban đầu, nhà tư bản có trình độ bóc lột 200%, đầu tư với cấu tạo hữu cơ tư bản 9/1, thuê công nhân làm việc 9 h/ngày, tạo nên khối lượng giá trị mới 900.000 USD. Về sau, nhà tư bản lấy một phần giá trị thặng dư để tích lũy, đồng thời kéo dài thêm 20% thời gian làm việc mà không trả thêm lương. Kết quả sản lượng tăng thêm 20%, năng suất lao động không đổi. Tỷ lệ tích lũy tư bản là bao nhiêu?",
+  "options": [
+   "Tỷ lệ tích lũy tư bản = 69,23%",
+   "Tỷ lệ tích lũy tư bản = 20%",
+   "Tỷ lệ tích lũy tư bản = 90%",
+   "Tỷ lệ tích lũy tư bản = 10%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$t$ = 9 : (1 + 2) = 3 giờ không đổi. Ngày lao động sau = 120% · 9 = 10,8 giờ ⇒ $t'$ = 7,8 giờ, $m'_{\\text{sau}}$ = 7,8 : 3 = 260%.\n\nGiờ làm và sản lượng cùng tăng một tỷ lệ, năng suất không đổi ⇒ số công nhân và $V$ không đổi; giá trị tổng sản phẩm tăng đúng tỷ lệ sản lượng.\n\n$V + M$ = 900.000 USD ⇒ $V$ = 300.000 USD, $M_{\\text{trước}}$ = 600.000 USD, $C$ trước = 9/1 · $V$ = 2.700.000 USD.\n\n$M_{\\text{sau}}$ = 260% · 300.000 = 780.000 USD. $C + V + M$ sau = 120% · 3.600.000 = 4.320.000 USD ⇒ $C$ sau = 3.240.000 USD.\n\n$P'_{\\text{trước}}$ = 20%; $P'_{\\text{sau}}$ = 780.000 : 3.540.000 = 22,03%. Tích lũy = (3.540.000 − 3.000.000) = 540.000 USD ⇒ tỷ lệ tích lũy = 540.000 : 600.000 = 90%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bài 75 của tài liệu (tr. 12-14).",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d4-02",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Ban đầu, nhà tư bản có trình độ bóc lột 300%, đầu tư với cấu tạo hữu cơ tư bản 7/1, thuê công nhân làm việc 8 h/ngày. Về sau, nhà tư bản lấy một phần giá trị thặng dư tích lũy, đồng thời kéo dài thêm 33% thời gian làm việc mà không trả thêm lương. Kết quả, quy mô sản lượng tăng thêm 33%, tổng chi phí sản xuất về sau 1.031.000 USD, năng suất lao động không đổi. Tỷ lệ tích lũy tư bản là bao nhiêu?",
+  "options": [
+   "Tỷ lệ tích lũy tư bản = 77%",
+   "Tỷ lệ tích lũy tư bản = 23%",
+   "Tỷ lệ tích lũy tư bản = 33%",
+   "Tỷ lệ tích lũy tư bản = 53,47%"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$t$ = 8 : (1 + 3) = 2 giờ không đổi. Ngày lao động sau = 133% · 8 = 10,64 giờ ⇒ $t'$ = 8,64 giờ, $m'_{\\text{sau}}$ = 8,64 : 2 = 432%.\n\nGiờ làm và sản lượng cùng tăng một tỷ lệ, năng suất không đổi ⇒ số công nhân và $V$ không đổi; giá trị tổng sản phẩm tăng đúng tỷ lệ sản lượng.\n\nĐặt $V$ = x: $C + V + M$ trước = 11x. Sau: 1.031.000 + 4,32x = 1,33 · 11x ⇒ x = 100.000 USD, $M_{\\text{trước}}$ = 300.000 USD, $M_{\\text{sau}}$ = 432.000 USD, $C$ trước = 700.000 USD.\n\n$P'_{\\text{trước}}$ = 37,5%; $P'_{\\text{sau}}$ = 432.000 : 1.031.000 = 41,9%. Tích lũy = (1.031.000 − 800.000) = 231.000 USD ⇒ tỷ lệ tích lũy = 231.000 : 300.000 = 77%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 14
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 15
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bài 76 của tài liệu (tr. 14-16).",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d4-03",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một nhà tư bản có m' = 100%, cấu tạo hữu cơ 4/1, công nhân làm 8 giờ/ngày và tạo ra 400.000 USD giá trị mới. Về sau ông tích lũy một phần giá trị thặng dư và kéo dài thêm 25% thời gian làm việc không trả thêm lương; sản lượng tăng 25%, năng suất không đổi. Tỷ suất lợi nhuận về sau là bao nhiêu?",
+  "options": [
+   "$P'_{\\text{sau}}$ = 20%",
+   "$P'_{\\text{sau}}$ = 25%",
+   "$P'_{\\text{sau}}$ = 31,25%",
+   "$P'_{\\text{sau}}$ = 30%"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$t$ = 8 : (1 + 1) = 4 giờ không đổi. Ngày lao động sau = 125% · 8 = 10 giờ ⇒ $t'$ = 6 giờ, $m'_{\\text{sau}}$ = 6 : 4 = 150%.\n\nGiờ làm và sản lượng cùng tăng một tỷ lệ, năng suất không đổi ⇒ số công nhân và $V$ không đổi; giá trị tổng sản phẩm tăng đúng tỷ lệ sản lượng.\n\n$V + M$ = 400.000 USD ⇒ $V$ = 200.000 USD, $M_{\\text{trước}}$ = 200.000 USD, $C$ trước = 4/1 · $V$ = 800.000 USD.\n\n$M_{\\text{sau}}$ = 150% · 200.000 = 300.000 USD. $C + V + M$ sau = 125% · 1.200.000 = 1.500.000 USD ⇒ $C$ sau = 1.000.000 USD.\n\n$P'_{\\text{trước}}$ = 20%; $P'_{\\text{sau}}$ = 300.000 : 1.200.000 = 25%. Tích lũy = (1.200.000 − 1.000.000) = 200.000 USD ⇒ tỷ lệ tích lũy = 200.000 : 200.000 = 100%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d4-04",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Xí nghiệp có trình độ bóc lột 200%, cấu tạo hữu cơ tư bản 4/1, ngày làm việc 9 giờ, giá trị mới tạo ra 600.000 USD. Chủ xí nghiệp vừa tích lũy một phần giá trị thặng dư vừa kéo dài ngày làm việc thêm 20% mà không tăng lương; nhờ đó sản lượng tăng 20% với năng suất như cũ. Chủ xí nghiệp đã tích lũy bao nhiêu phần trăm giá trị thặng dư ban đầu?",
+  "options": [
+   "Tỷ lệ tích lũy tư bản = 20%",
+   "Tỷ lệ tích lũy tư bản = 60%",
+   "Tỷ lệ tích lũy tư bản = 30,77%",
+   "Tỷ lệ tích lũy tư bản = 40%"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$t$ = 9 : (1 + 2) = 3 giờ không đổi. Ngày lao động sau = 120% · 9 = 10,8 giờ ⇒ $t'$ = 7,8 giờ, $m'_{\\text{sau}}$ = 7,8 : 3 = 260%.\n\nGiờ làm và sản lượng cùng tăng một tỷ lệ, năng suất không đổi ⇒ số công nhân và $V$ không đổi; giá trị tổng sản phẩm tăng đúng tỷ lệ sản lượng.\n\n$V + M$ = 600.000 USD ⇒ $V$ = 200.000 USD, $M_{\\text{trước}}$ = 400.000 USD, $C$ trước = 4/1 · $V$ = 800.000 USD.\n\n$M_{\\text{sau}}$ = 260% · 200.000 = 520.000 USD. $C + V + M$ sau = 120% · 1.400.000 = 1.680.000 USD ⇒ $C$ sau = 960.000 USD.\n\n$P'_{\\text{trước}}$ = 40%; $P'_{\\text{sau}}$ = 520.000 : 1.160.000 = 44,83%. Tích lũy = (1.160.000 − 1.000.000) = 160.000 USD ⇒ tỷ lệ tích lũy = 160.000 : 400.000 = 40%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d4-05",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một công ty có tỷ suất giá trị thặng dư 300%, cấu tạo hữu cơ 9/1, công nhân làm 8 giờ/ngày tạo ra 800.000 USD giá trị mới. Về sau công ty đem một phần giá trị thặng dư tích lũy, kéo dài ngày lao động thêm 25% không trả thêm lương, sản lượng tăng 25% và năng suất không đổi. Khối lượng giá trị thặng dư về sau là bao nhiêu?",
+  "options": [
+   "$M_{\\text{sau}}$ = 600.000 USD",
+   "$M_{\\text{sau}}$ = 1.000.000 USD",
+   "$M_{\\text{sau}}$ = 800.000 USD",
+   "$M_{\\text{sau}}$ = 750.000 USD"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$t$ = 8 : (1 + 3) = 2 giờ không đổi. Ngày lao động sau = 125% · 8 = 10 giờ ⇒ $t'$ = 8 giờ, $m'_{\\text{sau}}$ = 8 : 2 = 400%.\n\nGiờ làm và sản lượng cùng tăng một tỷ lệ, năng suất không đổi ⇒ số công nhân và $V$ không đổi; giá trị tổng sản phẩm tăng đúng tỷ lệ sản lượng.\n\n$V + M$ = 800.000 USD ⇒ $V$ = 200.000 USD, $M_{\\text{trước}}$ = 600.000 USD, $C$ trước = 9/1 · $V$ = 1.800.000 USD.\n\n$M_{\\text{sau}}$ = 400% · 200.000 = 800.000 USD. $C + V + M$ sau = 125% · 2.600.000 = 3.250.000 USD ⇒ $C$ sau = 2.250.000 USD.\n\n$P'_{\\text{trước}}$ = 30%; $P'_{\\text{sau}}$ = 800.000 : 2.450.000 = 32,65%. Tích lũy = (2.450.000 − 2.000.000) = 450.000 USD ⇒ tỷ lệ tích lũy = 450.000 : 600.000 = 75%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d4-06",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Nhà tư bản có trình độ bóc lột 200%, cấu tạo hữu cơ tư bản 5/1, ngày làm 6 giờ. Về sau ông tích lũy một phần giá trị thặng dư và kéo dài ngày làm thêm 25% không thêm lương; sản lượng tăng 25%, năng suất không đổi, và tổng chi phí sản xuất về sau là 725.000 USD. Tỷ lệ tích lũy tư bản là bao nhiêu?",
+  "options": [
+   "Tỷ lệ tích lũy tư bản = 25%",
+   "Tỷ lệ tích lũy tư bản = 62,5%",
+   "Tỷ lệ tích lũy tư bản = 45,45%",
+   "Tỷ lệ tích lũy tư bản = 37,5%"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$t$ = 6 : (1 + 2) = 2 giờ không đổi. Ngày lao động sau = 125% · 6 = 7,5 giờ ⇒ $t'$ = 5,5 giờ, $m'_{\\text{sau}}$ = 5,5 : 2 = 275%.\n\nGiờ làm và sản lượng cùng tăng một tỷ lệ, năng suất không đổi ⇒ số công nhân và $V$ không đổi; giá trị tổng sản phẩm tăng đúng tỷ lệ sản lượng.\n\nĐặt $V$ = x: $C + V + M$ trước = 8x. Sau: 725.000 + 2,75x = 1,25 · 8x ⇒ x = 100.000 USD, $M_{\\text{trước}}$ = 200.000 USD, $M_{\\text{sau}}$ = 275.000 USD, $C$ trước = 500.000 USD.\n\n$P'_{\\text{trước}}$ = 33,33%; $P'_{\\text{sau}}$ = 275.000 : 725.000 = 37,93%. Tích lũy = (725.000 − 600.000) = 125.000 USD ⇒ tỷ lệ tích lũy = 125.000 : 200.000 = 62,5%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 14
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 15
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d4-07",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Ban đầu một xưởng có m' = 100%, cấu tạo hữu cơ 3/1, ngày làm 8 giờ. Về sau chủ xưởng tích lũy một phần giá trị thặng dư và kéo dài thêm 20% thời gian làm việc, không trả thêm lương; sản lượng tăng 20%, năng suất không đổi, tổng tư bản ứng ra về sau là 460.000 USD. Khối lượng giá trị thặng dư về sau là bao nhiêu?",
+  "options": [
+   "$M_{\\text{sau}}$ = 100.000 USD",
+   "$M_{\\text{sau}}$ = 120.000 USD",
+   "$M_{\\text{sau}}$ = 140.000 USD",
+   "$M_{\\text{sau}}$ = 240.000 USD"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$t$ = 8 : (1 + 1) = 4 giờ không đổi. Ngày lao động sau = 120% · 8 = 9,6 giờ ⇒ $t'$ = 5,6 giờ, $m'_{\\text{sau}}$ = 5,6 : 4 = 140%.\n\nGiờ làm và sản lượng cùng tăng một tỷ lệ, năng suất không đổi ⇒ số công nhân và $V$ không đổi; giá trị tổng sản phẩm tăng đúng tỷ lệ sản lượng.\n\nĐặt $V$ = x: $C + V + M$ trước = 5x. Sau: 460.000 + 1,4x = 1,2 · 5x ⇒ x = 100.000 USD, $M_{\\text{trước}}$ = 100.000 USD, $M_{\\text{sau}}$ = 140.000 USD, $C$ trước = 300.000 USD.\n\n$P'_{\\text{trước}}$ = 25%; $P'_{\\text{sau}}$ = 140.000 : 460.000 = 30,43%. Tích lũy = (460.000 − 400.000) = 60.000 USD ⇒ tỷ lệ tích lũy = 60.000 : 100.000 = 60%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 14
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 15
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d4-08",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một nhà tư bản có tỷ suất giá trị thặng dư 150%, cấu tạo hữu cơ tư bản 4/1, ngày lao động 10 giờ, giá trị mới tạo ra 500.000 USD. Về sau, ông tích lũy một phần giá trị thặng dư đồng thời kéo dài ngày lao động thêm 20% không tăng lương; sản lượng tăng 20%, năng suất lao động không đổi. Tỷ suất lợi nhuận về sau là bao nhiêu?",
+  "options": [
+   "$P'_{\\text{sau}}$ = 43,1%",
+   "$P'_{\\text{sau}}$ = 40%",
+   "$P'_{\\text{sau}}$ = 34,48%",
+   "$P'_{\\text{sau}}$ = 30%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$t$ = 10 : (1 + 1,5) = 4 giờ không đổi. Ngày lao động sau = 120% · 10 = 12 giờ ⇒ $t'$ = 8 giờ, $m'_{\\text{sau}}$ = 8 : 4 = 200%.\n\nGiờ làm và sản lượng cùng tăng một tỷ lệ, năng suất không đổi ⇒ số công nhân và $V$ không đổi; giá trị tổng sản phẩm tăng đúng tỷ lệ sản lượng.\n\n$V + M$ = 500.000 USD ⇒ $V$ = 200.000 USD, $M_{\\text{trước}}$ = 300.000 USD, $C$ trước = 4/1 · $V$ = 800.000 USD.\n\n$M_{\\text{sau}}$ = 200% · 200.000 = 400.000 USD. $C + V + M$ sau = 120% · 1.300.000 = 1.560.000 USD ⇒ $C$ sau = 960.000 USD.\n\n$P'_{\\text{trước}}$ = 30%; $P'_{\\text{sau}}$ = 400.000 : 1.160.000 = 34,48%. Tích lũy = (1.160.000 − 1.000.000) = 160.000 USD ⇒ tỷ lệ tích lũy = 160.000 : 300.000 = 53,33%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d4-09",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trình độ bóc lột ban đầu là 250%, cấu tạo hữu cơ tư bản 6/1, công nhân làm 7 giờ/ngày và tạo nên 350.000 USD giá trị mới. Về sau nhà tư bản kết hợp tích lũy một phần giá trị thặng dư với kéo dài ngày lao động thêm 20% không trả thêm lương; sản lượng tăng 20%, năng suất không đổi. Trình độ bóc lột về sau là bao nhiêu?",
+  "options": [
+   "$m'_{\\text{sau}}$ = 320%",
+   "$m'_{\\text{sau}}$ = 76,19%",
+   "$m'_{\\text{sau}}$ = 300%",
+   "$m'_{\\text{sau}}$ = 270%"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$t$ = 7 : (1 + 2,5) = 2 giờ không đổi. Ngày lao động sau = 120% · 7 = 8,4 giờ ⇒ $t'$ = 6,4 giờ, $m'_{\\text{sau}}$ = 6,4 : 2 = 320%.\n\nGiờ làm và sản lượng cùng tăng một tỷ lệ, năng suất không đổi ⇒ số công nhân và $V$ không đổi; giá trị tổng sản phẩm tăng đúng tỷ lệ sản lượng.\n\n$V + M$ = 350.000 USD ⇒ $V$ = 100.000 USD, $M_{\\text{trước}}$ = 250.000 USD, $C$ trước = 6/1 · $V$ = 600.000 USD.\n\n$M_{\\text{sau}}$ = 320% · 100.000 = 320.000 USD. $C + V + M$ sau = 120% · 950.000 = 1.140.000 USD ⇒ $C$ sau = 720.000 USD.\n\n$P'_{\\text{trước}}$ = 35,71%; $P'_{\\text{sau}}$ = 320.000 : 820.000 = 39,02%. Tích lũy = (820.000 − 700.000) = 120.000 USD ⇒ tỷ lệ tích lũy = 120.000 : 250.000 = 48%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d4-10",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo tài liệu, dấu hiệu nhận biết dạng bài kết hợp tích lũy tư bản với sản xuất giá trị thặng dư tuyệt đối là gì?",
+  "options": [
+   "Nhà tư bản lấy một phần giá trị thặng dư tích lũy, đồng thời kéo dài thời gian làm việc mà không trả thêm lương",
+   "Nhà tư bản kéo dài ngày lao động và trả thêm lương tương ứng",
+   "Nhà tư bản giảm lương theo giá hàng tiêu dùng, đồng thời kéo dài ngày lao động",
+   "Nhà tư bản tích lũy một phần giá trị thặng dư làm cấu tạo hữu cơ tăng, ngày lao động giữ nguyên"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Tài liệu (tr. 12): «Nhà tư bản lấy một phần giá trị thặng dư tích lũy đồng thời kéo dài thời gian làm việc của công nhân mà không trả thêm lương».",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ktct-d4-11",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong dạng bài 4, vì sao $V_{\\text{sau}} = V_{\\text{trước}}$?",
+  "options": [
+   "Vì cấu tạo hữu cơ tư bản không đổi",
+   "Vì toàn bộ phần tích lũy được dùng mua tư liệu sản xuất theo quy định",
+   "Vì tỷ suất lợi nhuận trước và sau bằng nhau",
+   "Thời gian lao động và sản lượng tăng cùng tỷ lệ, năng suất không đổi nên số công nhân không đổi; tiền lương cũng không đổi"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Bài 75 (tr. 13): «thời gian lao động và quy mô sản lượng tăng thêm 20% trong khi năng suất lao động không đổi, do đó số lượng công nhân không đổi, kết hợp thêm điều kiện tiền lương không đổi» ⇒ $V$ sau = $V$ trước.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ktct-d4-12",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong dạng bài 4 (sản lượng tăng thêm g, năng suất không đổi), giá trị tổng sản phẩm về sau được xác định thế nào?",
+  "options": [
+   "$M_{\\text{sau}} = (1 + g) M_{\\text{trước}}$",
+   "$C_{\\text{sau}} + V_{\\text{sau}} + M_{\\text{sau}} = (1 + g)(C_{\\text{trước}} + V_{\\text{trước}} + M_{\\text{trước}})$",
+   "$C_{\\text{sau}} + V_{\\text{sau}} + M_{\\text{sau}} = C_{\\text{trước}} + V_{\\text{trước}} + M_{\\text{trước}}$",
+   "$C_{\\text{sau}} + V_{\\text{sau}} = (1 + g)(C_{\\text{trước}} + V_{\\text{trước}})$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Bài 75: năng suất không đổi ⇒ giá trị một đơn vị sản phẩm không đổi; sản lượng tăng 20% ⇒ $C + V + M$ sau = 120% · ($C + V + M$ trước) = 1,2 · 3.600.000 = 4.320.000 USD.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ktct-d4-13",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Tỷ lệ tích lũy tư bản trong dạng bài 4 được tính bằng công thức nào?",
+  "options": [
+   "$\\dfrac{(C_{\\text{sau}} + V_{\\text{sau}}) - (C_{\\text{trước}} + V_{\\text{trước}})}{M_{\\text{sau}}}$",
+   "$\\dfrac{(C_{\\text{sau}} + V_{\\text{sau}}) - (C_{\\text{trước}} + V_{\\text{trước}})}{M_{\\text{trước}}}$",
+   "$\\dfrac{C_{\\text{sau}} - C_{\\text{trước}}}{C_{\\text{trước}}}$",
+   "$\\dfrac{M_{\\text{sau}} - M_{\\text{trước}}}{M_{\\text{trước}}}$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Bài 75 (tr. 13-14): $M$ tích lũy = ($C + V$ sau) − ($C + V$ trước) = 3.540.000 − 3.000.000 = 540.000 USD; tỷ lệ tích lũy = $M$ tích lũy / $M$ trước = 540.000/600.000 = 90%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ }
+]

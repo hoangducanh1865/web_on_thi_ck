@@ -1,0 +1,34 @@
+{
+  "id": "ktct",
+  "name": "Kinh tế chính trị Mác - Lênin",
+  "code": "SSH1121",
+  "description": "Phần bài tập tính toán (3 điểm): bốn dạng bài của tài liệu CLB HTHT 2025.2, kèm câu nhận biết dạng và công thức. Chưa có phần lý thuyết.",
+  "topics": [
+    {
+      "id": "d1",
+      "label": "Giá trị thặng dư tuyệt đối",
+      "slides": "Bài tập dạng 1, tr. 1-3"
+    },
+    {
+      "id": "d2",
+      "label": "Giá trị thặng dư tương đối",
+      "slides": "Bài tập dạng 2, tr. 4-7"
+    },
+    {
+      "id": "d3",
+      "label": "Tích lũy tư bản và thất nghiệp",
+      "slides": "Bài tập dạng 3, tr. 8-11"
+    },
+    {
+      "id": "d4",
+      "label": "Tích lũy kết hợp kéo dài ngày lao động",
+      "slides": "Bài tập dạng 4, tr. 12-16"
+    }
+  ],
+  "exams": [
+    "ktct-de-1",
+    "ktct-de-2",
+    "ktct-de-3",
+    "ktct-de-4"
+  ]
+}

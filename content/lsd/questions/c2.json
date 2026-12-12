@@ -1,0 +1,306 @@
+[
+ {
+  "id": "lsd-c2-01",
+  "type": "mcq",
+  "topic": "c2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Nguyễn Tất Thành ra đi tìm đường cứu nước vào ngày nào?",
+  "options": [
+   "5-6-1911",
+   "3-2-1930",
+   "28-1-1941",
+   "19-5-1890"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Ngày 5-6-1911, Nguyễn Tất Thành ra đi tìm đường cứu nước; khác với những người yêu nước đương thời, Người sang phương Tây.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c2-02",
+  "type": "mcq",
+  "topic": "c2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Văn kiện nào giúp Nguyễn Ái Quốc tìm thấy con đường giải phóng dân tộc (tháng 7-1920)?",
+  "options": [
+   "Bản án chế độ thực dân Pháp",
+   "Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của V.I.Lênin",
+   "Tuyên ngôn của Đảng Cộng sản của C.Mác và Ph.Ăngghen",
+   "Luận cương chính trị của Trần Phú"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Tháng 7-1920, đọc Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của Lênin trên báo L'Humanité, Người tìm thấy con đường cách mạng vô sản.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c2-03",
+  "type": "mcq",
+  "topic": "c2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Sự kiện nào đánh dấu Nguyễn Ái Quốc trở thành người cộng sản Việt Nam đầu tiên?",
+  "options": [
+   "Chủ trì Hội nghị hợp nhất (2-1930)",
+   "Bỏ phiếu tán thành gia nhập Quốc tế III tại Đại hội Tua (12-1920)",
+   "Đọc Sơ thảo luận cương của Lênin (7-1920)",
+   "Thành lập Hội Việt Nam Cách mạng thanh niên (6-1925)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Tháng 12-1920, tại Đại hội XVIII Đảng Xã hội Pháp ở Tua, Người bỏ phiếu gia nhập Quốc tế III, tham gia thành lập Đảng Cộng sản Pháp, trở thành chiến sĩ cộng sản đầu tiên của Việt Nam.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c2-04",
+  "type": "mcq",
+  "topic": "c2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Câu \"Đảng muốn vững phải có chủ nghĩa làm cốt, trong đảng ai cũng phải hiểu, ai cũng phải theo chủ nghĩa ấy\" thể hiện sự chuẩn bị của Nguyễn Ái Quốc về mặt nào?",
+  "options": [
+   "Kinh tế",
+   "Quân sự",
+   "Tư tưởng",
+   "Tổ chức"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Đề cương xếp câu này vào phần chuẩn bị về tư tưởng: truyền bá chủ nghĩa Mác - Lênin vào phong trào công nhân và phong trào yêu nước Việt Nam.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c2-05",
+  "type": "mcq",
+  "topic": "c2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Tác phẩm nào tổng kết đường lối, mục tiêu, lực lượng, phương pháp đấu tranh của cách mạng, thể hiện sự chuẩn bị về chính trị cho sự ra đời của Đảng?",
+  "options": [
+   "Luận cương chính trị (1930)",
+   "Tuyên ngôn độc lập (1945)",
+   "Kháng chiến nhất định thắng lợi (1947)",
+   "Đường Kách mệnh (1927)"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Người tổng kết đường lối, mục tiêu, lực lượng, phương pháp đấu tranh trong tác phẩm Đường Kách mệnh (1927).",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c2-06",
+  "type": "mcq",
+  "topic": "c2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo luận điểm của Nguyễn Ái Quốc trong thời kỳ chuẩn bị thành lập Đảng, cách mạng giải phóng dân tộc ở thuộc địa có quan hệ thế nào với cách mạng vô sản ở chính quốc?",
+  "options": [
+   "Là một bộ phận của cách mạng vô sản thế giới nhưng có thể thành công trước cách mạng ở chính quốc",
+   "Hoàn toàn tách biệt, không liên quan đến cách mạng thế giới",
+   "Phụ thuộc hoàn toàn vào sự giúp đỡ của cách mạng chính quốc",
+   "Phải chờ cách mạng vô sản ở chính quốc thành công rồi mới nổ ra"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Người khẳng định cách mạng giải phóng dân tộc là một bộ phận của cách mạng vô sản thế giới nhưng có thể thành công trước cách mạng vô sản ở \"chính quốc\", và luôn chủ động sáng tạo.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c2-07",
+  "type": "mcq",
+  "topic": "c2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo Nguyễn Ái Quốc, lực lượng nào là \"gốc\" của cách mạng?",
+  "options": [
+   "Trung nông và phú nông",
+   "Công nông",
+   "Tiểu tư sản và trí thức",
+   "Tư sản dân tộc"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Về lực lượng cách mạng: công nông là gốc của cách mạng; tiểu tư sản, trí thức, trung nông là bạn bè của công nông.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c2-08",
+  "type": "mcq",
+  "topic": "c2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hội Việt Nam Cách mạng thanh niên, tổ chức tiền thân của Đảng, được thành lập ở đâu và khi nào?",
+  "options": [
+   "Pari (Pháp), tháng 12-1920",
+   "Pắc Bó (Cao Bằng), tháng 5-1941",
+   "Hồng Kông, tháng 2-1930",
+   "Quảng Châu (Trung Quốc), tháng 6-1925"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Tháng 6-1925, tại Quảng Châu, Nguyễn Ái Quốc thành lập Hội Việt Nam Cách mạng thanh niên và sáng lập báo Thanh niên.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c2-09",
+  "type": "mcq",
+  "topic": "c2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Chủ trương \"vô sản hóa\" (1928) của Hội Việt Nam Cách mạng thanh niên có nội dung gì?",
+  "options": [
+   "Đưa cán bộ, hội viên vào nhà máy, hầm mỏ, đồn điền để rèn luyện lập trường giai cấp công nhân",
+   "Xóa bỏ chế độ tư hữu trong Hội",
+   "Quốc hữu hóa toàn bộ tài sản của địa chủ và tư sản",
+   "Gửi thanh niên sang Nhật Bản học tập"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Hội thực hiện \"vô sản hóa\" (1928), đưa cán bộ, hội viên vào nhà máy, hầm mỏ, đồn điền để rèn luyện lập trường giai cấp công nhân, giác ngộ và dẫn dắt công nhân đấu tranh.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c2-10",
+  "type": "mcq",
+  "topic": "c2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Cuối năm 1929, ba tổ chức cộng sản ra đời ở Việt Nam gồm những tổ chức nào?",
+  "options": [
+   "Đông Dương Cộng sản Đảng, Tân Việt Cách mạng đảng, Việt Nam Quốc dân Đảng",
+   "Đông Dương Cộng sản Liên đoàn, Duy Tân hội, Việt Nam Quốc dân Đảng",
+   "An Nam Cộng sản Đảng, Hội Việt Nam Cách mạng thanh niên, Việt Nam Quang phục hội",
+   "Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng, Đông Dương Cộng sản Liên đoàn"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Sự ra đời phân tán của 3 tổ chức cộng sản (Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng, Đông Dương Cộng sản Liên đoàn) gây nguy cơ chia rẽ lực lượng.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c2-11",
+  "type": "mcq",
+  "topic": "c2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hội nghị hợp nhất thành lập Đảng Cộng sản Việt Nam diễn ra ở đâu, trong thời gian nào?",
+  "options": [
+   "Ma Cao, tháng 3-1935",
+   "Quảng Châu, từ 6-1 đến 7-2-1930",
+   "Hồng Kông, tháng 10-1930",
+   "Hồng Kông, từ 6-1 đến 7-2-1930"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Với tư cách phái viên Quốc tế Cộng sản, Nguyễn Ái Quốc triệu tập đại biểu các tổ chức cộng sản đến Hồng Kông họp Hội nghị hợp nhất từ 6-1 đến 7-2-1930.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c2-12",
+  "type": "mcq",
+  "topic": "c2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo đề cương, sự ra đời của Đảng Cộng sản Việt Nam là sản phẩm của sự kết hợp những yếu tố nào?",
+  "options": [
+   "Chủ nghĩa Tam dân, phong trào công nhân và phong trào yêu nước",
+   "Phong trào công nhân, phong trào nông dân và phong trào trí thức",
+   "Chủ nghĩa Mác - Lênin, phong trào công nhân và phong trào yêu nước Việt Nam",
+   "Chủ nghĩa Mác - Lênin, phong trào nông dân và phong trào tư sản"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Sự ra đời của Đảng là sản phẩm của sự kết hợp giữa chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào yêu nước Việt Nam.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ }
+]

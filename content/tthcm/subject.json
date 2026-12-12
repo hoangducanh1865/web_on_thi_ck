@@ -1,0 +1,70 @@
+{
+  "id": "tthcm",
+  "name": "Tư tưởng Hồ Chí Minh",
+  "code": "SSH1151",
+  "description": "Trắc nghiệm bám 11 vấn đề ôn tập kỳ 2026.1 (vấn đề 6 theo đề cương giữa kỳ: tự chỉnh đốn, tự đổi mới).",
+  "topics": [
+    {
+      "id": "v1",
+      "label": "Cơ sở lý luận hình thành tư tưởng",
+      "slides": "Đề cương VĐ1, tr. 4-8"
+    },
+    {
+      "id": "v2",
+      "label": "Con đường cách mạng vô sản",
+      "slides": "Đề cương VĐ2, tr. 9-12"
+    },
+    {
+      "id": "v3",
+      "label": "Lực lượng cách mạng giải phóng dân tộc",
+      "slides": "Đề cương VĐ3, tr. 13-15"
+    },
+    {
+      "id": "v4",
+      "label": "Nguyên tắc tập trung dân chủ",
+      "slides": "Đề cương VĐ4, tr. 16-18"
+    },
+    {
+      "id": "v5",
+      "label": "Tự phê bình và phê bình",
+      "slides": "Đề cương VĐ5, tr. 19-21"
+    },
+    {
+      "id": "v6",
+      "label": "Đảng thường xuyên tự chỉnh đốn, tự đổi mới",
+      "slides": "Đề cương giữa kỳ VĐ6, tr. 27-30"
+    },
+    {
+      "id": "v7",
+      "label": "Nhà nước pháp quyền",
+      "slides": "Đề cương VĐ7, tr. 25-27"
+    },
+    {
+      "id": "v8",
+      "label": "Lực lượng khối đại đoàn kết",
+      "slides": "Đề cương VĐ8, tr. 28-30"
+    },
+    {
+      "id": "v9",
+      "label": "Phương thức xây dựng khối đại đoàn kết",
+      "slides": "Đề cương VĐ9, tr. 31-33"
+    },
+    {
+      "id": "v10",
+      "label": "Chuẩn mực đạo đức cách mạng",
+      "slides": "Đề cương VĐ10, tr. 34-37"
+    },
+    {
+      "id": "v11",
+      "label": "Văn hóa và quan hệ với các lĩnh vực",
+      "slides": "Đề cương VĐ11, tr. 38-41"
+    }
+  ],
+  "exams": [
+    "tthcm-de-1",
+    "tthcm-de-2",
+    "tthcm-de-3",
+    "tthcm-de-4",
+    "tthcm-de-5"
+  ]
+}

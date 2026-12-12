@@ -1,0 +1,306 @@
+[
+ {
+  "id": "tthcm-v1-01",
+  "type": "mcq",
+  "topic": "v1",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo đề cương, cơ sở lý luận hình thành tư tưởng Hồ Chí Minh gồm những nguồn nào?",
+  "options": [
+   "Chủ nghĩa yêu nước, Nho giáo và Phật giáo",
+   "Giá trị truyền thống dân tộc, tinh hoa văn hóa nhân loại và chủ nghĩa Mác - Lênin",
+   "Thực tiễn Việt Nam, thực tiễn thế giới và phẩm chất cá nhân",
+   "Tinh hoa văn hóa phương Tây và chủ nghĩa Tam dân"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Ba nguồn lý luận: (1) giá trị truyền thống dân tộc, (2) tinh hoa văn hóa nhân loại (Đông, Tây), (3) chủ nghĩa Mác - Lênin (quyết định).",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v1-02",
+  "type": "mcq",
+  "topic": "v1",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Giá trị truyền thống nào được đề cương xác định là giá trị xuyên suốt, nền tảng tư tưởng và điểm xuất phát đưa Hồ Chí Minh ra đi tìm đường cứu nước?",
+  "options": [
+   "Đức tính cần cù, sáng tạo",
+   "Truyền thống hiếu học",
+   "Tinh thần nhân ái, khoan dung",
+   "Chủ nghĩa yêu nước"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Chủ nghĩa yêu nước là giá trị xuyên suốt; là nền tảng tư tưởng, điểm xuất phát, động lực thúc đẩy Người ra đi tìm đường cứu nước và tìm thấy chủ nghĩa Mác - Lênin.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v1-03",
+  "type": "mcq",
+  "topic": "v1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh cải biến phạm trù \"trung với vua, hiếu với cha mẹ\" của Nho giáo thành nội dung nào?",
+  "options": [
+   "\"Trung với dân, hiếu với nước\"",
+   "\"Trung với nước, hiếu với dân\"",
+   "\"Trung với Đảng, hiếu với cha mẹ\"",
+   "\"Trung với lý tưởng, hiếu với gia đình\""
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Người cải biến \"trung với vua, hiếu với cha mẹ\" thành \"trung với nước, hiếu với dân\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v1-04",
+  "type": "mcq",
+  "topic": "v1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh tiếp thu những giá trị nào của Nho giáo?",
+  "options": [
+   "Tư tưởng đẳng cấp, trọng nam khinh nữ",
+   "Tư tưởng từ bi, cứu khổ cứu nạn",
+   "Nhân trị, đức trị, lý tưởng xã hội \"đại đồng\", tinh thần trọng đạo đức, tu thân",
+   "Lối sống hòa hợp thiên nhiên, thoát vòng danh lợi"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Nho giáo: kế thừa nhân trị, đức trị; lý tưởng xã hội \"đại đồng\"; tinh thần trọng đạo đức, tu thân. Từ bi là Phật giáo; hòa hợp thiên nhiên là Lão giáo.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v1-05",
+  "type": "mcq",
+  "topic": "v1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Việc Hồ Chí Minh phát động \"Tết trồng cây\" và khuyên cán bộ thoát khỏi vòng danh lợi gắn với sự tiếp thu tư tưởng nào?",
+  "options": [
+   "Phật giáo",
+   "Nho giáo",
+   "Thiên Chúa giáo",
+   "Lão giáo"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Lão giáo: sống hòa hợp thiên nhiên, bảo vệ môi trường (\"Tết trồng cây\"); thoát vòng danh lợi.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v1-06",
+  "type": "mcq",
+  "topic": "v1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Từ chủ nghĩa Tam dân của Tôn Trung Sơn, Hồ Chí Minh phát triển thành tư tưởng nào?",
+  "options": [
+   "\"Cần, kiệm, liêm, chính\"",
+   "\"Độc lập - Tự do - Hạnh phúc\"",
+   "\"Tự do - Bình đẳng - Bác ái\"",
+   "\"Dân giàu, nước mạnh\""
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Chủ nghĩa Tam dân (dân tộc độc lập, dân quyền tự do, dân sinh hạnh phúc) được Người phát triển thành \"Độc lập - Tự do - Hạnh phúc\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v1-07",
+  "type": "mcq",
+  "topic": "v1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh bắt đầu quan tâm tới khẩu hiệu \"Tự do - Bình đẳng - Bác ái\" của Đại cách mạng Pháp từ khi nào?",
+  "options": [
+   "Khi ở Quảng Châu (1925)",
+   "Khi đọc Luận cương của Lênin (1920)",
+   "Khi học ở Vinh (1905)",
+   "Khi đến Pháp (1911)"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Tinh hoa phương Tây: Tự do - Bình đẳng - Bác ái (Đại cách mạng Pháp 1789), Người quan tâm từ khi học ở Vinh (1905).",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v1-08",
+  "type": "mcq",
+  "topic": "v1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Từ Tuyên ngôn độc lập Mỹ (1776) và Tuyên ngôn Nhân quyền và Dân quyền Pháp (1791), Hồ Chí Minh đã có đóng góp gì?",
+  "options": [
+   "Suy rộng từ quyền con người thành quyền dân tộc",
+   "Đề cao chế độ dân chủ tư sản là mô hình hoàn thiện",
+   "Chỉ tiếp thu quyền tư hữu tài sản",
+   "Phủ nhận hoàn toàn giá trị của hai bản tuyên ngôn"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Người suy rộng từ quyền con người thành quyền dân tộc: \"Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng; dân tộc nào cũng có quyền sống, quyền sung sướng và quyền tự do\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v1-09",
+  "type": "mcq",
+  "topic": "v1",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trong các nguồn hình thành tư tưởng Hồ Chí Minh, nguồn nào là cơ sở lý luận quyết định?",
+  "options": [
+   "Tư tưởng của các nhà khai sáng Pháp",
+   "Chủ nghĩa Mác - Lênin",
+   "Chủ nghĩa yêu nước Việt Nam",
+   "Nho giáo"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Chủ nghĩa Mác - Lênin là cơ sở lý luận quyết định bước phát triển mới về chất, là thế giới quan và phương pháp luận, tiền đề lý luận quan trọng nhất.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v1-10",
+  "type": "mcq",
+  "topic": "v1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, \"chủ nghĩa chân chính nhất, chắc chắn nhất, cách mạng nhất\" là chủ nghĩa nào?",
+  "options": [
+   "Chủ nghĩa Tam dân",
+   "Chủ nghĩa Lênin",
+   "Học thuyết Khổng Tử",
+   "Chủ nghĩa Gandhi"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "\"Bây giờ học thuyết nhiều, chủ nghĩa nhiều, nhưng chủ nghĩa chân chính nhất, chắc chắn nhất, cách mạng nhất là chủ nghĩa Lênin.\"",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v1-11",
+  "type": "mcq",
+  "topic": "v1",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, ưu điểm của chủ nghĩa Mác là gì?",
+  "options": [
+   "Phương pháp làm việc biện chứng",
+   "Lòng nhân ái cao cả",
+   "Sự tu dưỡng đạo đức cá nhân",
+   "Chính sách phù hợp với điều kiện nước ta"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "\"Học thuyết Khổng Tử có ưu điểm là sự tu dưỡng đạo đức cá nhân. Tôn giáo Giêsu có ưu điểm là lòng nhân ái cao cả. Chủ nghĩa Mác có ưu điểm là phương pháp làm việc biện chứng. Chủ nghĩa Tôn Dật Tiên có ưu điểm là chính sách của nó phù hợp với điều kiện nước ta\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v1-12",
+  "type": "mcq",
+  "topic": "v1",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong phương pháp tiếp thu của Hồ Chí Minh, yếu tố nào đóng vai trò \"bộ lọc\"?",
+  "options": [
+   "Thực tiễn Việt Nam",
+   "Chủ nghĩa Mác - Lênin",
+   "Văn hóa phương Đông",
+   "Chủ nghĩa yêu nước"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Phương pháp tiếp thu: yêu nước là điểm xuất phát; chủ nghĩa Mác - Lênin là \"bộ lọc\"; thực tiễn Việt Nam là thước đo.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ }
+]

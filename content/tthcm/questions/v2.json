@@ -1,0 +1,306 @@
+[
+ {
+  "id": "tthcm-v2-01",
+  "type": "mcq",
+  "topic": "v2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Vì sao Hồ Chí Minh quyết định sang phương Tây khi ra đi tìm đường cứu nước?",
+  "options": [
+   "Vì muốn dựa vào Pháp để đánh đuổi phong kiến",
+   "Muốn \"xem nước Pháp và các nước khác\" họ làm như thế nào rồi trở về giúp đồng bào",
+   "Vì muốn học tập mô hình Duy Tân của Nhật Bản",
+   "Vì đã được Quốc tế Cộng sản mời sang"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Người muốn sang phương Tây: \"xem nước Pháp và các nước khác. Sau khi xem xét họ làm như thế nào, tôi sẽ trở về giúp đồng bào chúng ta\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v2-02",
+  "type": "mcq",
+  "topic": "v2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh đánh giá cách mạng tư sản Pháp và Mỹ như thế nào?",
+  "options": [
+   "Là mô hình mà Việt Nam cần học tập để giành độc lập",
+   "Là \"cách mệnh không đến nơi\", tiếng là cộng hòa, dân chủ nhưng trong thì tước lục công nông, ngoài thì áp bức thuộc địa",
+   "Là con đường phù hợp nhất với các nước thuộc địa",
+   "Là cuộc cách mạng thành công đến nơi, dân chúng được hưởng tự do, bình đẳng thật"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "\"Cách mệnh Pháp cũng như cách mệnh Mỹ, nghĩa là cách mệnh tư bản, cách mệnh không đến nơi, tiếng là cộng hòa và dân chủ, kỳ thực trong thì nó tước lục công nông, ngoài thì nó áp bức thuộc địa.\"",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v2-03",
+  "type": "mcq",
+  "topic": "v2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, cuộc cách mạng nào \"đã thành công, và thành công đến nơi\"?",
+  "options": [
+   "Cách mạng Tháng Mười Nga",
+   "Cách mạng Tân Hợi 1911",
+   "Cách mạng Mỹ 1776",
+   "Cách mạng tư sản Pháp 1789"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "\"Trong thế giới bây giờ chỉ có cách mệnh Nga là đã thành công, và thành công đến nơi, nghĩa là dân chúng được hưởng cái hạnh phúc tự do, bình đẳng thật\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v2-04",
+  "type": "mcq",
+  "topic": "v2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Câu \"Hỡi đồng bào bị đọa đày đau khổ! Đây là cái cần thiết cho chúng ta, đây là con đường giải phóng chúng ta!\" gắn với sự kiện nào?",
+  "options": [
+   "Gia nhập Đảng Cộng sản Pháp (12/1920)",
+   "Đọc Sơ thảo lần thứ nhất luận cương về vấn đề dân tộc và thuộc địa của Lênin (7/1920)",
+   "Thành lập Hội Việt Nam Cách mạng thanh niên (6/1925)",
+   "Chủ trì Hội nghị thành lập Đảng (2/1930)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Tháng 7/1920 đọc Sơ thảo luận cương của Lênin, Người thốt lên câu trên.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v2-05",
+  "type": "mcq",
+  "topic": "v2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hồ Chí Minh kết luận: \"Muốn cứu nước và giải phóng dân tộc không có con đường nào khác...\" Vế còn lại là gì?",
+  "options": [
+   "Con đường cách mạng vô sản",
+   "Con đường cách mạng tư sản",
+   "Con đường dựa vào ngoại viện",
+   "Con đường cải cách ôn hòa"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "\"Muốn cứu nước và giải phóng dân tộc không có con đường nào khác con đường cách mạng vô sản\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v2-06",
+  "type": "mcq",
+  "topic": "v2",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo đề cương, trình tự giải phóng ở các nước thuộc địa theo Hồ Chí Minh là gì?",
+  "options": [
+   "Giải phóng con người - giải phóng giai cấp - giải phóng dân tộc - giải phóng xã hội",
+   "Giải phóng giai cấp - giải phóng dân tộc - giải phóng xã hội - giải phóng con người",
+   "Giải phóng dân tộc - giải phóng xã hội - giải phóng giai cấp - giải phóng con người",
+   "Giải phóng xã hội - giải phóng dân tộc - giải phóng con người - giải phóng giai cấp"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mác - Ăngghen (châu Âu): giai cấp ⇒ dân tộc ⇒ xã hội ⇒ con người. Hồ Chí Minh (thuộc địa): dân tộc ⇒ xã hội ⇒ giai cấp ⇒ con người.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v2-07",
+  "type": "mcq",
+  "topic": "v2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Mác và Ăngghen, con đường cách mạng vô sản ở châu Âu bắt đầu từ giải phóng gì?",
+  "options": [
+   "Giải phóng con người",
+   "Giải phóng dân tộc",
+   "Giải phóng xã hội",
+   "Giải phóng giai cấp"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Theo Mác - Ăngghen, ở châu Âu đi từ giải phóng giai cấp đến giải phóng dân tộc, xã hội, con người.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v2-08",
+  "type": "mcq",
+  "topic": "v2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong quan hệ giữa giải phóng dân tộc và giải phóng giai cấp ở thuộc địa, Hồ Chí Minh đặt giải phóng nào \"trước hết, trên hết\"?",
+  "options": [
+   "Giải phóng phụ nữ",
+   "Giải phóng dân tộc",
+   "Giải phóng con người",
+   "Giải phóng giai cấp"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Giải phóng dân tộc gắn với giải phóng giai cấp, trong đó giải phóng dân tộc là trước hết, trên hết.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v2-09",
+  "type": "mcq",
+  "topic": "v2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Văn kiện nào thể hiện quan điểm độc lập dân tộc gắn liền với chủ nghĩa xã hội qua câu \"làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản\"?",
+  "options": [
+   "Bản án chế độ thực dân Pháp",
+   "Đường cách mệnh (1927)",
+   "Di chúc (1969)",
+   "Chánh cương vắn tắt (1930)"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Chánh cương vắn tắt (1930): \"làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v2-10",
+  "type": "mcq",
+  "topic": "v2",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Điểm sáng tạo của Hồ Chí Minh so với chủ trương của Quốc tế Cộng sản về nhiệm vụ chống đế quốc và chống phong kiến là gì?",
+  "options": [
+   "Đặt chống phong kiến lên hàng đầu, chống đế quốc làm sau",
+   "Đặt chống đế quốc lên hàng đầu, nhiệm vụ ruộng đất thực hiện từng bước",
+   "Thực hiện hai nhiệm vụ đồng thời, ngang nhau",
+   "Bỏ hẳn nhiệm vụ chống phong kiến"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Quốc tế Cộng sản đòi chống đế quốc và chống phong kiến ngang nhau; Hồ Chí Minh đặt chống đế quốc lên hàng đầu, ruộng đất làm từng bước.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v2-11",
+  "type": "mcq",
+  "topic": "v2",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Vì sao Chánh cương vắn tắt chỉ nêu \"thâu hết ruộng đất của đế quốc chủ nghĩa làm của công, chia cho dân cày nghèo\" mà chưa nêu \"người cày có ruộng\"?",
+  "options": [
+   "Vì Quốc tế Cộng sản cấm nêu khẩu hiệu ruộng đất",
+   "Vì nông dân không phải lực lượng cách mạng",
+   "Vì nhiệm vụ ruộng đất được thực hiện từng bước, phục vụ nhiệm vụ chống đế quốc hàng đầu",
+   "Vì Hồ Chí Minh phản đối việc chia ruộng đất cho nông dân"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Xuất phát từ nước thuộc địa, Người đặt chống đế quốc lên hàng đầu, nhiệm vụ ruộng đất thực hiện từng bước; đây là nét độc đáo, sáng tạo.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v2-12",
+  "type": "mcq",
+  "topic": "v2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Lý do nào sau đây KHÔNG được đề cương nêu khi giải thích vì sao Hồ Chí Minh không chọn con đường cách mạng tư sản?",
+  "options": [
+   "Vì chính các nước tư bản \"dân chủ\" lại đi xâm lược, áp bức thuộc địa",
+   "Vì các phong trào theo khuynh hướng dân chủ tư sản ở Việt Nam đều thất bại",
+   "Vì giai cấp tư sản Việt Nam đã đủ mạnh nhưng không muốn làm cách mạng",
+   "Vì cách mạng tư sản chỉ thay chế độ bóc lột này bằng chế độ bóc lột khác"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Ba lý do: bản chất bóc lột; các nước tư bản áp bức thuộc địa; ở Việt Nam giai cấp tư sản còn non yếu, các phong trào dân chủ tư sản thất bại.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ }
+]

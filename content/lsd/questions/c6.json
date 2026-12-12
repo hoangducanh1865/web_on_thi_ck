@@ -1,0 +1,281 @@
+[
+ {
+  "id": "lsd-c6-01",
+  "type": "mcq",
+  "topic": "c6",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hiệp định Sơ bộ và Tạm ước giữa Việt Nam và Pháp được ký vào thời gian nào?",
+  "options": [
+   "Hiệp định Sơ bộ 14-9-1946; Tạm ước 6-3-1946",
+   "Hiệp định Sơ bộ 23-9-1945; Tạm ước 19-12-1946",
+   "Hiệp định Sơ bộ 25-11-1945; Tạm ước 6-3-1946",
+   "Hiệp định Sơ bộ 6-3-1946; Tạm ước 14-9-1946"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Sau khi ký Hiệp định Sơ bộ (6-3-1946) và Tạm ước (14-9-1946), Việt Nam kiên trì thiện chí hòa bình nhưng Pháp liên tục bội ước.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c6-02",
+  "type": "mcq",
+  "topic": "c6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ngày 18-12-1946, thực dân Pháp có hành động gì tại Hà Nội?",
+  "options": [
+   "Rút quân khỏi Hà Nội",
+   "Đánh chiếm Sài Gòn - Chợ Lớn",
+   "Ký Tạm ước với Chính phủ Việt Nam",
+   "Gửi 3 tối hậu thư đòi giải giáp lực lượng tự vệ và giao quyền kiểm soát an ninh Thủ đô"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Ngày 18-12-1946, Pháp gửi 3 tối hậu thư đòi giải giáp lực lượng tự vệ và giao quyền kiểm soát an ninh Thủ đô cho chúng.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c6-03",
+  "type": "mcq",
+  "topic": "c6",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hội nghị Thường vụ Trung ương Đảng quyết định phát động toàn quốc kháng chiến (18-12-1946) họp ở đâu?",
+  "options": [
+   "Định Hóa (Thái Nguyên)",
+   "Pắc Bó (Cao Bằng)",
+   "Vạn Phúc (Hà Đông)",
+   "Tân Trào (Tuyên Quang)"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Ngày 18-12-1946, Thường vụ Trung ương Đảng họp tại Vạn Phúc (Hà Đông) quyết định phát động toàn quốc kháng chiến.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c6-04",
+  "type": "mcq",
+  "topic": "c6",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Câu \"Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ\" trích từ văn kiện nào?",
+  "options": [
+   "Chỉ thị Kháng chiến kiến quốc (25-11-1945)",
+   "Tuyên ngôn độc lập (2-9-1945)",
+   "Tác phẩm Kháng chiến nhất định thắng lợi (1947)",
+   "Lời kêu gọi toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh (19-12-1946)"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Tối 19-12-1946, Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến với câu nói trên.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c6-05",
+  "type": "mcq",
+  "topic": "c6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Văn kiện nào sau đây KHÔNG thuộc nhóm văn kiện thể hiện đường lối kháng chiến chống thực dân Pháp theo đề cương?",
+  "options": [
+   "Luận cương chính trị (10-1930)",
+   "Kháng chiến nhất định thắng lợi của Trường Chinh (1947)",
+   "Lời kêu gọi toàn quốc kháng chiến (19-12-1946)",
+   "Chỉ thị Toàn dân kháng chiến (12-12-1946)"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Đường lối thể hiện trong: Chỉ thị Kháng chiến kiến quốc (25-11-1945), Chỉ thị Toàn dân kháng chiến (12-12-1946), Lời kêu gọi toàn quốc kháng chiến (19-12-1946) và Kháng chiến nhất định thắng lợi (1947).",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c6-06",
+  "type": "mcq",
+  "topic": "c6",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Phương châm của cuộc kháng chiến chống thực dân Pháp là gì?",
+  "options": [
+   "Đánh nhanh, thắng nhanh",
+   "Toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính",
+   "Toàn dân, toàn diện, đánh nhanh, dựa vào viện trợ quốc tế",
+   "Đánh chắc, tiến chắc, dựa vào Liên Xô là chính"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Phương châm kháng chiến: toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c6-07",
+  "type": "mcq",
+  "topic": "c6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Câu \"mỗi người dân là một chiến sĩ, mỗi làng xã là một pháo đài, mỗi đường phố là một mặt trận\" thể hiện nội dung nào của đường lối kháng chiến chống Pháp?",
+  "options": [
+   "Kháng chiến lâu dài",
+   "Dựa vào sức mình là chính",
+   "Kháng chiến toàn dân",
+   "Kháng chiến toàn diện"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Kháng chiến toàn dân: động viên toàn bộ sức dân, tài dân, lực dân; \"mỗi người dân là một chiến sĩ, mỗi làng xã là một pháo đài, mỗi đường phố là một mặt trận\", Quân đội nhân dân làm nòng cốt.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c6-08",
+  "type": "mcq",
+  "topic": "c6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong kháng chiến toàn diện chống Pháp, mặt trận nào giữ vai trò mũi nhọn, mang tính quyết định?",
+  "options": [
+   "Mặt trận quân sự, đấu tranh vũ trang",
+   "Mặt trận ngoại giao",
+   "Mặt trận văn hóa, tư tưởng",
+   "Mặt trận kinh tế"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Kháng chiến toàn diện trên mọi mặt trận; trong đó mặt trận quân sự và đấu tranh vũ trang giữ vai trò mũi nhọn mang tính quyết định.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c6-09",
+  "type": "mcq",
+  "topic": "c6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Nền văn hóa dân chủ mới trong kháng chiến chống Pháp được xây dựng theo ba nguyên tắc nào?",
+  "options": [
+   "Dân tộc, dân chủ, nhân văn",
+   "Tiên tiến, đậm đà bản sắc dân tộc, hiện đại",
+   "Dân tộc, khoa học, đại chúng",
+   "Khoa học, hiện đại, quốc tế"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Về văn hóa: xóa bỏ văn hóa thực dân, phong kiến; xây dựng nền văn hóa dân chủ mới theo 3 nguyên tắc: dân tộc, khoa học, đại chúng.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 14
+   },
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 15
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c6-10",
+  "type": "mcq",
+  "topic": "c6",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Vì sao cuộc kháng chiến chống thực dân Pháp phải tiến hành lâu dài?",
+  "options": [
+   "Vì tương quan lực lượng ban đầu chênh lệch, cần thời gian xây dựng lực lượng và phá chiến lược đánh nhanh thắng nhanh của Pháp",
+   "Vì Đảng chủ trương kéo dài chiến tranh vô thời hạn",
+   "Vì phải chờ quân Đồng minh đến giúp",
+   "Vì ta mạnh hơn Pháp về vật chất nên không cần vội"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Tương quan lực lượng ban đầu quá chênh lệch: Pháp mạnh về vật chất, muốn đánh nhanh thắng nhanh; ta đánh lâu dài để xây dựng lực lượng, chuyển hóa tương quan; lâu dài nhưng không kéo dài vô thời hạn.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 15
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c6-11",
+  "type": "mcq",
+  "topic": "c6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Nguyên tắc \"dựa vào sức mình là chính\" trong kháng chiến chống Pháp kế thừa tư tưởng chiến lược nào của Chủ tịch Hồ Chí Minh?",
+  "options": [
+   "\"Thêm bạn, bớt thù\"",
+   "\"Lấy dân làm gốc\"",
+   "\"Dĩ bất biến, ứng vạn biến\"",
+   "\"Đem sức ta giải phóng cho ta\""
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Dựa vào sức mình là chính (tự lực cánh sinh) kế thừa tư tưởng \"đem sức ta giải phóng cho ta\" của Chủ tịch Hồ Chí Minh.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 15
+   }
+  ],
+  "confidence": "high"
+ }
+]

@@ -1,0 +1,60 @@
+{
+  "id": "hgy",
+  "name": "Hệ gợi ý",
+  "code": "IT4613",
+  "description": "Trắc nghiệm theo slide bài giảng (L0-L10), gồm cả câu tính độ tương đồng, độ đo đánh giá và luật kết hợp.",
+  "topics": [
+    {
+      "id": "intro",
+      "label": "Giới thiệu hệ gợi ý",
+      "slides": "L0, L1"
+    },
+    {
+      "id": "cf",
+      "label": "Lọc cộng tác cơ bản",
+      "slides": "L2"
+    },
+    {
+      "id": "cfadv",
+      "label": "Lọc cộng tác nâng cao",
+      "slides": "L3"
+    },
+    {
+      "id": "kb",
+      "label": "Gợi ý dựa trên tri thức",
+      "slides": "L5"
+    },
+    {
+      "id": "session",
+      "label": "Gợi ý dựa trên phiên",
+      "slides": "L6"
+    },
+    {
+      "id": "hybrid",
+      "label": "Kết hợp các kỹ thuật gợi ý",
+      "slides": "L7"
+    },
+    {
+      "id": "eval",
+      "label": "Đánh giá hệ gợi ý",
+      "slides": "L8"
+    },
+    {
+      "id": "news",
+      "label": "Học sâu cho gợi ý tin tức",
+      "slides": "L9"
+    },
+    {
+      "id": "cl",
+      "label": "Học tương phản trong gợi ý",
+      "slides": "L10"
+    }
+  ],
+  "exams": [
+    "hgy-de-1",
+    "hgy-de-2",
+    "hgy-de-3",
+    "hgy-de-4",
+    "hgy-de-5"
+  ]
+}

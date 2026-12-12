@@ -1,0 +1,89 @@
+{
+  "id": "lsd",
+  "name": "Lịch sử Đảng Cộng sản Việt Nam",
+  "code": "SSH1141",
+  "description": "Trắc nghiệm bám 15 câu đề cương ôn tập, mỗi đề phủ đủ các câu.",
+  "topics": [
+    {
+      "id": "c1",
+      "label": "Phong trào yêu nước trước khi có Đảng",
+      "slides": "Đề cương câu 1, tr. 3-4"
+    },
+    {
+      "id": "c2",
+      "label": "Nguyễn Ái Quốc và việc thành lập Đảng",
+      "slides": "Đề cương câu 2, tr. 5-7"
+    },
+    {
+      "id": "c3",
+      "label": "Cương lĩnh chính trị đầu tiên (2-1930)",
+      "slides": "Đề cương câu 3, tr. 7-9"
+    },
+    {
+      "id": "c4",
+      "label": "Hội nghị Trung ương 8 (5-1941)",
+      "slides": "Đề cương câu 4, tr. 9-11"
+    },
+    {
+      "id": "c5",
+      "label": "Chỉ thị Kháng chiến kiến quốc (11-1945)",
+      "slides": "Đề cương câu 5, tr. 11-13"
+    },
+    {
+      "id": "c6",
+      "label": "Đường lối kháng chiến chống Pháp",
+      "slides": "Đề cương câu 6, tr. 13-15"
+    },
+    {
+      "id": "c7",
+      "label": "Chiến dịch Điện Biên Phủ",
+      "slides": "Đề cương câu 7, tr. 16"
+    },
+    {
+      "id": "c8",
+      "label": "Đại hội III và hai chiến lược cách mạng",
+      "slides": "Đề cương câu 8, tr. 17"
+    },
+    {
+      "id": "c9",
+      "label": "Kháng chiến chống Mỹ (1954-1975)",
+      "slides": "Đề cương câu 9, tr. 18-19"
+    },
+    {
+      "id": "c10",
+      "label": "Đại hội IV (12-1976)",
+      "slides": "Đề cương câu 10, tr. 19-20"
+    },
+    {
+      "id": "c11",
+      "label": "Đường lối Đổi mới, Đại hội VI",
+      "slides": "Đề cương câu 11, tr. 20-21"
+    },
+    {
+      "id": "c12",
+      "label": "Bốn nguy cơ (1-1994)",
+      "slides": "Đề cương câu 12, tr. 21-22"
+    },
+    {
+      "id": "c13",
+      "label": "Cương lĩnh bổ sung, phát triển 2011",
+      "slides": "Đề cương câu 13, tr. 22-23"
+    },
+    {
+      "id": "c14",
+      "label": "Mục tiêu và đột phá Đại hội XIII",
+      "slides": "Đề cương câu 14, tr. 23-24"
+    },
+    {
+      "id": "c15",
+      "label": "Thành tựu từ 1930 đến nay",
+      "slides": "Đề cương câu 15, tr. 24-25"
+    }
+  ],
+  "exams": [
+    "lsd-de-1",
+    "lsd-de-2",
+    "lsd-de-3",
+    "lsd-de-4"
+  ]
+}

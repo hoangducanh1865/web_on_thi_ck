@@ -1,0 +1,156 @@
+[
+ {
+  "id": "lsd-c14-01",
+  "type": "mcq",
+  "topic": "c14",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Đại hội XIII của Đảng diễn ra vào thời gian nào?",
+  "options": [
+   "Tháng 1-2011",
+   "Tháng 1-2016",
+   "Tháng 4-2006",
+   "Tháng 1-2021"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Đại hội XIII của Đảng diễn ra tháng 1-2021.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c14-02",
+  "type": "mcq",
+  "topic": "c14",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Đại hội XIII, mục tiêu đến năm 2025 (50 năm giải phóng miền Nam, thống nhất đất nước) là gì?",
+  "options": [
+   "Nước phát triển, thu nhập cao",
+   "Nước đang phát triển, có công nghiệp hiện đại, thu nhập trung bình cao",
+   "Cơ bản trở thành nước công nghiệp theo hướng hiện đại",
+   "Nước đang phát triển, có công nghiệp theo hướng hiện đại, vượt qua mức thu nhập trung bình thấp"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Đến năm 2025: là nước đang phát triển, có công nghiệp theo hướng hiện đại, vượt qua mức thu nhập trung bình thấp.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c14-03",
+  "type": "mcq",
+  "topic": "c14",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Đại hội XIII, mục tiêu đến năm 2030 (100 năm thành lập Đảng) là gì?",
+  "options": [
+   "Nước đang phát triển, vượt qua mức thu nhập trung bình thấp",
+   "Nước đang phát triển, có công nghiệp hiện đại, thu nhập trung bình cao",
+   "Nước phát triển, thu nhập cao",
+   "Hoàn thành công nghiệp hóa, hiện đại hóa"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Đến năm 2030: là nước đang phát triển, có công nghiệp hiện đại, thu nhập trung bình cao.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 23
+   },
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c14-04",
+  "type": "mcq",
+  "topic": "c14",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo Đại hội XIII, đến năm 2045 (100 năm thành lập nước), Việt Nam phấn đấu trở thành nước như thế nào?",
+  "options": [
+   "Nước đang phát triển, thu nhập trung bình cao",
+   "Nước công nghiệp theo hướng hiện đại",
+   "Nước phát triển, thu nhập cao",
+   "Nước có thu nhập trung bình"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Đến năm 2045: trở thành nước phát triển, thu nhập cao.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c14-05",
+  "type": "mcq",
+  "topic": "c14",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ba đột phá chiến lược do Đại hội XIII đề ra gồm những gì?",
+  "options": [
+   "Công nghiệp, nông nghiệp, dịch vụ",
+   "Thể chế phát triển, nguồn nhân lực, kết cấu hạ tầng",
+   "Kinh tế số, xã hội số, chính phủ số",
+   "Khoa học - công nghệ, giáo dục, y tế"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Ba đột phá: về thể chế phát triển; về nguồn nhân lực (nhất là nguồn nhân lực chất lượng cao); về kết cấu hạ tầng đồng bộ, hiện đại.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c14-06",
+  "type": "mcq",
+  "topic": "c14",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong đột phá về thể chế của Đại hội XIII, nội dung được đặt \"trước hết\" là gì?",
+  "options": [
+   "Hạ tầng thông tin, viễn thông",
+   "Nguồn nhân lực cho công tác lãnh đạo, quản lý",
+   "Các công trình trọng điểm quốc gia về giao thông",
+   "Thể chế phát triển nền kinh tế thị trường định hướng XHCN"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Đột phá thể chế: hoàn thiện đồng bộ thể chế phát triển, trước hết là thể chế phát triển nền kinh tế thị trường định hướng XHCN.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ }
+]

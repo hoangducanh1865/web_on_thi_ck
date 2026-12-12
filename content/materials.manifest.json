@@ -67,6 +67,78 @@
   "pages": 69,
   "bytes": 2834783
  },
+ "materials/hgy/slides/L0_Gioi_thieu_mon_hoc.pdf": {
+  "pages": 12,
+  "bytes": 1576621
+ },
+ "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf": {
+  "pages": 28,
+  "bytes": 3551606
+ },
+ "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf": {
+  "pages": 20,
+  "bytes": 1851393
+ },
+ "materials/hgy/slides/L2_Loc_cong_tac_co_ban.pdf": {
+  "pages": 43,
+  "bytes": 2529695
+ },
+ "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf": {
+  "pages": 59,
+  "bytes": 3999394
+ },
+ "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf": {
+  "pages": 30,
+  "bytes": 2351223
+ },
+ "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf": {
+  "pages": 44,
+  "bytes": 2098376
+ },
+ "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf": {
+  "pages": 23,
+  "bytes": 1860818
+ },
+ "materials/hgy/slides/L8_Danh_gia_he_goi_y.pdf": {
+  "pages": 31,
+  "bytes": 2445566
+ },
+ "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf": {
+  "pages": 48,
+  "bytes": 3408008
+ },
+ "materials/ktct/KTCT_Bai_tap_20252.pdf": {
+  "pages": 16,
+  "bytes": 186887
+ },
+ "materials/lsd/De_cuong_Lich_su_Dang.pdf": {
+  "pages": 25,
+  "bytes": 174987
+ },
+ "materials/tthcm/De_cuong_TTHCM_20261.pdf": {
+  "pages": 44,
+  "bytes": 251340
+ },
+ "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf": {
+  "pages": 37,
+  "bytes": 246890
+ },
+ "materials/xstk/fixtures/blank.jpg": {
+  "pages": 1,
+  "bytes": 30628
+ },
+ "materials/xstk/fixtures/cau1_partial.heic": {
+  "pages": 1,
+  "bytes": 121394
+ },
+ "materials/xstk/fixtures/cau1_partial.jpg": {
+  "pages": 1,
+  "bytes": 197021
+ },
+ "materials/xstk/fixtures/cau1_partial.pdf": {
+  "pages": 1,
+  "bytes": 158352
+ },
  "materials/xstk/samples/IMG_0657.JPG": {
   "pages": 1,
   "bytes": 373488

@@ -1,0 +1,334 @@
+[
+ {
+  "id": "hgy-intro-01",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Điểm học phần Hệ gợi ý (IT4613) được tính theo công thức nào (P: điểm đồ án, E: điểm thi viết)?",
+  "options": [
+   "G = 0,7 × P + 0,3 × E",
+   "G = 0,4 × P + 0,6 × E",
+   "G = 0,3 × P + 0,7 × E",
+   "G = 0,5 × P + 0,5 × E"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L0 tr. 7: đồ án môn học (P) tối đa 10 điểm, thi viết (E) tối đa 10 điểm, G = 0,5 × P + 0,5 × E. Mỗi đồ án do nhóm 2-4 sinh viên thực hiện.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L0_Gioi_thieu_mon_hoc.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-intro-02",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo slide, hệ gợi ý được xây dựng chủ yếu để làm gì?",
+  "options": [
+   "Thay thế hoàn toàn máy tìm kiếm bằng cách trả về mọi tài liệu khớp từ khóa",
+   "Sắp xếp sản phẩm theo một danh mục cố định giống nhau cho mọi người dùng",
+   "Lưu trữ lịch sử giao dịch để phục vụ kế toán",
+   "Hỗ trợ ra quyết định: gợi ý sản phẩm, dịch vụ, thông tin phù hợp với nhu cầu từng người dùng trong ngữ cảnh cụ thể"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L1 tr. 8: hệ gợi ý hỗ trợ ra quyết định, cung cấp gợi ý phù hợp nhu cầu từng người dùng tại ngữ cảnh cụ thể; giảm data overload và trợ giúp bán hàng (guidance, advisory, persuasion).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-intro-03",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo slide L1, cặp nào đều là tương tác tiềm ẩn (implicit) của người dùng?",
+  "options": [
+   "buy, click",
+   "like, buy",
+   "click, view",
+   "like, view"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L1 tr. 8 phân biệt «tương tác tiềm ẩn (click, view) hay rõ ràng (like, buy)». L3 tr. 39 cũng xếp click, view vào implicit feedback; ratings, purchase, like vào explicit feedback.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-intro-04",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "So với khía cạnh truy hồi thông tin, khía cạnh «gợi ý» của hệ gợi ý nhấn mạnh điều gì?",
+  "options": [
+   "Gợi ý các item trong Long Tail mà người dùng có thể chưa biết đến",
+   "Trả về các tài liệu khớp chính xác với truy vấn",
+   "Chỉ đề xuất các kết quả có khả năng đúng cao nhất",
+   "Giảm chi phí tìm kiếm cho những thứ người dùng đã biết mình thích"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L1 tr. 9-10: khía cạnh truy hồi thông tin là giảm chi phí tìm kiếm, đề xuất kết quả khả năng đúng cao, người dùng có thể biết trước cái họ thích; khía cạnh gợi ý là gợi ý items từ Long Tail, người dùng có thể không biết đến các items đó («Recommend widely unknown items that users might actually like!»).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-intro-05",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Slide minh họa hiện tượng Long Tail trên MovieLens 100K (các rating > 3). Khoảng 20% items chiếm bao nhiêu phần trăm tổng số rating tích cực?",
+  "options": [
+   "50%",
+   "80%",
+   "74%",
+   "94%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L1 tr. 10: «20% of items accumulate 74% of all positive ratings» (items rated > 3 trong MovieLens 100K).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-intro-06",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo slide, kịch bản đánh giá phổ biến trong nghiên cứu hệ gợi ý gắn với khía cạnh nào?",
+  "options": [
+   "Khía cạnh dự đoán: dự đoán mức độ người dùng ưa thích sản phẩm",
+   "Khía cạnh tương tác: tạo «good feeling» cho người dùng",
+   "Khả năng chuyển đổi: tăng tỉ lệ clickthrough",
+   "Khía cạnh truy hồi thông tin: giảm chi phí tìm kiếm"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L1 tr. 11: «Khía cạnh dự đoán – Dự đoán được mức độ người dùng ưa thích sản phẩm – Đây là kịch bản đánh giá phổ biến trong nghiên cứu».",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-intro-07",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Mục tiêu tăng tỉ lệ «hit», «clickthrough», «lookers to bookers» và tối ưu lợi nhuận kinh doanh thuộc khía cạnh nào?",
+  "options": [
+   "Khía cạnh truy hồi thông tin",
+   "Khía cạnh tương tác",
+   "Khía cạnh dự đoán",
+   "Khả năng chuyển đổi"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L1 tr. 11: khả năng chuyển đổi gồm tăng tỉ lệ «hit», «clickthrough», «lookers to bookers» và tối ưu lợi nhuận kinh doanh. Khía cạnh tương tác là tạo «good feeling», định hướng và thuyết phục, diễn giải cho người dùng.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-intro-08",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Khi xem hệ gợi ý như một hàm nhận user model và tập items, đầu ra của hàm là gì?",
+  "options": [
+   "Ma trận rating đã được điền đầy đủ cho mọi người dùng",
+   "Mô hình người dùng (ratings, sở thích, nhân khẩu học)",
+   "Mô tả đặc trưng của từng item",
+   "Điểm liên quan (relevance score) dùng để xếp hạng"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L1 tr. 12: «Given: User model, Items. Find: Relevance score. Used for ranking.»",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-intro-09",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Khẩu hiệu «Tell me what's popular among my peers» mô tả cách tiếp cận gợi ý nào?",
+  "options": [
+   "Gợi ý lai ghép (hybrid)",
+   "Lọc dựa trên nội dung (content-based)",
+   "Lọc cộng tác (collaborative filtering)",
+   "Gợi ý dựa trên tri thức (knowledge-based)"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L1 tr. 15: Collaborative: «Tell me what's popular among my peers». Content-based (tr. 16): «Show me more of the same what I've liked». Knowledge-based (tr. 17): «Tell me what fits based on my needs».",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 15
+   },
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 16
+   },
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-intro-10",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Một hệ thống chỉ đề xuất thêm những bộ phim giống với các phim người dùng đã thích («Show me more of the same what I've liked»). Đó là kiểu gợi ý nào?",
+  "options": [
+   "Lọc cộng tác",
+   "Gợi ý dựa trên tri thức",
+   "Gợi ý dựa trên phiên",
+   "Lọc dựa trên nội dung"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L1 tr. 16: Content-based: «Show me more of the same what I've liked».",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 15
+   },
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 16
+   },
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-intro-11",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Người mua nêu rõ yêu cầu («máy ảnh dưới 200 €, chống nước») và hệ thống trả về sản phẩm thỏa mãn. Khẩu hiệu nào ứng với cách tiếp cận này?",
+  "options": [
+   "«Show me more of the same what I've liked»",
+   "«Recommend widely unknown items that users might actually like»",
+   "«Tell me what fits based on my needs»",
+   "«Tell me what's popular among my peers»"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L1 tr. 17: Knowledge-based: «Tell me what fits based on my needs». L5 tr. 6 cũng nêu lý do cần gợi ý dựa trên tri thức: khách hàng muốn định nghĩa rõ nhu cầu.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 15
+   },
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 16
+   },
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-intro-12",
+  "type": "mcq",
+  "topic": "intro",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo slide, hệ gợi ý lai (hybrid) là gì?",
+  "options": [
+   "Hệ gợi ý chỉ dùng ma trận rating nhưng với hai độ đo tương đồng",
+   "Sự kết hợp nhiều đầu vào và/hoặc nhiều thành phần của các cơ chế gợi ý khác nhau",
+   "Hệ gợi ý chỉ dùng tri thức chuyên gia và bỏ qua dữ liệu người dùng",
+   "Hệ gợi ý chạy trên cả web và ứng dụng di động"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L1 tr. 18: «Hybrid: combinations of various inputs and/or composition of different mechanism»; L7 tr. 5 nhắc lại định nghĩa này.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L1_Gioi_thieu_he_goi_y.pdf",
+    "page": 18
+   }
+  ],
+  "confidence": "high"
+ }
+]

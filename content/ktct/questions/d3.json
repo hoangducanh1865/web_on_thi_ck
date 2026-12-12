@@ -1,0 +1,390 @@
+[
+ {
+  "id": "ktct-d3-01",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Ban đầu, nhà tư bản có trình độ bóc lột 400% và thuê 100 công nhân, mỗi công nhân tạo nên giá trị mới 1.600 USD. Về sau, 94,5% giá trị thặng dư được dùng để tích lũy tư bản, làm cho cấu tạo hữu cơ tư bản tăng từ 15/1 lên 41/2; tỷ suất lợi nhuận không đổi, lương mỗi công nhân bằng nhau và không đổi. Có bao nhiêu công nhân bị sa thải?",
+  "options": [
+   "Số công nhân bị sa thải = 8 công nhân",
+   "Số công nhân bị sa thải = 26 công nhân",
+   "Số công nhân bị sa thải = 92 công nhân",
+   "Số công nhân bị sa thải = 94 công nhân"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$V + M$ trước = 100 · 1.600 = 160.000 USD, $m'$ = 400% ⇒ $V$ = 32.000 USD, $M$ = 128.000 USD, $C$ = 15/1 · $V$ = 480.000 USD.\n\n$P'_{\\text{trước}}$ = 128.000 : 512.000 = 25%.\n\nSau: $C + V$ = 512.000 + 94,5% · 128.000 = 632.960 USD; $C/V$ = 41/2 ⇒ $V$ sau = 29.440 USD.\n\n$P'$ không đổi ⇒ $M_{\\text{sau}}$ = 25% · 632.960 = 158.240 USD; $m'_{\\text{sau}}$ = 158.240 : 29.440 = 537,5%.\n\nLương mỗi người bằng nhau và không đổi ⇒ tỷ lệ sa thải = 1 − 29.440 : 32.000 = 8%, tức 8 trên 100 công nhân.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bài 46 của tài liệu (tr. 8-9).",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d3-02",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Ban đầu, nhà tư bản có trình độ bóc lột 300%. Về sau, 2/3 giá trị thặng dư ban đầu được dùng để tích lũy tư bản, đầu tư thiết bị mới, làm cho cấu tạo hữu cơ tư bản tăng từ 9/1 lên 14/1. Kết quả, về sau khối lượng giá trị thặng dư là 360.000 USD và tỷ suất lợi nhuận không đổi; lương mỗi công nhân bằng nhau và không đổi. Tỷ lệ công nhân bị sa thải là bao nhiêu?",
+  "options": [
+   "Tỷ lệ công nhân bị sa thải = 33,33%",
+   "Tỷ lệ công nhân bị sa thải = 66,67%",
+   "Tỷ lệ công nhân bị sa thải = 20%",
+   "Tỷ lệ công nhân bị sa thải = 80%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Đặt $V$ trước = x: $M$ = 3x, $C$ = 9x ⇒ $P'_{\\text{trước}}$ = 3x : 10x = 30%.\n\nSau: $C + V$ = 10x + 0,67 · 3x = 12x. $P'$ không đổi ⇒ $C + V$ sau = 360.000 : 30% = 1.200.000 USD ⇒ x = 100.000 USD, $M_{\\text{trước}}$ = 300.000 USD.\n\n$C/V$ sau = 14/1 ⇒ $V$ sau = 1.200.000 : 15 = 80.000 USD; $m'_{\\text{sau}}$ = 360.000 : 80.000 = 450%.\n\nLương mỗi người bằng nhau và không đổi ⇒ tỷ lệ sa thải = 1 − 80.000 : 100.000 = 20%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bài 47 của tài liệu (tr. 10-11).",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d3-03",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một xưởng có 200 công nhân, mỗi người tạo ra 1.000 USD giá trị mới, tỷ suất giá trị thặng dư 100%. Chủ xưởng đem 50% giá trị thặng dư đi tích lũy, đổi mới máy móc khiến cấu tạo hữu cơ tăng từ 4/1 lên 10/1, tỷ suất lợi nhuận giữ nguyên và lương từng người không đổi. Trình độ bóc lột về sau là bao nhiêu?",
+  "options": [
+   "$m'_{\\text{sau}}$ = 275%",
+   "$m'_{\\text{sau}}$ = 110%",
+   "$m'_{\\text{sau}}$ = 100%",
+   "$m'_{\\text{sau}}$ = 220%"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$V + M$ trước = 200 · 1.000 = 200.000 USD, $m'$ = 100% ⇒ $V$ = 100.000 USD, $M$ = 100.000 USD, $C$ = 4/1 · $V$ = 400.000 USD.\n\n$P'_{\\text{trước}}$ = 100.000 : 500.000 = 20%.\n\nSau: $C + V$ = 500.000 + 50% · 100.000 = 550.000 USD; $C/V$ = 10/1 ⇒ $V$ sau = 50.000 USD.\n\n$P'$ không đổi ⇒ $M_{\\text{sau}}$ = 20% · 550.000 = 110.000 USD; $m'_{\\text{sau}}$ = 110.000 : 50.000 = 220%.\n\nLương mỗi người bằng nhau và không đổi ⇒ tỷ lệ sa thải = 1 − 50.000 : 100.000 = 50%, tức 100 trên 200 công nhân.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d3-04",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Nhà tư bản thuê 50 công nhân, mỗi công nhân tạo nên 3.000 USD giá trị mới, trình độ bóc lột 200%. Về sau, 60% giá trị thặng dư được tư bản hóa, cấu tạo hữu cơ tư bản tăng từ 3/1 lên 12/1, tỷ suất lợi nhuận không đổi, tiền lương mỗi người như nhau và không đổi. Số công nhân mất việc là bao nhiêu?",
+  "options": [
+   "Số công nhân bị sa thải = 30 công nhân",
+   "Số công nhân bị sa thải = 38 công nhân",
+   "Số công nhân bị sa thải = 20 công nhân",
+   "Số công nhân bị sa thải = 35 công nhân"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$V + M$ trước = 50 · 3.000 = 150.000 USD, $m'$ = 200% ⇒ $V$ = 50.000 USD, $M$ = 100.000 USD, $C$ = 3/1 · $V$ = 150.000 USD.\n\n$P'_{\\text{trước}}$ = 100.000 : 200.000 = 50%.\n\nSau: $C + V$ = 200.000 + 60% · 100.000 = 260.000 USD; $C/V$ = 12/1 ⇒ $V$ sau = 20.000 USD.\n\n$P'$ không đổi ⇒ $M_{\\text{sau}}$ = 50% · 260.000 = 130.000 USD; $m'_{\\text{sau}}$ = 130.000 : 20.000 = 650%.\n\nLương mỗi người bằng nhau và không đổi ⇒ tỷ lệ sa thải = 1 − 20.000 : 50.000 = 60%, tức 30 trên 50 công nhân.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d3-05",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Ban đầu một công ty có 400 công nhân, mỗi người tạo ra giá trị mới 500 USD, tỷ suất giá trị thặng dư 150%. Về sau toàn bộ giá trị thặng dư được tích lũy, cấu tạo hữu cơ tăng từ 4/1 lên 12/1 và tỷ suất lợi nhuận không đổi. Khối lượng giá trị thặng dư về sau là bao nhiêu?",
+  "options": [
+   "$M_{\\text{sau}}$ = 195.000 USD",
+   "$M_{\\text{sau}}$ = 120.000 USD",
+   "$M_{\\text{sau}}$ = 240.000 USD",
+   "$M_{\\text{sau}}$ = 156.000 USD"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$V + M$ trước = 400 · 500 = 200.000 USD, $m'$ = 150% ⇒ $V$ = 80.000 USD, $M$ = 120.000 USD, $C$ = 4/1 · $V$ = 320.000 USD.\n\n$P'_{\\text{trước}}$ = 120.000 : 400.000 = 30%.\n\nSau: $C + V$ = 400.000 + 100% · 120.000 = 520.000 USD; $C/V$ = 12/1 ⇒ $V$ sau = 40.000 USD.\n\n$P'$ không đổi ⇒ $M_{\\text{sau}}$ = 30% · 520.000 = 156.000 USD; $m'_{\\text{sau}}$ = 156.000 : 40.000 = 390%.\n\nLương mỗi người bằng nhau và không đổi ⇒ tỷ lệ sa thải = 1 − 40.000 : 80.000 = 50%, tức 200 trên 400 công nhân.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d3-06",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trình độ bóc lột ban đầu của một nhà tư bản là 200%. Về sau, một nửa giá trị thặng dư được dùng để tích lũy, cấu tạo hữu cơ tư bản tăng từ 4/1 lên 9/1, tỷ suất lợi nhuận không đổi, và khối lượng giá trị thặng dư về sau là 240.000 USD. Tỷ suất giá trị thặng dư về sau là bao nhiêu?",
+  "options": [
+   "$m'_{\\text{sau}}$ = 500%",
+   "$m'_{\\text{sau}}$ = 400%",
+   "$m'_{\\text{sau}}$ = 200%",
+   "$m'_{\\text{sau}}$ = 240%"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Đặt $V$ trước = x: $M$ = 2x, $C$ = 4x ⇒ $P'_{\\text{trước}}$ = 2x : 5x = 40%.\n\nSau: $C + V$ = 5x + 0,5 · 2x = 6x. $P'$ không đổi ⇒ $C + V$ sau = 240.000 : 40% = 600.000 USD ⇒ x = 100.000 USD, $M_{\\text{trước}}$ = 200.000 USD.\n\n$C/V$ sau = 9/1 ⇒ $V$ sau = 600.000 : 10 = 60.000 USD; $m'_{\\text{sau}}$ = 240.000 : 60.000 = 400%.\n\nLương mỗi người bằng nhau và không đổi ⇒ tỷ lệ sa thải = 1 − 60.000 : 100.000 = 40%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d3-07",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một nhà tư bản có tỷ suất giá trị thặng dư ban đầu 100%. Về sau 60% giá trị thặng dư được đưa vào tích lũy, làm cấu tạo hữu cơ tăng từ 3/1 lên 7/1; tỷ suất lợi nhuận giữ nguyên và về sau thu được 230.000 USD giá trị thặng dư. Biết lương mỗi công nhân bằng nhau và không đổi, tỷ lệ công nhân bị sa thải là bao nhiêu?",
+  "options": [
+   "Tỷ lệ công nhân bị sa thải = 50%",
+   "Tỷ lệ công nhân bị sa thải = 60%",
+   "Tỷ lệ công nhân bị sa thải = 42,5%",
+   "Tỷ lệ công nhân bị sa thải = 57,5%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Đặt $V$ trước = x: $M$ = x, $C$ = 3x ⇒ $P'_{\\text{trước}}$ = x : 4x = 25%.\n\nSau: $C + V$ = 4x + 0,6 · x = 4,6x. $P'$ không đổi ⇒ $C + V$ sau = 230.000 : 25% = 920.000 USD ⇒ x = 200.000 USD, $M_{\\text{trước}}$ = 200.000 USD.\n\n$C/V$ sau = 7/1 ⇒ $V$ sau = 920.000 : 8 = 115.000 USD; $m'_{\\text{sau}}$ = 230.000 : 115.000 = 200%.\n\nLương mỗi người bằng nhau và không đổi ⇒ tỷ lệ sa thải = 1 − 115.000 : 200.000 = 42,5%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d3-08",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Ban đầu nhà tư bản thuê 150 công nhân, mỗi người tạo nên 2.000 USD giá trị mới, trình độ bóc lột 300%. Về sau, 80% giá trị thặng dư được tích lũy làm cấu tạo hữu cơ tư bản tăng từ 5/1 lên 20/1, tỷ suất lợi nhuận không đổi. Tổng tư bản đầu tư về sau là bao nhiêu?",
+  "options": [
+   "$C_{\\text{sau}} + V_{\\text{sau}}$ = 765.000 USD",
+   "$C_{\\text{sau}} + V_{\\text{sau}}$ = 450.000 USD",
+   "$C_{\\text{sau}} + V_{\\text{sau}}$ = 675.000 USD",
+   "$C_{\\text{sau}} + V_{\\text{sau}}$ = 630.000 USD"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$V + M$ trước = 150 · 2.000 = 300.000 USD, $m'$ = 300% ⇒ $V$ = 75.000 USD, $M$ = 225.000 USD, $C$ = 5/1 · $V$ = 375.000 USD.\n\n$P'_{\\text{trước}}$ = 225.000 : 450.000 = 50%.\n\nSau: $C + V$ = 450.000 + 80% · 225.000 = 630.000 USD; $C/V$ = 20/1 ⇒ $V$ sau = 30.000 USD.\n\n$P'$ không đổi ⇒ $M_{\\text{sau}}$ = 50% · 630.000 = 315.000 USD; $m'_{\\text{sau}}$ = 315.000 : 30.000 = 1050%.\n\nLương mỗi người bằng nhau và không đổi ⇒ tỷ lệ sa thải = 1 − 30.000 : 75.000 = 60%, tức 90 trên 150 công nhân.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d3-09",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Ở một nhà máy xi măng, trình độ bóc lột ban đầu là 250%. Về sau 40% giá trị thặng dư được tích lũy, cấu tạo hữu cơ tư bản tăng từ 4/1 lên 11/1, tỷ suất lợi nhuận không đổi; khối lượng giá trị thặng dư về sau là 450.000 USD. Khối lượng giá trị thặng dư ban đầu là bao nhiêu?",
+  "options": [
+   "$M_{\\text{trước}}$ = 321.000 USD",
+   "$M_{\\text{trước}}$ = 375.000 USD",
+   "$M_{\\text{trước}}$ = 270.000 USD",
+   "$M_{\\text{trước}}$ = 450.000 USD"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Đặt $V$ trước = x: $M$ = 2,5x, $C$ = 4x ⇒ $P'_{\\text{trước}}$ = 2,5x : 5x = 50%.\n\nSau: $C + V$ = 5x + 0,4 · 2,5x = 6x. $P'$ không đổi ⇒ $C + V$ sau = 450.000 : 50% = 900.000 USD ⇒ x = 150.000 USD, $M_{\\text{trước}}$ = 375.000 USD.\n\n$C/V$ sau = 11/1 ⇒ $V$ sau = 900.000 : 12 = 75.000 USD; $m'_{\\text{sau}}$ = 450.000 : 75.000 = 600%.\n\nLương mỗi người bằng nhau và không đổi ⇒ tỷ lệ sa thải = 1 − 75.000 : 150.000 = 50%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d3-10",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo tài liệu, dấu hiệu nhận biết dạng bài tích lũy tư bản và sự thất nghiệp là gì?",
+  "options": [
+   "Giá trị hàng tiêu dùng giảm nên nhà tư bản giảm lương tương ứng",
+   "Nhà tư bản kéo dài ngày lao động mà không trả thêm lương",
+   "Nhà tư bản thuê thêm công nhân với tiền lương không đổi",
+   "Về sau A% giá trị thặng dư được dùng để tích lũy tư bản, làm cho cấu tạo hữu cơ tư bản tăng lên"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Tài liệu (tr. 8): «Về sau, A% giá trị thặng dư dùng để tích lũy tư bản, làm cho cấu tạo cơ hữu tư bản tăng lên».",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ktct-d3-11",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong dạng bài 3, tư bản đầu tư kỳ sau được xác định bằng hệ thức nào (a là tỷ lệ giá trị thặng dư đem tích lũy)?",
+  "options": [
+   "$C_{\\text{sau}} + V_{\\text{sau}} = C_{\\text{trước}} + V_{\\text{trước}} + a \\cdot M_{\\text{trước}}$",
+   "$C_{\\text{sau}} + V_{\\text{sau}} + M_{\\text{sau}} = C_{\\text{trước}} + V_{\\text{trước}} + M_{\\text{trước}}$",
+   "$C_{\\text{sau}} + V_{\\text{sau}} = (1 + a)(C_{\\text{trước}} + V_{\\text{trước}})$",
+   "$C_{\\text{sau}} = C_{\\text{trước}} + a \\cdot M_{\\text{trước}}$ và $V_{\\text{sau}} = V_{\\text{trước}}$"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Bài 46 (tr. 8-9): $C$ sau + $V$ sau = $C$ trước + $V$ trước + 94,5% · $M$ trước; kết hợp $C/V$ sau = 41/2 để tách $C$ và $V$. $V$ sau giảm nên mới có công nhân bị sa thải.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ktct-d3-12",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao trong dạng bài 3 tỷ lệ công nhân bị sa thải bằng $1 - V_{\\text{sau}}/V_{\\text{trước}}$?",
+  "options": [
+   "Vì lương mỗi công nhân bằng nhau và không đổi, nên số công nhân tỷ lệ với tư bản khả biến $V$",
+   "Vì cấu tạo hữu cơ tăng làm $C$ tăng đúng bằng phần $V$ giảm",
+   "Vì tỷ suất lợi nhuận trước và sau bằng nhau",
+   "Vì giá trị mới mỗi công nhân tạo ra không đổi"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Bài 46: $V$ sau / $V$ trước = 29.440/32.000 = 23/25 ⇒ tỷ lệ sa thải 2/25 = 8% «do lương của mỗi công nhân bằng nhau và không đổi», tức 8 trên 100 công nhân.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ktct-d3-13",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo tài liệu, tích lũy tư bản (tư bản hóa giá trị thặng dư) là gì?",
+  "options": [
+   "Lấy một phần hoặc toàn bộ giá trị thặng dư để tái đầu tư, làm tư bản đầu tư kỳ sau lớn hơn kỳ trước",
+   "Giảm lương công nhân khi giá hàng tiêu dùng giảm",
+   "Kéo dài ngày lao động để tăng khối lượng giá trị thặng dư",
+   "Hợp nhất nhiều tư bản cá biệt thành một tư bản lớn hơn"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Kết luận Bài 46 (tr. 9): «Tích tụ tư bản là sự tư bản hóa GTTD bằng cách lấy một phần hoặc toàn bộ GTTD để tái đầu tư, làm cho tư bản đầu tư kỳ sau tăng hơn so với kỳ trước».",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ }
+]

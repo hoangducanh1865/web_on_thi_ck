@@ -1,0 +1,331 @@
+[
+ {
+  "id": "tthcm-v9-01",
+  "type": "mcq",
+  "topic": "v9",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Ba phương thức xây dựng khối đại đoàn kết dân tộc theo Hồ Chí Minh là gì?",
+  "options": [
+   "Tuyên truyền; khen thưởng; kỷ luật",
+   "Xây dựng Đảng; xây dựng Nhà nước; xây dựng quân đội",
+   "Phát triển kinh tế; phát triển văn hóa; phát triển giáo dục",
+   "Làm tốt công tác dân vận; thành lập đoàn thể phù hợp từng đối tượng; tập hợp các đoàn thể trong Mặt trận dân tộc thống nhất"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Ba phương thức: vận động quần chúng (dân vận); thành lập đoàn thể phù hợp từng đối tượng; tập hợp đoàn thể trong Mặt trận dân tộc thống nhất.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 31
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v9-02",
+  "type": "mcq",
+  "topic": "v9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, khi vận động quần chúng, cán bộ cần làm gì?",
+  "options": [
+   "Dùng biện pháp hành chính là chủ yếu",
+   "Chỉ phổ biến văn bản, không cần giải thích",
+   "Ra mệnh lệnh để quần chúng chấp hành ngay",
+   "\"Chịu khó tìm đủ cách giải thích cho họ hiểu rằng: những việc đó là vì ích lợi của họ mà phải làm\""
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Người căn dặn: \"Cần phải chịu khó tìm đủ cách giải thích cho họ hiểu rằng: những việc đó là vì ích lợi của họ mà phải làm\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 31
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v9-03",
+  "type": "mcq",
+  "topic": "v9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Phương pháp vận động quần chúng phải phù hợp với những yếu tố nào?",
+  "options": [
+   "Mô hình chung áp dụng cho mọi nơi",
+   "Ý muốn chủ quan của cán bộ",
+   "Tâm tư, nguyện vọng, trình độ dân trí, phong tục, tập quán của từng địa phương, từng đối tượng",
+   "Chỉ thị của nước ngoài"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Phương pháp phải phù hợp tâm tư, nguyện vọng, trình độ dân trí, phong tục, tập quán của từng địa phương, từng đối tượng; tránh mệnh lệnh, áp đặt.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 31
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v9-04",
+  "type": "mcq",
+  "topic": "v9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Các đoàn thể như Công đoàn, Hội Nông dân, Đoàn Thanh niên, Hội Phụ nữ được thành lập theo nguyên tắc nào?",
+  "options": [
+   "Theo sở thích cá nhân",
+   "Phù hợp với từng giai cấp, dân tộc, tôn giáo, lứa tuổi, giới tính, vùng miền",
+   "Theo đơn vị hành chính, không phân biệt đối tượng",
+   "Theo nghề nghiệp của đảng viên"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Tập hợp theo giai cấp, dân tộc, tôn giáo, lứa tuổi, giới tính, vùng miền: Công đoàn, Hội Nông dân, Đoàn Thanh niên, Hội Phụ nữ...",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 31
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v9-05",
+  "type": "mcq",
+  "topic": "v9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, các đoàn thể là gì?",
+  "options": [
+   "Cơ quan hành chính của Nhà nước",
+   "Tổ chức thay thế Đảng lãnh đạo",
+   "Tổ chức chỉ hoạt động trong thời chiến",
+   "\"Tổ chức của dân, phấn đấu cho dân, bênh vực quyền của dân, liên lạc mật thiết nhân dân với Chính phủ\""
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "\"Những đoàn thể ấy là tổ chức của dân, phấn đấu cho dân, bênh vực quyền của dân, liên lạc mật thiết nhân dân với Chính phủ.\"",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 31
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v9-06",
+  "type": "mcq",
+  "topic": "v9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Mặt trận dân tộc thống nhất do Đảng thành lập năm 1941 có tên là gì?",
+  "options": [
+   "Mặt trận Việt Minh",
+   "Mặt trận Dân chủ Đông Dương",
+   "Hội Phản đế đồng minh",
+   "Mặt trận Tổ quốc Việt Nam"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Các tên gọi: Hội Phản đế đồng minh (1930), Mặt trận Dân chủ Đông Dương (1938), Việt Minh (1941), Liên Việt (1946, 1951), Mặt trận Tổ quốc Việt Nam (1955).",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 31
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v9-07",
+  "type": "mcq",
+  "topic": "v9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Mặt trận Dân chủ Đông Dương được thành lập năm nào?",
+  "options": [
+   "1955",
+   "1938",
+   "1930",
+   "1941"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Mặt trận Dân chủ Đông Dương (1938).",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 31
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v9-08",
+  "type": "mcq",
+  "topic": "v9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Mặt trận Tổ quốc Việt Nam được thành lập năm nào và thống nhất trong cả nước từ năm nào?",
+  "options": [
+   "Thành lập 1955, thống nhất cả nước từ 1977",
+   "Thành lập 1941, thống nhất cả nước từ 1975",
+   "Thành lập 1951, thống nhất cả nước từ 1976",
+   "Thành lập 1960, thống nhất cả nước từ 1986"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Mặt trận Tổ quốc Việt Nam (1955; thống nhất cả nước từ 1977).",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 31
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v9-09",
+  "type": "mcq",
+  "topic": "v9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Nguyên tắc nào KHÔNG thuộc nguyên tắc hoạt động của Mặt trận dân tộc thống nhất theo Hồ Chí Minh?",
+  "options": [
+   "Mỗi thành viên tự do hành động, không cần sự lãnh đạo của Đảng",
+   "Xây dựng trên nền tảng liên minh công - nông - trí, dưới sự lãnh đạo của Đảng",
+   "Hiệp thương dân chủ",
+   "Đoàn kết lâu dài, chặt chẽ, thật sự, chân thành"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Ba nguyên tắc: (1) nền tảng liên minh công - nông - trí, dưới sự lãnh đạo của Đảng; (2) hiệp thương dân chủ; (3) đoàn kết lâu dài, chặt chẽ, thật sự, chân thành.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 31
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v9-10",
+  "type": "mcq",
+  "topic": "v9",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Phương châm \"cầu đồng tồn dị\" trong hoạt động của Mặt trận có nghĩa là gì?",
+  "options": [
+   "Chỉ đoàn kết với người giống mình",
+   "Loại bỏ mọi khác biệt để đồng nhất",
+   "Đấu tranh triệt để với mọi ý kiến khác",
+   "Tìm điểm tương đồng, tôn trọng điểm khác biệt để đoàn kết lâu dài"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Nguyên tắc thứ ba: đoàn kết lâu dài, chặt chẽ, thật sự, chân thành theo phương châm \"cầu đồng tồn dị\"; \"vừa đoàn kết, vừa đấu tranh\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 33
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v9-11",
+  "type": "mcq",
+  "topic": "v9",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong Mặt trận dân tộc thống nhất, Đảng có vị trí như thế nào?",
+  "options": [
+   "Đứng ngoài Mặt trận",
+   "Vừa là thành viên vừa là lực lượng lãnh đạo",
+   "Chỉ đóng vai trò cố vấn",
+   "Chỉ là thành viên bình đẳng, không lãnh đạo"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Mặt trận xây dựng trên nền tảng liên minh công - nông - trí, đặt dưới sự lãnh đạo của Đảng, trong đó Đảng vừa là thành viên vừa là lực lượng lãnh đạo.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 33
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v9-12",
+  "type": "mcq",
+  "topic": "v9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh xác định mục đích của Đảng Lao động Việt Nam có thể gồm trong 8 chữ nào?",
+  "options": [
+   "\"Độc lập, tự do, hạnh phúc, dân chủ\"",
+   "\"Cần, kiệm, liêm, chính, chí công vô tư\"",
+   "\"Dân giàu, nước mạnh, xã hội văn minh\"",
+   "\"Đoàn kết toàn dân, phụng sự Tổ quốc\""
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "\"Mục đích của Đảng Lao động Việt Nam có thể gồm trong 8 chữ là: ĐOÀN KẾT TOÀN DÂN, PHỤNG SỰ TỔ QUỐC\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 32
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v9-13",
+  "type": "mcq",
+  "topic": "v9",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo đề cương, ba phương thức xây dựng khối đại đoàn kết gắn bó với nhau theo trình tự nào?",
+  "options": [
+   "Dân vận tiếp cận từng người, đoàn thể tổ chức theo từng đối tượng, Mặt trận liên kết các đoàn thể thành một khối",
+   "Mặt trận lập trước, sau đó mới vận động từng người",
+   "Ba phương thức độc lập, không liên quan nhau",
+   "Đoàn thể thay thế hoàn toàn công tác dân vận"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Dân vận (tiếp cận, thuyết phục từng người) → Đoàn thể (tổ chức theo từng đối tượng) → Mặt trận (liên kết các đoàn thể thành một khối thống nhất).",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 31
+   },
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 33
+   }
+  ],
+  "confidence": "high"
+ }
+]

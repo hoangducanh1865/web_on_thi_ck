@@ -1,0 +1,302 @@
+[
+ {
+  "id": "tthcm-v4-01",
+  "type": "mcq",
+  "topic": "v4",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, tập trung dân chủ là nguyên tắc gì của Đảng?",
+  "options": [
+   "Nguyên tắc tổ chức cơ bản nhất của Đảng",
+   "Nguyên tắc tài chính của Đảng",
+   "Nguyên tắc sinh hoạt của Đảng",
+   "Nguyên tắc đối ngoại của Đảng"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Tập trung dân chủ là nguyên tắc tổ chức cơ bản nhất của Đảng (trong tám nguyên tắc). Tự phê bình và phê bình là nguyên tắc sinh hoạt.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v4-02",
+  "type": "mcq",
+  "topic": "v4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Nội dung nào KHÔNG thuộc tám nguyên tắc hoạt động của Đảng mà đề cương liệt kê?",
+  "options": [
+   "Tập trung dân chủ",
+   "Kỷ luật nghiêm minh, tự giác",
+   "Đa nguyên chính trị",
+   "Liên hệ mật thiết với nhân dân"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Tám nguyên tắc: nền tảng Mác - Lênin; tập trung dân chủ; tự phê bình và phê bình; kỷ luật nghiêm minh, tự giác; tự chỉnh đốn; đoàn kết thống nhất; liên hệ mật thiết với nhân dân; đoàn kết quốc tế.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v4-03",
+  "type": "mcq",
+  "topic": "v4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, \"dân chủ\" trong Đảng có nghĩa là gì?",
+  "options": [
+   "Cấp dưới có quyền không chấp hành nghị quyết",
+   "Mỗi đảng viên được tự do hành động theo ý mình",
+   "Làm cho tất cả mọi đảng viên bày tỏ hết ý kiến của mình ở trong Đảng",
+   "Thiểu số được quyền bác bỏ quyết định của đa số"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Dân chủ: \"phải làm cho tất cả mọi đảng viên bày tỏ hết ý kiến của mình ở trong Đảng\", khơi dậy trách nhiệm, tính tích cực, chủ động.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v4-04",
+  "type": "mcq",
+  "topic": "v4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Biểu hiện nào thuộc mặt \"tập trung\" trong nguyên tắc tập trung dân chủ?",
+  "options": [
+   "Khuyến khích tranh luận tự do không giới hạn",
+   "Thiểu số phục tùng đa số, cấp dưới phục tùng cấp trên, chấp hành nghị quyết",
+   "Mọi đảng viên được bày tỏ hết ý kiến",
+   "Tập thể bàn bạc những việc hệ trọng"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Tập trung: thống nhất ý chí và hành động; thiểu số phục tùng đa số, cấp dưới phục tùng cấp trên, chấp hành nghị quyết.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v4-05",
+  "type": "mcq",
+  "topic": "v4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh nêu mối quan hệ giữa tập trung và dân chủ như thế nào?",
+  "options": [
+   "Tập trung trên nền tảng dân chủ, dân chủ phải đi đến tập trung",
+   "Dân chủ trên nền tảng tập trung, tập trung không cần dân chủ",
+   "Chỉ cần dân chủ, không cần tập trung",
+   "Tập trung và dân chủ là hai mặt đối lập, loại trừ nhau"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Quan hệ biện chứng: \"tập trung trên nền tảng dân chủ, dân chủ phải đi đến tập trung\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v4-06",
+  "type": "mcq",
+  "topic": "v4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, khi đã thảo luận xong, quyền tự do của đảng viên trở thành gì?",
+  "options": [
+   "Quyền tự do vô tổ chức",
+   "Quyền bảo lưu và hành động theo ý kiến riêng",
+   "Quyền phủ quyết nghị quyết của tập thể",
+   "Quyền phục tùng chân lý, mà chân lý là những điều có lợi cho dân, cho nước"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Thảo luận xong thì \"quyền tự do của đảng viên trở thành quyền phục tùng chân lý, mà chân lý là những điều có lợi cho dân, cho nước\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v4-07",
+  "type": "mcq",
+  "topic": "v4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Điều kiện tiên quyết để thực hiện nguyên tắc tập trung dân chủ là gì?",
+  "options": [
+   "Tổ chức đảng trong sạch, vững mạnh",
+   "Có nhiều đảng viên",
+   "Có sự giúp đỡ của các đảng anh em",
+   "Đảng viên có trình độ học vấn cao"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Điều kiện tiên quyết: tổ chức đảng trong sạch, vững mạnh.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v4-08",
+  "type": "mcq",
+  "topic": "v4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, \"tập thể lãnh đạo\" và \"cá nhân phụ trách\" tương ứng với yếu tố nào?",
+  "options": [
+   "Tập thể lãnh đạo là dân chủ, cá nhân phụ trách là tập trung",
+   "Tập thể lãnh đạo là tập trung, cá nhân phụ trách là dân chủ",
+   "Cả hai đều là dân chủ",
+   "Cả hai đều là tập trung"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "\"Tập thể lãnh đạo là dân chủ, cá nhân phụ trách là tập trung\"; hai vế đi đôi.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v4-09",
+  "type": "mcq",
+  "topic": "v4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Khi thực hiện nguyên tắc tập thể lãnh đạo, cá nhân phụ trách, Hồ Chí Minh lưu ý tránh những điều gì?",
+  "options": [
+   "Lấy ý kiến cấp dưới và chấp hành cấp trên",
+   "Bàn bạc tập thể và phân công cá nhân",
+   "Tự phê bình và phê bình",
+   "Độc đoán, chuyên quyền, coi thường tập thể; và dựa dẫm tập thể, không dám quyết đoán"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Tránh: (1) độc đoán, chuyên quyền, coi thường tập thể; (2) dựa dẫm tập thể, không dám quyết đoán (\"bàn chung mà không ai làm\").",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v4-10",
+  "type": "mcq",
+  "topic": "v4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Thiếu dân chủ trong Đảng sẽ dẫn đến hậu quả gì?",
+  "options": [
+   "Không có hậu quả gì nếu tập trung tốt",
+   "Mất sức chiến đấu do không ai chịu trách nhiệm",
+   "Độc đoán, quan liêu, lạm quyền",
+   "Tự do vô tổ chức, phân tán"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Vi phạm nguyên tắc: thiếu dân chủ ⇒ độc đoán, quan liêu, lạm quyền; thiếu tập trung ⇒ tự do vô tổ chức, phân tán.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v4-11",
+  "type": "mcq",
+  "topic": "v4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh dùng câu nào để chỉ tình trạng việc chung không ai chịu trách nhiệm khi thiếu cá nhân phụ trách?",
+  "options": [
+   "\"Cha chung không ai khóc\"",
+   "\"Như mỗi ngày phải rửa mặt\"",
+   "\"Đập cho tơi bời\"",
+   "\"Tiên trách kỷ, hậu trách nhân\""
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Khi đã bàn bạc kỹ phải giao cho một người hoặc một nhóm phụ trách, \"như thế công việc mới chạy, tránh tình trạng 'cha chung không ai khóc'\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v4-12",
+  "type": "mcq",
+  "topic": "v4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo đề cương, nguyên tắc tập trung dân chủ quan hệ với tự phê bình và phê bình thế nào?",
+  "options": [
+   "Tự phê bình và phê bình là biểu hiện của dân chủ trong Đảng và là cách tốt nhất củng cố đoàn kết, thống nhất",
+   "Tự phê bình và phê bình thay thế hoàn toàn tập trung dân chủ",
+   "Hai nguyên tắc không liên quan đến nhau",
+   "Tự phê bình và phê bình làm suy yếu tập trung"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Ghép hai vấn đề: tự phê bình và phê bình là biểu hiện của dân chủ trong Đảng và là cách tốt nhất củng cố đoàn kết, thống nhất.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 18
+   }
+  ],
+  "confidence": "high"
+ }
+]

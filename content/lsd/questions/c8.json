@@ -1,0 +1,177 @@
+[
+ {
+  "id": "lsd-c8-01",
+  "type": "mcq",
+  "topic": "c8",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Đại hội đại biểu toàn quốc lần thứ III của Đảng họp vào thời gian nào?",
+  "options": [
+   "Tháng 2-1951",
+   "Tháng 9-1960",
+   "Tháng 12-1976",
+   "Tháng 3-1935"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Đại hội III của Đảng họp tháng 9-1960, đề ra đường lối tiến hành đồng thời hai chiến lược cách mạng.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c8-02",
+  "type": "mcq",
+  "topic": "c8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đặc điểm lớn nhất, chưa từng có tiền lệ của cách mạng Việt Nam được Đại hội III phân tích là gì?",
+  "options": [
+   "Đất nước tạm thời bị chia làm hai miền với hai chế độ chính trị - xã hội khác nhau",
+   "Đảng trở thành đảng cầm quyền",
+   "Nền kinh tế phổ biến là sản xuất nhỏ",
+   "Cả nước hòa bình, thống nhất đi lên CNXH"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Đại hội III phân tích đặc điểm lớn nhất: đất nước tạm thời bị chia làm hai miền với hai chế độ chính trị - xã hội hoàn toàn khác nhau.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c8-03",
+  "type": "mcq",
+  "topic": "c8",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Đại hội III xác định hai chiến lược cách mạng được tiến hành đồng thời là gì?",
+  "options": [
+   "Cách mạng dân tộc dân chủ nhân dân ở miền Bắc và cách mạng XHCN ở miền Nam",
+   "Cách mạng XHCN ở miền Bắc và cách mạng dân tộc dân chủ nhân dân ở miền Nam",
+   "Cách mạng ruộng đất và cách mạng giải phóng dân tộc ở cả hai miền",
+   "Cách mạng khoa học - kỹ thuật và cách mạng tư tưởng - văn hóa"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Hai chiến lược: đẩy mạnh cách mạng XHCN ở miền Bắc; tiến hành cách mạng dân tộc dân chủ nhân dân ở miền Nam.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c8-04",
+  "type": "mcq",
+  "topic": "c8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Đại hội III, cách mạng XHCN ở miền Bắc giữ vai trò gì?",
+  "options": [
+   "Quyết định trực tiếp đối với sự nghiệp giải phóng miền Nam",
+   "Quyết định nhất đối với sự phát triển của toàn bộ cách mạng Việt Nam và sự nghiệp thống nhất nước nhà",
+   "Hỗ trợ thứ yếu cho cách mạng miền Nam",
+   "Không có quan hệ với cách mạng miền Nam"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Cách mạng XHCN ở miền Bắc giữ vai trò quyết định nhất đối với sự phát triển của toàn bộ cách mạng Việt Nam và sự nghiệp thống nhất nước nhà, vì miền Bắc là hậu phương lớn.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c8-05",
+  "type": "mcq",
+  "topic": "c8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Đại hội III, cách mạng dân tộc dân chủ nhân dân ở miền Nam giữ vai trò gì?",
+  "options": [
+   "Làm hậu phương lớn cho cả nước",
+   "Quyết định trực tiếp đối với sự nghiệp giải phóng miền Nam",
+   "Quyết định nhất đối với toàn bộ cách mạng Việt Nam",
+   "Xây dựng tiềm lực kinh tế, quốc phòng cho cả nước"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Cách mạng DTDCND ở miền Nam giữ vai trò quyết định trực tiếp đối với sự nghiệp giải phóng miền Nam khỏi ách thống trị của đế quốc Mỹ và tay sai.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c8-06",
+  "type": "mcq",
+  "topic": "c8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Mục tiêu chiến lược chung của hai chiến lược cách mạng do Đại hội III đề ra là gì?",
+  "options": [
+   "Xây dựng thành công CNXH trên cả nước ngay trong 5 năm",
+   "Đánh đổ giai cấp địa chủ phong kiến ở miền Bắc",
+   "Giải phóng miền Nam, hòa bình thống nhất đất nước, hoàn thành độc lập và dân chủ trong cả nước",
+   "Thành lập Liên bang Đông Dương"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mục tiêu chung: giải phóng miền Nam, hòa bình thống nhất đất nước, hoàn thành độc lập và dân chủ trong cả nước.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c8-07",
+  "type": "mcq",
+  "topic": "c8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đạo luật nào của chính quyền Mỹ - Diệm được đề cương nhắc tới như biểu hiện của chính sách khủng bố dã man ở miền Nam trước Đại hội III?",
+  "options": [
+   "Luật 10/59",
+   "Luật Hồi tị",
+   "Luật cải cách điền địa",
+   "Luật tổng động viên"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Đề cương: Mỹ ráo riết thi hành chính sách khủng bố dã man ở miền Nam (Luật 10/59).",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ }
+]

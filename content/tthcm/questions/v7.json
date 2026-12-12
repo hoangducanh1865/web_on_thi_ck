@@ -1,0 +1,306 @@
+[
+ {
+  "id": "tthcm-v7-01",
+  "type": "mcq",
+  "topic": "v7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Văn kiện nào năm 1919 đòi \"thay chế độ ra các sắc lệnh bằng chế độ ra các đạo luật\"?",
+  "options": [
+   "Hiến pháp 1946",
+   "Tuyên ngôn độc lập",
+   "Yêu sách của nhân dân An Nam gửi Hội nghị Vécxây",
+   "Chánh cương vắn tắt"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Yêu sách của nhân dân An Nam (1919) đòi cải cách nền pháp lý, \"thay chế độ ra các sắc lệnh bằng chế độ ra các đạo luật\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v7-02",
+  "type": "mcq",
+  "topic": "v7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Tại phiên họp đầu tiên của Chính phủ lâm thời (3/9/1945), Hồ Chí Minh đề nghị việc gì liên quan đến Nhà nước pháp quyền?",
+  "options": [
+   "Thành lập Mặt trận Liên Việt",
+   "Phát động phong trào Bình dân học vụ",
+   "Có một hiến pháp dân chủ và tổ chức sớm Tổng tuyển cử với chế độ phổ thông đầu phiếu",
+   "Ký Hiệp định Sơ bộ với Pháp"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "3/9/1945: \"Chúng ta phải có một hiến pháp dân chủ. Tôi đề nghị Chính phủ tổ chức càng sớm càng hay cuộc TỔNG TUYỂN CỬ với chế độ phổ thông đầu phiếu\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v7-03",
+  "type": "mcq",
+  "topic": "v7",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Cuộc Tổng tuyển cử đầu tiên bầu Quốc hội Việt Nam diễn ra vào ngày nào?",
+  "options": [
+   "25/4/1976",
+   "6/1/1946",
+   "2/3/1946",
+   "2/9/1945"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Tổng tuyển cử 6/1/1946, lần đầu trong lịch sử dân tộc và ở Đông Nam Á; công dân từ 18 tuổi có quyền bầu cử.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v7-04",
+  "type": "mcq",
+  "topic": "v7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong Tổng tuyển cử 6/1/1946, công dân từ bao nhiêu tuổi có quyền bầu cử?",
+  "options": [
+   "21 tuổi",
+   "16 tuổi",
+   "20 tuổi",
+   "18 tuổi"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Mọi công dân từ 18 tuổi, không phân biệt nam nữ, giàu nghèo, dân tộc, tôn giáo đều có quyền bầu cử.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v7-05",
+  "type": "mcq",
+  "topic": "v7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Quốc hội khóa I họp phiên đầu tiên vào ngày nào và có kết quả gì?",
+  "options": [
+   "19/12/1946, phát động toàn quốc kháng chiến",
+   "2/9/1945, đọc Tuyên ngôn độc lập",
+   "6/1/1946, thông qua Hiến pháp 1946",
+   "2/3/1946, lập Chính phủ liên hiệp có đầy đủ tư cách pháp lý"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Quốc hội khóa I họp 2/3/1946, lập Chính phủ liên hiệp có đầy đủ tư cách pháp lý.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v7-06",
+  "type": "mcq",
+  "topic": "v7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, Nhà nước quản lý xã hội quan trọng nhất bằng biện pháp nào?",
+  "options": [
+   "Tuyên truyền vận động",
+   "Hiến pháp và pháp luật",
+   "Mệnh lệnh hành chính",
+   "Giáo dục đạo đức"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Nhà nước thượng tôn pháp luật: quản lý xã hội quan trọng nhất là bằng Hiến pháp và pháp luật.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v7-07",
+  "type": "mcq",
+  "topic": "v7",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo đề cương, trong công tác lập pháp Hồ Chí Minh đã lãnh đạo soạn những bản Hiến pháp nào và ký công bố bao nhiêu đạo luật, sắc lệnh?",
+  "options": [
+   "Chỉ Hiến pháp 1946; 61 đạo luật và 316 sắc lệnh",
+   "Hiến pháp 1946, 1980; 16 đạo luật và 613 sắc lệnh",
+   "Hiến pháp 1959, 1992; 613 đạo luật và 16 sắc lệnh",
+   "Hiến pháp 1946, 1959; 16 đạo luật và 613 sắc lệnh"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Lập pháp: lãnh đạo soạn Hiến pháp 1946, 1959; ký công bố 16 đạo luật, 613 sắc lệnh.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v7-08",
+  "type": "mcq",
+  "topic": "v7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh phê phán tình trạng nào làm giảm tính nghiêm minh của pháp luật?",
+  "options": [
+   "\"Thưởng có khi quá rộng, mà phạt thì không nghiêm\"",
+   "\"Cha chung không ai khóc\"",
+   "\"Đầu ngược xuống đất chân chống lên trời\"",
+   "\"Bàn chung mà không ai làm\""
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Pháp luật phải nghiêm minh; Người phê phán \"thưởng có khi quá rộng, mà phạt thì không nghiêm\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v7-09",
+  "type": "mcq",
+  "topic": "v7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh yêu cầu cán bộ, nhất là cán bộ hành pháp và tư pháp, phải như thế nào?",
+  "options": [
+   "\"Phụng công, thủ pháp, chí công vô tư\"",
+   "\"Cầu đồng tồn dị\"",
+   "\"Dĩ hòa vi quý\"",
+   "\"Lo trước thiên hạ, vui sau thiên hạ\" chỉ với cấp trên"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Cán bộ gương mẫu: \"phụng công, thủ pháp, chí công vô tư\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v7-10",
+  "type": "mcq",
+  "topic": "v7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ba nội dung trong tư tưởng Hồ Chí Minh về Nhà nước pháp quyền theo đề cương là gì?",
+  "options": [
+   "Nhà nước dân chủ; trong sạch; vững mạnh",
+   "Nhà nước hợp hiến, hợp pháp; Nhà nước thượng tôn pháp luật; pháp quyền nhân nghĩa",
+   "Nhà nước của dân; do dân; vì dân",
+   "Lập pháp; hành pháp; tư pháp"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Ba nội dung: nhà nước hợp hiến, hợp pháp; nhà nước thượng tôn pháp luật; pháp quyền nhân nghĩa.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v7-11",
+  "type": "mcq",
+  "topic": "v7",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Câu \"sẽ tha thứ hay trừng trị họ theo luật pháp... Nhưng sẽ không có ai bị tàn sát\" thể hiện nội dung nào?",
+  "options": [
+   "Nhà nước hợp hiến, hợp pháp",
+   "Thượng tôn pháp luật tuyệt đối, không khoan hồng",
+   "Pháp quyền nhân nghĩa: pháp luật nhân văn, khuyến thiện",
+   "Đoàn kết quốc tế"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Pháp quyền nhân nghĩa: pháp luật nhân văn, khuyến thiện; với kẻ phản bội vẫn xử theo luật, \"nhưng sẽ không có ai bị tàn sát\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 25
+   },
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 26
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v7-12",
+  "type": "mcq",
+  "topic": "v7",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Điểm đặc sắc trong tư tưởng Hồ Chí Minh về Nhà nước pháp quyền là gì?",
+  "options": [
+   "Chỉ dùng đức trị, không cần pháp luật",
+   "Sao chép nguyên mô hình tam quyền phân lập phương Tây",
+   "Kết hợp pháp quyền và nhân nghĩa, \"pháp trị\" và \"đức trị\"",
+   "Chỉ dùng pháp trị, loại bỏ đức trị"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Điểm đặc sắc: kết hợp pháp quyền và nhân nghĩa, \"pháp trị\" và \"đức trị\"; pháp luật vừa nghiêm minh vừa khoan hồng.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high"
+ }
+]

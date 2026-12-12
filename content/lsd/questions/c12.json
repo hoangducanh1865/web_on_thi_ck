@@ -1,0 +1,156 @@
+[
+ {
+  "id": "lsd-c12-01",
+  "type": "mcq",
+  "topic": "c12",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Bốn nguy cơ lớn đối với cách mạng Việt Nam được Đảng chỉ ra tại hội nghị nào?",
+  "options": [
+   "Đại hội VII (6-1991)",
+   "Đại hội XI (1-2011)",
+   "Đại hội VI (12-1986)",
+   "Hội nghị đại biểu toàn quốc giữa nhiệm kỳ khóa VII (1-1994)"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Tại Hội nghị đại biểu toàn quốc giữa nhiệm kỳ khóa VII (tháng 1-1994), Đảng chỉ ra bốn nguy cơ lớn.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c12-02",
+  "type": "mcq",
+  "topic": "c12",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đâu KHÔNG nằm trong bốn nguy cơ lớn được Đảng xác định năm 1994?",
+  "options": [
+   "Nguy cơ tụt hậu xa hơn về kinh tế",
+   "Nguy cơ \"diễn biến hòa bình\"",
+   "Nguy cơ chiến tranh hạt nhân",
+   "Nguy cơ chệch hướng xã hội chủ nghĩa"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Bốn nguy cơ: tụt hậu xa hơn về kinh tế; chệch hướng XHCN; tham nhũng và tệ quan liêu; \"diễn biến hòa bình\" của các thế lực thù địch.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c12-03",
+  "type": "mcq",
+  "topic": "c12",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo đề cương, các nguy cơ do Đảng xác định năm 1994 có quan hệ với nhau thế nào?",
+  "options": [
+   "Có quan hệ mật thiết, đan xen và tác động qua lại lẫn nhau",
+   "Độc lập hoàn toàn với nhau",
+   "Lần lượt xuất hiện, nguy cơ sau thay thế nguy cơ trước",
+   "Chỉ có nguy cơ tụt hậu là quan trọng, các nguy cơ khác đã hết"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Các nguy cơ này có mối quan hệ mật thiết, đan xen và tác động qua lại lẫn nhau.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c12-04",
+  "type": "mcq",
+  "topic": "c12",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Nguy cơ tụt hậu về kinh tế hiện nay vẫn là thách thức lớn nếu Việt Nam rơi vào tình trạng nào?",
+  "options": [
+   "Duy trì cơ chế tập trung quan liêu bao cấp",
+   "Bị bao vây, cấm vận như trước năm 1986",
+   "Không còn thành phần kinh tế tư nhân",
+   "\"Bẫy thu nhập trung bình\", tăng trưởng thiếu bền vững, chậm chuyển đổi mô hình tăng trưởng"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Nguy cơ tụt hậu vẫn là thách thức lớn nếu Việt Nam rơi vào \"bẫy thu nhập trung bình\", tăng trưởng thiếu bền vững hoặc chậm chuyển đổi mô hình tăng trưởng dựa trên khoa học - công nghệ.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 21
+   },
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c12-05",
+  "type": "mcq",
+  "topic": "c12",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong bốn nguy cơ, nguy cơ nào được xác định là \"giặc nội xâm\" nghiêm trọng nhất, đe dọa trực tiếp sự tồn vong của Đảng và chế độ?",
+  "options": [
+   "Chệch hướng xã hội chủ nghĩa",
+   "\"Diễn biến hòa bình\"",
+   "Tụt hậu xa hơn về kinh tế",
+   "Tham nhũng và tệ quan liêu"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Nguy cơ tham nhũng và tệ quan liêu tiếp tục được xác định là giặc nội xâm nghiêm trọng nhất; công tác phòng chống được chỉ đạo \"không có vùng cấm, không có ngoại lệ\".",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c12-06",
+  "type": "mcq",
+  "topic": "c12",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo đề cương, để ứng phó bốn nguy cơ, toàn Đảng phải kiên trì kết hợp những nhiệm vụ nào?",
+  "options": [
+   "Phát triển kinh tế là trung tâm, xây dựng Đảng là then chốt",
+   "Xây dựng Đảng là trung tâm, phát triển kinh tế là then chốt",
+   "Quốc phòng là trung tâm, ngoại giao là then chốt",
+   "Văn hóa là trung tâm, giáo dục là then chốt"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Kết luận: toàn Đảng phải tiếp tục kiên trì kết hợp phát triển kinh tế là trung tâm, xây dựng Đảng là then chốt.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ }
+]

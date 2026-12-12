@@ -1,0 +1,306 @@
+[
+ {
+  "id": "tthcm-v5-01",
+  "type": "mcq",
+  "topic": "v5",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, tự phê bình và phê bình có vị trí gì đối với Đảng?",
+  "options": [
+   "Là biện pháp tạm thời khi Đảng mắc sai lầm",
+   "Là nguyên tắc đối ngoại của Đảng",
+   "Là nguyên tắc sinh hoạt, quy luật phát triển của Đảng",
+   "Là nguyên tắc tổ chức cơ bản nhất của Đảng"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Tự phê bình và phê bình là nguyên tắc sinh hoạt, quy luật phát triển của Đảng.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v5-02",
+  "type": "mcq",
+  "topic": "v5",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, \"tự phê bình\" là gì?",
+  "options": [
+   "Nêu ưu điểm và khuyết điểm của mình",
+   "Chỉ nêu ưu điểm của bản thân",
+   "Chỉ nêu khuyết điểm của đồng chí mình",
+   "Nêu khuyết điểm của cấp trên"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Tự phê bình là nêu ưu, khuyết điểm của mình; phê bình là nêu ưu, khuyết điểm của đồng chí mình.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v5-03",
+  "type": "mcq",
+  "topic": "v5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, \"Một Đảng mà giấu giếm khuyết điểm của mình\" là Đảng như thế nào?",
+  "options": [
+   "Là một Đảng mạnh dạn",
+   "Là một Đảng hỏng",
+   "Là một Đảng chân chính",
+   "Là một Đảng đoàn kết"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "\"Một Đảng mà giấu giếm khuyết điểm của mình là một Đảng hỏng. Một Đảng có gan thừa nhận khuyết điểm... Như thế là một Đảng tiến bộ, mạnh dạn, chắc chắn, chân chính\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v5-04",
+  "type": "mcq",
+  "topic": "v5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Câu \"Người đời không phải thánh thần, không ai tránh khỏi khuyết điểm\" lý giải điều gì?",
+  "options": [
+   "Vì sao phải xây dựng Nhà nước pháp quyền",
+   "Vì sao mỗi người cần tự phê bình và phê bình",
+   "Vì sao phải tập trung dân chủ",
+   "Vì sao phải đoàn kết quốc tế"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Vì sao cần tự phê bình và phê bình: với Đảng (\"Một Đảng mà giấu giếm khuyết điểm...\"), với mỗi người (\"Người đời không phải thánh thần...\").",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v5-05",
+  "type": "mcq",
+  "topic": "v5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh ví tự phê bình và phê bình như thế nào?",
+  "options": [
+   "Là \"con ngươi của mắt mình\"",
+   "Là \"thang thuốc\" tốt nhất làm phần tốt \"nảy nở như hoa mùa xuân\", phần xấu mất dần",
+   "Là \"gốc của cây, nguồn của sông\"",
+   "Là \"bốn mùa của trời, bốn phương của đất\""
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Mục đích: giúp nhau tiến bộ; là \"thang thuốc\" tốt nhất làm phần tốt nảy nở như hoa mùa xuân, phần xấu mất dần.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v5-06",
+  "type": "mcq",
+  "topic": "v5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong Di chúc, Hồ Chí Minh xác định cách tốt nhất để củng cố đoàn kết, thống nhất trong Đảng là gì?",
+  "options": [
+   "Tăng cường kỷ luật, xử lý nghiêm mọi sai phạm",
+   "Kết nạp thêm nhiều đảng viên mới",
+   "Thực hành dân chủ rộng rãi, thường xuyên và nghiêm chỉnh tự phê bình và phê bình",
+   "Tránh mọi tranh luận trong Đảng"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Di chúc: \"Trong Đảng thực hành dân chủ rộng rãi, thường xuyên và nghiêm chỉnh tự phê bình và phê bình là cách tốt nhất để củng cố sự đoàn kết và thống nhất trong Đảng\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v5-07",
+  "type": "mcq",
+  "topic": "v5",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hồ Chí Minh yêu cầu tự phê bình và phê bình phải tiến hành thường xuyên như thế nào?",
+  "options": [
+   "\"Như mỗi ngày phải rửa mặt\"",
+   "\"Như bốn mùa của trời\"",
+   "\"Như cơm ăn, nước uống\"",
+   "\"Như hai chân của con người\""
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Yêu cầu: thường xuyên, \"như mỗi ngày phải rửa mặt\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v5-08",
+  "type": "mcq",
+  "topic": "v5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Nguyên tắc \"tiên trách kỷ, hậu trách nhân\" trong tự phê bình và phê bình có nghĩa là gì?",
+  "options": [
+   "Chỉ phê bình cấp dưới",
+   "Tự phê bình trước, phê bình người khác sau",
+   "Chỉ tự phê bình, không phê bình người khác",
+   "Phê bình người khác trước, tự phê bình sau"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Tự phê bình trước, phê bình sau: \"tiên trách kỷ, hậu trách nhân\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v5-09",
+  "type": "mcq",
+  "topic": "v5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Yêu cầu \"nói có sách, mách có chứng\" trong phê bình thể hiện điều gì?",
+  "options": [
+   "Phê bình phải dựa vào sách vở lý luận",
+   "Chỉ được phê bình khi có nhân chứng",
+   "Trung thực, kiên quyết, đúng người, đúng việc",
+   "Phê bình phải có văn bản của cấp trên"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Yêu cầu: trung thực, kiên quyết, đúng người, đúng việc; \"nói có sách, mách có chứng\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v5-10",
+  "type": "mcq",
+  "topic": "v5",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Biểu hiện nào trái với yêu cầu \"có văn hóa, có tình thương\" trong phê bình?",
+  "options": [
+   "Tự phê bình trước khi phê bình người khác",
+   "Hoan nghênh nhân dân phê bình Đảng",
+   "Soi mói, đâm thọc, \"đập cho tơi bời\" người bị phê bình",
+   "Phê bình việc chứ không phê bình người"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Có văn hóa, có tình thương: phê bình việc chứ không phê bình người; không soi mói, đâm thọc, \"đập cho tơi bời\"; không trù dập người phê bình.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v5-11",
+  "type": "mcq",
+  "topic": "v5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo đề cương, yêu cầu về tính công khai của tự phê bình và phê bình là gì?",
+  "options": [
+   "Chỉ tiến hành bí mật trong cấp ủy",
+   "Không cho quần chúng phê bình Đảng",
+   "Công khai, có tổ chức; phê bình trong Đảng gắn với tự phê bình trước quần chúng",
+   "Chỉ tiến hành khi có sai phạm nghiêm trọng"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Yêu cầu: công khai, có tổ chức; phê bình trong Đảng gắn với tự phê bình trước quần chúng, hoan nghênh nhân dân phê bình Đảng.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 19
+   },
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v5-12",
+  "type": "mcq",
+  "topic": "v5",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo đề cương, đoàn kết thật sự trong quan hệ với tự phê bình và phê bình được hiểu là gì?",
+  "options": [
+   "Chỉ đấu tranh, không cần đoàn kết",
+   "\"Vừa đoàn kết, vừa đấu tranh\", không \"hòa cả làng\"",
+   "Tránh mọi phê bình để giữ hòa khí",
+   "Dĩ hòa vi quý"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Tự phê bình và phê bình là cách tốt nhất củng cố đoàn kết; đoàn kết thật sự là \"vừa đoàn kết, vừa đấu tranh\", không \"hòa cả làng\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
+ }
+]

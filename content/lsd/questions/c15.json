@@ -1,0 +1,152 @@
+[
+ {
+  "id": "lsd-c15-01",
+  "type": "mcq",
+  "topic": "c15",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo đề cương, Nhà nước Việt Nam Dân chủ Cộng hòa (2-9-1945) có vị trí gì ở Đông Nam Á?",
+  "options": [
+   "Nhà nước dân chủ nhân dân đầu tiên ở Đông Nam Á",
+   "Nhà nước quân chủ lập hiến đầu tiên ở châu Á",
+   "Nhà nước xã hội chủ nghĩa đầu tiên trên thế giới",
+   "Nhà nước độc lập duy nhất ở Đông Dương"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Cách mạng Tháng Tám lập nên nước Việt Nam Dân chủ Cộng hòa (2-9-1945) - Nhà nước dân chủ nhân dân đầu tiên ở Đông Nam Á.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c15-02",
+  "type": "mcq",
+  "topic": "c15",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Thắng lợi của Cách mạng Tháng Tám năm 1945 mở ra kỷ nguyên nào?",
+  "options": [
+   "Kỷ nguyên đổi mới và hội nhập",
+   "Kỷ nguyên cả nước hòa bình, thống nhất đi lên CNXH",
+   "Kỷ nguyên công nghiệp hóa, hiện đại hóa",
+   "Kỷ nguyên độc lập dân tộc gắn liền với chủ nghĩa xã hội"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Cách mạng Tháng Tám mở ra kỷ nguyên mới: kỷ nguyên độc lập dân tộc gắn liền với chủ nghĩa xã hội.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c15-03",
+  "type": "mcq",
+  "topic": "c15",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Sự kiện nào đánh dấu hoàn thành thống nhất đất nước về mặt nhà nước sau năm 1975?",
+  "options": [
+   "Đại hội IV của Đảng (12-1976)",
+   "Tổng tuyển cử bầu Quốc hội chung cả nước (25-4-1976)",
+   "Hiệp định Pari (27-1-1973)",
+   "Chiến dịch Hồ Chí Minh (30-4-1975)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Đảng lãnh đạo tổ chức Tổng tuyển cử (25-4-1976), hoàn thành thống nhất đất nước về mặt nhà nước, thành lập nước Cộng hòa XHCN Việt Nam.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c15-04",
+  "type": "mcq",
+  "topic": "c15",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đỉnh cao của Đại thắng Mùa Xuân năm 1975 là chiến dịch nào?",
+  "options": [
+   "Chiến dịch Hồ Chí Minh",
+   "Chiến dịch Huế - Đà Nẵng",
+   "Chiến dịch Tây Nguyên",
+   "Chiến dịch Điện Biên Phủ"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Đại thắng Mùa Xuân 1975, đỉnh cao là Chiến dịch Hồ Chí Minh lịch sử, giải phóng hoàn toàn miền Nam.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c15-05",
+  "type": "mcq",
+  "topic": "c15",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo đề cương, Việt Nam ra khỏi nhóm nước nghèo, trở thành nước đang phát triển có thu nhập trung bình từ năm nào?",
+  "options": [
+   "2020",
+   "1986",
+   "1996",
+   "2008"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Công cuộc Đổi mới đưa đất nước thoát khỏi khủng hoảng kinh tế - xã hội (1996), ra khỏi nhóm nước nghèo trở thành nước đang phát triển có thu nhập trung bình (từ 2008).",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c15-06",
+  "type": "mcq",
+  "topic": "c15",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Văn kiện Đại hội XII và XIII khẳng định điều gì về vị thế của đất nước?",
+  "options": [
+   "\"Đất nước ta chưa bao giờ có được cơ đồ, tiềm lực, vị thế và uy tín quốc tế như ngày nay\"",
+   "\"Việt Nam đã trở thành nước phát triển, thu nhập cao\"",
+   "\"Không có gì quý hơn độc lập, tự do\"",
+   "\"Việt Nam đã hoàn thành công nghiệp hóa\""
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Văn kiện Đại hội XII và XIII khẳng định: \"Đất nước ta chưa bao giờ có được cơ đồ, tiềm lực, vị thế và uy tín quốc tế như ngày nay\".",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ }
+]

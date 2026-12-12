@@ -1,0 +1,346 @@
+[
+ {
+  "id": "hgy-hybrid-01",
+  "type": "mcq",
+  "topic": "hybrid",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hai hệ gợi ý cho điểm các item Item1..Item5 là $rec_1 = (0.5,\\ 0,\\ 0.3,\\ 0.1,\\ 0)$ và $rec_2 = (0.8,\\ 0.9,\\ 0.4,\\ 0,\\ 0)$. Dùng lai song song có trọng số với $\\beta_1 = 0.3$, $\\beta_2 = 0.7$, điểm của Item1 là bao nhiêu?",
+  "options": [
+   "0.71",
+   "0.59",
+   "0.80",
+   "0.65"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$rec_{weighted}(u, i) = \\sum_k \\beta_k \\cdot rec_k(u, i)$: Item1 = 0.3 · 0.5 + 0.7 · 0.8 = 0.15 + 0.56 = 0.71. 0.65 là kết quả với trọng số 0.5 : 0.5 (slide tr. 11); 0.59 là đảo trọng số.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-hybrid-02",
+  "type": "mcq",
+  "topic": "hybrid",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Với điểm của hai hệ gợi ý $rec_1 = (0.5,\\ 0,\\ 0.3,\\ 0.1,\\ 0)$, $rec_2 = (0.8,\\ 0.9,\\ 0.4,\\ 0,\\ 0)$ cho Item1..Item5 và trọng số $\\beta_1 = 0.1$, $\\beta_2 = 0.9$, item nào được xếp hạng cao nhất sau khi lai?",
+  "options": [
+   "Item3",
+   "Item4",
+   "Item1",
+   "Item2"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Điểm lai: Item1 = 0.05 + 0.72 = 0.77; Item2 = 0 + 0.81 = 0.81; Item3 = 0.03 + 0.36 = 0.39; Item4 = 0.01. Item2 đứng đầu, trong khi với 0.5 : 0.5 Item1 đứng đầu (0.65 > 0.45). Trọng số càng nghiêng về rec2 thì thứ hạng càng giống rec2.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-hybrid-03",
+  "type": "mcq",
+  "topic": "hybrid",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Alice thực sự đã mua Item1 và Item4 (giá trị thật bằng 1). Hai hệ gợi ý cho điểm Item1 là 0.5 và 0.8, Item4 là 0.1 và 0. Với trọng số $\\beta_1 = 0.2$, $\\beta_2 = 0.8$, MAE của hệ lai trên hai item này là bao nhiêu?",
+  "options": [
+   "0.61",
+   "0.98",
+   "0.26",
+   "0.62"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Item1: 0.2 · 0.5 + 0.8 · 0.8 = 0.74 ⇒ sai số 0.26; Item4: 0.2 · 0.1 + 0 = 0.02 ⇒ sai số 0.98. MAE = (0.26 + 0.98)/2 = 0.62. Bảng slide tr. 13: MAE 0.61 với (0.1, 0.9), 0.63 với (0.3, 0.7): MAE cải thiện khi rec2 được đánh trọng số lớn hơn.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-hybrid-04",
+  "type": "mcq",
+  "topic": "hybrid",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Slide nêu ba kiểu thiết kế lai ghép hệ gợi ý nào?",
+  "options": [
+   "Thác nước, nhiều mức, đa nhiệm",
+   "Trọng số, chuyển dịch, kết hợp",
+   "Thiết kế lai khối (monolithic), thiết kế song song (parallel), thiết kế kiểu đường ống (pipeline)",
+   "Lọc cộng tác, lọc nội dung, lọc tri thức"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L7 tr. 6: các thiết kế lai: sử dụng song song một số hệ thống (song song); khai thác theo từng khối các đặc trưng khác nhau (lai khối); sử dụng các hệ thống theo pipeline (đường ống). Mục đích: tránh một số hạn chế như cold start và có thuộc tính mong muốn mà từng phương pháp gốc không có.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-hybrid-05",
+  "type": "mcq",
+  "topic": "hybrid",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Thiết kế lai khối (monolithic) có đặc điểm gì?",
+  "options": [
+   "Kết quả của các hệ gợi ý được trình bày cạnh nhau trên giao diện",
+   "Chỉ có một thành phần gợi ý duy nhất; lai ở chỗ kết hợp đặc trưng hoặc nguồn tri thức của các mô hình khác nhau",
+   "Hệ gợi ý sau lọc lại danh sách của hệ gợi ý trước",
+   "Nhiều hệ gợi ý chạy song song, kết quả được cộng có trọng số"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L7 tr. 7-8: lai khối chỉ có một thành phần gợi ý; các đặc trưng/nguồn tri thức được kết hợp, ví dụ ratings và nhân khẩu học, hay đặc trưng lai «người dùng yêu thích nhiều bộ phim là phim hài».",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-hybrid-06",
+  "type": "mcq",
+  "topic": "hybrid",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong lọc cộng tác tăng cường nội dung (content-boosted CF, Melville et al. 2002), Alice thích Item1 và Item3, còn Item7 tương tự Item1 và Item3 ở mức 0.75. Hệ thống làm gì?",
+  "options": [
+   "Gán cho Item7 rating trung bình của toàn hệ thống",
+   "Loại Item7 khỏi danh sách vì Alice chưa đánh giá",
+   "Chuyển sang gợi ý dựa trên tri thức cho Alice",
+   "Tạo thêm rating: coi Alice thích Item7 ở mức 0.75, làm ma trận bớt thưa"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L7 tr. 9 (làm giàu đặc trưng): dựa trên đặc trưng nội dung, ratings bổ sung được tạo, ví dụ Alice thích Item7 ở mức 0.75; ma trận bớt thưa. Một ví dụ khác: gợi ý bài báo nghiên cứu, coi trích dẫn như đề xuất cộng tác (Torres et al. 2004).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-hybrid-07",
+  "type": "mcq",
+  "topic": "hybrid",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong lai song song dùng trọng số, cách điều chỉnh động (dynamic) các trọng số là gì?",
+  "options": [
+   "Dùng dữ liệu lịch sử thử mọi bộ trọng số rồi cố định mãi mãi",
+   "Bắt đầu với trọng số phân phối đều, rồi điều chỉnh trọng số cho từng người dùng để giảm sai số dự đoán",
+   "Chọn trọng số ngẫu nhiên mỗi lần gợi ý",
+   "Luôn đặt toàn bộ trọng số cho hệ gợi ý có nhiều dữ liệu hơn"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L7 tr. 12: hai cách lấy trọng số: khởi tạo theo kinh nghiệm (cần dữ liệu lịch sử, thử nhiều bộ trọng số, chọn bộ tốt nhất) và điều chỉnh động (khởi đầu phân phối đều, với mỗi user điều chỉnh để giảm sai số dự đoán).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-hybrid-08",
+  "type": "mcq",
+  "topic": "hybrid",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Chiến lược lai song song «chuyển dịch» (switching) có thể xem là gì?",
+  "options": [
+   "Trộn kết quả ở giao diện người dùng",
+   "Trung bình cộng điểm của mọi hệ gợi ý",
+   "Trường hợp đặc biệt của trọng số động: mọi trọng số đều bằng 0 trừ một",
+   "Trường hợp đặc biệt của thác nước khi chỉ có một tầng"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L7 tr. 14: switching cần một tiên nghiệm để quyết định dùng thành phần gợi ý nào; là trường hợp đặc biệt của trọng số động (tất cả β, trừ một, bằng 0). Ví dụ: nếu quá ít ratings thì dùng lọc dựa trên tri thức thay vì lọc cộng tác.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-hybrid-09",
+  "type": "mcq",
+  "topic": "hybrid",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Thiết kế lai song song «kết hợp» (mixed) trình bày kết quả như thế nào?",
+  "options": [
+   "Cộng có trọng số điểm của các hệ gợi ý",
+   "Kết hợp kết quả của các hệ gợi ý khác nhau ở cấp độ giao diện người dùng, trình bày cùng nhau",
+   "Hệ sau lọc lại kết quả của hệ trước",
+   "Chỉ hiển thị kết quả của hệ gợi ý tốt nhất"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L7 tr. 15: kết quả của các kỹ thuật khác nhau được trình bày cùng nhau ở cấp độ giao diện; kết quả là tập các bộ giá trị của các recommenders cấu thành.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 15
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-hybrid-10",
+  "type": "mcq",
+  "topic": "hybrid",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đặc điểm của lai kiểu đường ống «thác nước» (cascade) là gì?",
+  "options": [
+   "Thành phần sau có thể thêm item mà thành phần trước đã loại",
+   "Thành phần sau dùng mô hình (không phải danh sách) do thành phần trước học",
+   "Thành phần sau bị giới hạn bởi thành phần trước: chỉ xét item có điểm khác 0 ở bước trước, nên không thêm item mới nhưng cho kết quả rất chính xác",
+   "Mọi thành phần chạy độc lập và kết quả được trộn ở giao diện"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L7 tr. 17-18: $rec_k(u,i) = rec_k(u,i)$ nếu $rec_{k-1}(u,i) \\ne 0$, ngược lại 0; danh sách liên tục thu gọn: thành phần đầu xóa item bị cấm (ví dụ lọc tri thức), thành phần sau gán điểm, sắp xếp (ví dụ lọc cộng tác). Phương án cuối là lai nhiều mức (meta-level).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 17
+   },
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-hybrid-11",
+  "type": "mcq",
+  "topic": "hybrid",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong ví dụ thác nước ở slide L7 tr. 19, Recommender 1 cho điểm (0.5, 0, 0.3, 0.1, 0) và Recommender 2 cho điểm (0.8, 0.9, 0.4, 0, 0) cho Item1..Item5. Vì sao Item2 có điểm 0 trong kết quả cuối dù Recommender 2 cho nó 0.9?",
+  "options": [
+   "Vì Recommender 2 luôn được xét trước Recommender 1",
+   "Vì Recommender 1 đã loại Item2 (điểm 0), thành phần sau chỉ chấm lại những item còn lại",
+   "Vì 0.9 vượt ngưỡng tối đa cho phép",
+   "Vì điểm cuối là trung bình cộng của hai hệ"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L7 tr. 17-19: trong thác nước, item bị thành phần trước loại (điểm 0) thì thành phần sau không đưa lại được. Kết quả cuối: Item1 0.80 (hạng 1), Item3 0.40 (hạng 2), các item khác 0.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-hybrid-12",
+  "type": "mcq",
+  "topic": "hybrid",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong lai nhiều mức (meta-level), ví dụ hệ Fab gợi ý tin tức hoạt động thế nào?",
+  "options": [
+   "Lọc cộng tác xóa tin bị cấm, rồi lọc nội dung chấm điểm",
+   "Hai hệ chạy song song và trộn kết quả trên giao diện",
+   "Hệ dựa trên nội dung xây user model dạng vector trọng số; lọc cộng tác tìm peers tương đồng dựa trên các user model này nhưng gợi ý dựa trên ratings",
+   "Chỉ dùng hệ dựa trên tri thức với các ràng buộc cứng"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L7 tr. 20: hệ gợi ý sau khai thác mô hình do hệ trước xây dựng. Fab: content-based xây user models; CF xác định peers dựa trên user models nhưng đề xuất dựa trên ratings. Ví dụ khác: CF học cơ sở ràng buộc, hệ dựa trên tri thức tính đề xuất.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-hybrid-13",
+  "type": "mcq",
+  "topic": "hybrid",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hạn chế nào của các chiến lược lai được slide nêu?",
+  "options": [
+   "Không thể kết hợp nhiều hơn hai hệ gợi ý",
+   "Lai ghép không xử lý được cold start",
+   "Hầu hết bộ dữ liệu không cho phép so sánh các mô hình gợi ý khác nhau, nên ít kết luận được củng cố bằng thực nghiệm",
+   "Lai ghép luôn kém chính xác hơn mọi phương pháp đơn lẻ"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L7 tr. 21: chỉ một số công trình so sánh chiến lược (Burke 2002); dữ liệu hiếm khi có đủ ratings, yêu cầu, item features, tri thức miền, phê bình; vì vậy ít kết luận thực nghiệm. Cuộc thi Netflix dùng hệ «xếp chồng» với trọng số trên hơn 100 hàm dự đoán.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L7_Goi_y_lai_ghep.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
+ }
+]

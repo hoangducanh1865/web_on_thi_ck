@@ -1,0 +1,252 @@
+[
+ {
+  "id": "lsd-c4-01",
+  "type": "mcq",
+  "topic": "c4",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Tháng 9-1940, sự kiện nào khiến nhân dân Việt Nam lâm vào cảnh \"một cổ hai tròng\"?",
+  "options": [
+   "Nhật xâm lược Đông Dương, Pháp đầu hàng và câu kết với Nhật",
+   "Quân Tưởng kéo vào miền Bắc",
+   "Pháp đảo chính Nhật",
+   "Chiến tranh thế giới thứ hai bùng nổ"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Tháng 9-1940, Nhật xâm lược nước ta, Pháp đầu hàng và câu kết với Nhật, nhân dân ta lâm vào cảnh \"một cổ hai tròng\".",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c4-02",
+  "type": "mcq",
+  "topic": "c4",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hội nghị Trung ương 8 (5-1941) do ai chủ trì và họp ở đâu?",
+  "options": [
+   "Nguyễn Ái Quốc, tại Pắc Bó (Cao Bằng)",
+   "Trần Phú, tại Hương Cảng",
+   "Trường Chinh, tại Đình Bảng (Bắc Ninh)",
+   "Nguyễn Văn Cừ, tại Bà Điểm (Hóc Môn)"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Ngày 28-1-1941 Nguyễn Ái Quốc về nước; từ 10 đến 19-5-1941 Người triệu tập và chủ trì Hội nghị lần thứ tám Ban Chấp hành Trung ương Đảng tại Pắc Bó (Cao Bằng).",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c4-03",
+  "type": "mcq",
+  "topic": "c4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hội nghị Trung ương 8 (5-1941) hoàn chỉnh chủ trương chuyển hướng chiến lược được đề ra từ hội nghị nào?",
+  "options": [
+   "Đại hội I (3-1935)",
+   "Hội nghị Trung ương 1 (10-1930)",
+   "Hội nghị Trung ương 7 (11-1940)",
+   "Hội nghị Trung ương 6 (11-1939)"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Hội nghị Trung ương 8 đã hoàn chỉnh chủ trương chuyển hướng chiến lược được đề ra từ Hội nghị Trung ương 6 (11-1939).",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c4-04",
+  "type": "mcq",
+  "topic": "c4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hội nghị Trung ương 8 (5-1941) xác định mâu thuẫn chủ yếu, cấp bách nhất cần giải quyết là mâu thuẫn nào?",
+  "options": [
+   "Giữa nông dân với địa chủ phong kiến",
+   "Giữa giai cấp công nhân với giai cấp tư sản",
+   "Giữa Việt Nam với Trung Hoa Dân quốc",
+   "Giữa toàn thể dân tộc Việt Nam với đế quốc phát xít Pháp - Nhật"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Hội nghị xác định mâu thuẫn chủ yếu, cấp bách nhất là mâu thuẫn giữa toàn thể dân tộc Việt Nam với đế quốc phát xít Pháp - Nhật.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c4-05",
+  "type": "mcq",
+  "topic": "c4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Về vấn đề ruộng đất, Hội nghị Trung ương 8 (5-1941) chủ trương gì?",
+  "options": [
+   "Đẩy mạnh cách mạng ruộng đất, đánh đổ toàn bộ địa chủ",
+   "Quốc hữu hóa toàn bộ ruộng đất",
+   "Thực hiện cải cách ruộng đất triệt để",
+   "Tạm gác khẩu hiệu \"đánh đổ địa chủ, chia ruộng đất cho dân cày\", thay bằng tịch thu ruộng đất của đế quốc và Việt gian chia cho dân cày nghèo"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Hội nghị tiếp tục tạm gác khẩu hiệu \"đánh đổ địa chủ, chia ruộng đất cho dân cày\", thay bằng tịch thu ruộng đất của đế quốc và Việt gian chia cho dân cày nghèo, chia lại ruộng công, giảm tô, giảm tức.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c4-06",
+  "type": "mcq",
+  "topic": "c4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hội nghị Trung ương 8 (5-1941) giải quyết vấn đề dân tộc ở Đông Dương theo hướng nào?",
+  "options": [
+   "Thành lập Liên bang Đông Dương do Đảng Cộng sản Đông Dương lãnh đạo",
+   "Giải quyết trong khuôn khổ từng nước, thi hành chính sách \"dân tộc tự quyết\", mỗi nước lập một Mặt trận riêng",
+   "Tạm gác vấn đề dân tộc, tập trung vào vấn đề giai cấp",
+   "Thành lập một Mặt trận chung cho cả ba nước Đông Dương"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Hội nghị giải quyết vấn đề dân tộc trong khuôn khổ từng nước, thi hành chính sách \"dân tộc tự quyết\", thành lập ở mỗi nước một Mặt trận riêng; ở Việt Nam là Mặt trận Việt Minh.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c4-07",
+  "type": "mcq",
+  "topic": "c4",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hội nghị Trung ương 8 (5-1941) quyết định thành lập mặt trận nào ở Việt Nam?",
+  "options": [
+   "Mặt trận Liên Việt",
+   "Mặt trận Thống nhất dân tộc phản đế Đông Dương",
+   "Mặt trận Việt Nam độc lập đồng minh (Việt Minh)",
+   "Mặt trận Dân chủ Đông Dương"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Ở Việt Nam, Hội nghị quyết định thành lập Mặt trận Việt Nam độc lập đồng minh (Mặt trận Việt Minh), tập hợp mọi lực lượng yêu nước không phân biệt giai cấp, tôn giáo.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c4-08",
+  "type": "mcq",
+  "topic": "c4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hội nghị Trung ương 8 (5-1941) xác định nhiệm vụ trung tâm của Đảng và nhân dân ta là gì?",
+  "options": [
+   "Xây dựng chủ nghĩa xã hội",
+   "Đấu tranh đòi dân sinh, dân chủ",
+   "Chuẩn bị khởi nghĩa vũ trang",
+   "Cải cách ruộng đất"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Hội nghị xác định chuẩn bị khởi nghĩa vũ trang là nhiệm vụ trung tâm: đi từ khởi nghĩa từng phần, chiến tranh du kích cục bộ, tiến lên tổng khởi nghĩa.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c4-09",
+  "type": "mcq",
+  "topic": "c4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Vì sao chủ trương của Hội nghị Trung ương 8 (5-1941) là nhân tố quyết định thắng lợi của Cách mạng Tháng Tám?",
+  "options": [
+   "Vì đã đặt nhiệm vụ chống phong kiến lên hàng đầu",
+   "Vì đã chủ trương chờ quân Nhật tự rút khỏi Đông Dương",
+   "Giải quyết đúng mối quan hệ dân tộc - giai cấp, khắc phục hạn chế của Luận cương 10-1930 và trở lại tư tưởng của Cương lĩnh đầu tiên",
+   "Vì đã dựa hoàn toàn vào quân Đồng minh để giành chính quyền"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Hội nghị đặt lợi ích dân tộc lên trên hết, hoàn chỉnh đường lối giải phóng dân tộc, khắc phục triệt để hạn chế của Luận cương 10-1930 và trở lại với tư tưởng Hồ Chí Minh trong Cương lĩnh đầu tiên.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c4-10",
+  "type": "mcq",
+  "topic": "c4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Chỉ thị \"Nhật, Pháp bắn nhau và hành động của chúng ta\" được ban hành vào thời gian nào?",
+  "options": [
+   "25-11-1945",
+   "12-3-1945",
+   "9-3-1945",
+   "13-8-1945"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Đề cương: ra Chỉ thị \"Nhật, Pháp bắn nhau và hành động của chúng ta\" (12-3-1945), tiến lên chớp thời cơ Tổng khởi nghĩa trong tháng 8-1945.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ }
+]

@@ -1,0 +1,434 @@
+[
+ {
+  "id": "hgy-kb-01",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Cho danh mục máy ảnh:\n\n| id | price (€) | mpix | opt-zoom | LCD | movies | sound | waterproof |\n|---|---|---|---|---|---|---|---|\n| P1 | 148 | 8.0 | 4× | 2.5 | no | no | yes |\n| P2 | 182 | 8.0 | 5× | 2.7 | yes | yes | no |\n| P3 | 189 | 8.0 | 10× | 2.5 | yes | yes | no |\n| P4 | 196 | 10.0 | 12× | 2.7 | yes | no | yes |\n| P5 | 151 | 7.1 | 3× | 3.0 | yes | yes | no |\n| P6 | 199 | 9.0 | 3× | 3.0 | yes | yes | no |\n| P7 | 259 | 10.0 | 3× | 3.0 | yes | yes | no |\n| P8 | 278 | 9.1 | 10× | 3.0 | yes | yes | yes |\n\nTruy vấn liên kết σ[price < 200, waterproof = yes](P) trả về tập nào?",
+  "options": [
+   "{P1, P4}",
+   "{P1}",
+   "{P1, P2, P4}",
+   "{P4, P8}"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Truy vấn liên kết (slide tr. 15) giữ các sản phẩm thỏa mọi tiêu chí: chống nước có P1, P4, P8; trong đó giá dưới 200 € là P1 (148) và P4 (196); P8 có giá 278. Slide lấy ví dụ σ[mpix ≥ 10, price < 300](P) = {P4, P7}.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 11
+   },
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 15
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-kb-02",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo bảng lợi ích đa thuộc tính (slide L5 tr. 20), tổng điểm (quality, economy) của các máy ảnh là: P1 (41, 65), P2 (49, 64), P3 (53, 61), P4 (58, 55), P5 (52, 59), P6 (58, 55), P7 (63, 50), P8 (69, 43). Khách hàng Cu3 quan tâm 30% quality và 70% economy. Sản phẩm nào có utility cao nhất với Cu3?",
+  "options": [
+   "P1",
+   "P3",
+   "P8",
+   "P2"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "utility = 0.3 · quality + 0.7 · economy: P1 57.8, P2 59.5, P3 58.6, P4 55.9, P5 56.9, P6 55.9, P7 53.9, P8 50.8 ⇒ P2 đứng đầu. Với Cu1 (80/20) thì P8 đứng đầu như slide tr. 21.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 20
+   },
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high",
+  "notes": "Slide tr. 21 ghi P5 = (53, 60), tức chấm LCD 3.0 như loại ≤ 2.7; theo bảng tr. 20 (LCD > 2.7 được 9 / 5) thì P5 = (52, 59). Đáp án P2 không đổi với cả hai giá trị.",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-kb-03",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Máy ảnh P4 có tổng điểm quality = 58 và economy = 55 (slide L5 tr. 21). Với khách hàng quan tâm 30% quality và 70% economy, utility của P4 là bao nhiêu?",
+  "options": [
+   "56.5",
+   "55.9",
+   "57.1",
+   "40.6"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "utility = 0.3 · 58 + 0.7 · 55 = 17.4 + 38.5 = 55.9. 57.1 là đảo trọng số (0.7 · 58 + 0.3 · 55); 40.6 là chỉ tính 0.7 · 58.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 20
+   },
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-kb-04",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Lý do nào KHÔNG được slide nêu khi giải thích vì sao cần gợi ý dựa trên tri thức?",
+  "options": [
+   "Vì khách hàng muốn định nghĩa rõ nhu cầu («màu xe phải là màu đen»)",
+   "Vì có những items có số lượng đánh giá ít",
+   "Vì gợi ý dựa trên tri thức không cần bất kỳ chi phí thu thập tri thức nào",
+   "Vì yếu tố thời gian quan trọng (đánh giá từ 5 năm trước cho sản phẩm công nghệ)"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L5 tr. 6 nêu ba lý do: items ít đánh giá; thời gian quan trọng (đánh giá cũ, hoàn cảnh user thay đổi); khách hàng muốn nêu rõ nhu cầu. Ngược lại, tr. 29 nêu hạn chế của cách này chính là chi phí tích lũy tri thức (từ chuyên gia, users, web).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-kb-05",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hai loại hệ gợi ý dựa trên tri thức khác nhau ở điểm nào?",
+  "options": [
+   "Hai loại hoàn toàn giống nhau, chỉ khác tên gọi",
+   "Dựa trên ràng buộc thực hiện theo tập luật định nghĩa rõ; dựa trên trường hợp truy xuất items tương đồng với yêu cầu bằng độ đo tương đồng",
+   "Dựa trên ràng buộc không cần tương tác người dùng; dựa trên trường hợp chỉ dùng lịch sử mua",
+   "Dựa trên ràng buộc dùng ma trận rating; dựa trên trường hợp dùng luật kết hợp"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L5 tr. 7: constraint-based dựa trên tập luật gợi ý được định nghĩa rõ; case-based dựa trên các độ đo tương đồng, truy xuất items tương đồng với yêu cầu. Cả hai giống nhau ở quy trình hội thoại: user nêu yêu cầu, hệ thống tìm giải pháp, nếu không có thì user thay đổi yêu cầu.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-kb-06",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong cơ sở tri thức của hệ gợi ý dựa trên ràng buộc, ràng buộc dạng «IF user requires A THEN proposed item should possess feature B» là loại gì?",
+  "options": [
+   "Ràng buộc sản phẩm mô tả danh mục hiện có",
+   "Quan hệ kéo theo giữa yêu cầu của user và đặc trưng của item",
+   "Luật kết hợp khai phá từ giao dịch",
+   "Độ đo tương đồng giữa hai item"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L5 tr. 8: cơ sở tri thức là trung gian giữa user model và thuộc tính item; gồm biến (đặc trưng user model, đặc trưng items) và tập ràng buộc: quan hệ kéo theo (IF… THEN…), ràng buộc chặt hoặc lỏng (có trọng số), ràng buộc ưu tiên. Lập luận nhờ đó minh bạch, dễ giải thích (tr. 9).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-kb-07",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong bài toán thỏa mãn ràng buộc $CSP(X_I \\cup X_U, D, SRS \\cup KB \\cup I)$, SRS là gì?",
+  "options": [
+   "Miền giá trị của các biến",
+   "Danh mục sản phẩm",
+   "Các yêu cầu cụ thể của user (ví dụ purpose = on travel)",
+   "Cơ sở tri thức của miền"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L5 tr. 12: $X_I$, $X_U$ biểu diễn sản phẩm và user trong miền D; KB là cơ sở tri thức (ví dụ nếu purpose = on travel thì lower focal length < 28mm); SRS là yêu cầu cụ thể của user; I là danh mục sản phẩm.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-kb-08",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong biểu diễn bài toán thỏa mãn ràng buộc, điều kiện lọc (filter conditions, $C_F$) có vai trò gì?",
+  "options": [
+   "Mô tả các tính chất của sản phẩm",
+   "Định nghĩa các sản phẩm hiện có",
+   "Mô tả các yêu cầu có thể có của khách hàng",
+   "Xác định sản phẩm nào được chọn theo điều kiện gì, tức là mối quan hệ giữa thuộc tính khách hàng và thuộc tính sản phẩm"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L5 tr. 13: $V_C$ mô tả yêu cầu có thể có của khách hàng; $V_{PROD}$ mô tả tính chất sản phẩm; $C_R$ (compatibility constraints) định nghĩa các yêu cầu của khách hàng; $C_F$ (filter conditions) xác định mối quan hệ giữa thuộc tính khách hàng và thuộc tính sản phẩm; $C_{PROD}$ định nghĩa các sản phẩm hiện có.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-kb-09",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Truy vấn liên kết (conjunctive query) khác cách tiếp cận ràng buộc ở điểm nào?",
+  "options": [
+   "Phải giải CSP với mọi tổ hợp biến",
+   "Không phải tìm lời giải hợp lệ cho một CSP, mà thực thi trực tiếp một tập tiêu chuẩn lựa chọn liên kết trên danh mục items",
+   "Chỉ dùng được khi có ma trận rating",
+   "Dùng độ đo tương đồng để xếp hạng mọi item"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L5 tr. 15: truy vấn liên kết không phải đi tìm các lời giải hợp lệ cho CSP; nó được thực thi trong danh mục item như truy vấn CSDL, ví dụ σ[mpix ≥ 10, price < 300](P) = {p4, p7}.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 15
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-kb-10",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Khi người dùng đưa ra tập yêu cầu mà hệ gợi ý dựa trên ràng buộc báo «no solution could be found», hệ thống làm gì?",
+  "options": [
+   "Nới lỏng ràng buộc: xác định tập ràng buộc nên được nới lỏng cho tới khi tìm được kết quả",
+   "Bỏ qua yêu cầu cuối cùng của người dùng mà không thông báo",
+   "Trả về toàn bộ danh mục sản phẩm",
+   "Chuyển sang lọc cộng tác cho người dùng đó"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L5 tr. 17: với yêu cầu không hợp lệ, nới lỏng các ràng buộc cho tới khi tìm được kết quả; hệ gợi ý cũng có thể tính toán giải pháp thích nghi với yêu cầu. Tr. 16: user có thể nêu yêu cầu cùng lúc hoặc tăng dần kiểu «wizard-style».",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 16
+   },
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-kb-11",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong ví dụ phục hồi yêu cầu không hợp lệ (slide L5 tr. 19), truy vấn $\\pi[attributes(d_2)]\\sigma[REQ - d_2](P)$ cho kết quả {price = 182, waterproof = no}. Ý nghĩa là gì?",
+  "options": [
+   "Chẩn đoán $d_2$ là tập xung đột duy nhất",
+   "Bỏ hai yêu cầu trong chẩn đoán $d_2$, sản phẩm phù hợp có giá 182 và không chống nước; đó là gợi ý sửa đổi Rep2",
+   "Người dùng phải bỏ toàn bộ yêu cầu",
+   "Sản phẩm có giá 182 bị loại vì vi phạm mọi ràng buộc"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L5 tr. 18-19: chẩn đoán được sinh từ các tập xung đột; với mỗi chẩn đoán d, truy vấn sản phẩm thỏa REQ − d và chiếu lên thuộc tính của d để đưa ra cách sửa: Rep1 (price 278, zoom 10×), Rep2 (price 182, waterproof no), Rep3 (zoom 4×, sound no).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-kb-12",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Nguyên lý định lượng lợi ích đa thuộc tính (MAUT) xếp hạng item như thế nào?",
+  "options": [
+   "Đánh giá mỗi item theo một tập đại lượng định trước (ví dụ quality, economy) rồi tổng hợp theo mức quan tâm của từng khách hàng",
+   "Xếp hạng theo độ tương đồng Pearson giữa các khách hàng",
+   "Xếp hạng theo số rating của item",
+   "Xếp hạng ngẫu nhiên các item thỏa ràng buộc"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L5 tr. 20-21: mỗi item được đánh giá theo các đại lượng định trước (chất lượng, giá cả trong miền máy ảnh); utility cho khách hàng là tổng có trọng số theo mối quan tâm (Cu1: 80% quality, 20% economy).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-kb-13",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trong gợi ý dựa trên trường hợp, thuộc tính nào thường thuộc loại «less is better» (LIB)?",
+  "options": [
+   "Giá của chiếc máy ảnh",
+   "Độ phân giải (mpix)",
+   "Độ zoom quang học",
+   "Chất lượng của chiếc máy ảnh"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L5 tr. 22: khách hàng muốn tối đa một số thuộc tính, ví dụ chất lượng máy ảnh («more is better», MIB) và tối thiểu một số thuộc tính, ví dụ giá («less is better», LIB).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-kb-14",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Về critiquing trong gợi ý dựa trên trường hợp, phát biểu nào đúng?",
+  "options": [
+   "Incremental critiques bỏ qua lịch sử các lần phê bình trước",
+   "Critique luôn chỉ áp dụng cho một thuộc tính duy nhất là giá",
+   "Compound critiques điều hướng hiệu quả hơn critiques đơn vị; dynamic critiques chỉ thích hợp với compound critiques",
+   "Critiquing chỉ dùng khi khách hàng đã biết chính xác mình cần gì"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L5 tr. 23: customers có thể không biết họ tìm gì, critiquing giúp định hướng (ví dụ critique on price). Tr. 28: compound critiques hiệu quả hơn critiques đơn vị, khai thác mẫu thường xuyên; dynamic critiques chỉ thích hợp với compound critiques; incremental critiques xem xét lịch sử.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 23
+   },
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-kb-15",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Thuật toán Dynamic Critiquing sinh các compound critiques bằng kỹ thuật nào?",
+  "options": [
+   "Tính Pearson giữa các khách hàng",
+   "Khai phá luật kết hợp (Apriori) trên các critique patterns với độ hỗ trợ tối thiểu $\\sigma_{min}$",
+   "Phân tích ma trận rating bằng SGD",
+   "Mạng RNN trên chuỗi critique"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L5 tr. 25: dynamic critiques dùng association rule mining; CompoundCritiques gọi CritiquePatterns(r, CI), rồi Apriori(CP, $\\sigma_{min}$), rồi chọn k critiques. Vòng lặp: ItemRecommend → CompoundCritiques → UserReview cho tới khi q rỗng.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-kb-16",
+  "type": "mcq",
+  "topic": "kb",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hạn chế nào của hệ gợi ý dựa trên tri thức được slide nêu?",
+  "options": [
+   "Bắt buộc phải có ma trận rating lớn",
+   "Không thể tương tác với người dùng",
+   "Không thể giải thích được vì sao một item được gợi ý",
+   "Chi phí tích lũy tri thức (từ chuyên gia, users, web) và giả định các sở thích độc lập với nhau"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L5 tr. 29: hạn chế gồm chi phí tích lũy tri thức; độ chính xác của preference models (đòi hỏi nhiều chu kì tương tác); thách thức từ giả định độc lập (sở thích không phải lúc nào cũng độc lập).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L5_Goi_y_dua_tren_tri_thuc.pdf",
+    "page": 29
+   }
+  ],
+  "confidence": "high"
+ }
+]

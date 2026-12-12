@@ -1,0 +1,202 @@
+[
+ {
+  "id": "lsd-c11-01",
+  "type": "mcq",
+  "topic": "c11",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Năm 1986, tỷ lệ lạm phát ở Việt Nam lên tới mức nào?",
+  "options": [
+   "95%",
+   "587%",
+   "300%",
+   "774%"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Lạm phát tăng vọt từ 300% (năm 1985) lên tới 774% (năm 1986).",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c11-02",
+  "type": "mcq",
+  "topic": "c11",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Đại hội VI của Đảng, mở đầu công cuộc Đổi mới, họp vào thời gian nào?",
+  "options": [
+   "Từ 15 đến 18-12-1986",
+   "Tháng 6-1991",
+   "Tháng 1-1994",
+   "Từ 14 đến 20-12-1976"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Đại hội VI họp tại Hà Nội từ 15 đến 18-12-1986.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c11-03",
+  "type": "mcq",
+  "topic": "c11",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Tinh thần nổi bật mà Đại hội VI thực hiện khi kiểm điểm sai lầm là gì?",
+  "options": [
+   "\"Dân biết, dân bàn, dân làm, dân kiểm tra\"",
+   "\"Dân tộc trên hết, Tổ quốc trên hết\"",
+   "\"Không có vùng cấm, không có ngoại lệ\"",
+   "\"Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật\""
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Đại hội VI thực hiện tinh thần \"Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật\".",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c11-04",
+  "type": "mcq",
+  "topic": "c11",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bài học kinh nghiệm đầu tiên được Đại hội VI rút ra là gì?",
+  "options": [
+   "Trong toàn bộ hoạt động, Đảng phải quán triệt tư tưởng \"lấy dân làm gốc\"",
+   "Chăm lo xây dựng Đảng ngang tầm nhiệm vụ đảng cầm quyền",
+   "Biết kết hợp sức mạnh dân tộc với sức mạnh thời đại",
+   "Đảng phải luôn xuất phát từ thực tế, tôn trọng quy luật khách quan"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Bốn bài học: 1) lấy dân làm gốc; 2) xuất phát từ thực tế, tôn trọng quy luật khách quan; 3) kết hợp sức mạnh dân tộc với sức mạnh thời đại; 4) xây dựng Đảng ngang tầm đảng cầm quyền.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c11-05",
+  "type": "mcq",
+  "topic": "c11",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đại hội VI chủ trương đổi mới kinh tế theo hướng nào?",
+  "options": [
+   "Chỉ phát triển kinh tế nhà nước và kinh tế tập thể",
+   "Phát triển kinh tế nhiều thành phần, xóa bỏ cơ chế tập trung quan liêu bao cấp, chuyển sang hạch toán kinh doanh",
+   "Ưu tiên phát triển công nghiệp nặng, tăng cường kế hoạch hóa tập trung",
+   "Quốc hữu hóa toàn bộ nền kinh tế"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Đổi mới kinh tế (nhiệm vụ trọng tâm): phát triển kinh tế nhiều thành phần; xóa bỏ cơ chế tập trung quan liêu bao cấp, chuyển sang hạch toán kinh doanh, kết hợp kế hoạch với thị trường.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c11-06",
+  "type": "mcq",
+  "topic": "c11",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Ba chương trình kinh tế lớn được Đại hội VI đề ra là gì?",
+  "options": [
+   "Công nghiệp nặng, công nghiệp nhẹ, nông nghiệp",
+   "Giáo dục, y tế, khoa học - công nghệ",
+   "Điện, than, thép",
+   "Lương thực - thực phẩm, hàng tiêu dùng, hàng xuất khẩu"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Ba chương trình kinh tế lớn: lương thực - thực phẩm, hàng tiêu dùng và hàng xuất khẩu.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c11-07",
+  "type": "mcq",
+  "topic": "c11",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Về xây dựng Đảng, Đại hội VI chủ trương đổi mới tư duy, trước hết là đổi mới tư duy nào?",
+  "options": [
+   "Tư duy kinh tế",
+   "Tư duy quân sự",
+   "Tư duy văn hóa",
+   "Tư duy chính trị"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Xây dựng Đảng: đổi mới tư duy (trước hết là tư duy kinh tế); thực hiện phương châm \"Dân biết, dân bàn, dân làm, dân kiểm tra\".",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c11-08",
+  "type": "mcq",
+  "topic": "c11",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ý nghĩa lịch sử của đường lối Đổi mới tại Đại hội VI là gì?",
+  "options": [
+   "Kết thúc 30 năm chiến tranh cách mạng",
+   "Đánh dấu bước ngoặt phát triển mới của cách mạng Việt Nam trong thời kỳ quá độ lên CNXH",
+   "Chấm dứt khủng hoảng về đường lối cứu nước",
+   "Hoàn thành thống nhất đất nước về mặt nhà nước"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Đường lối Đổi mới mở ra bước ngoặt lịch sử vĩ đại, giải phóng sức sản xuất, thể hiện bản lĩnh tự đổi mới của Đảng.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
+ }
+]

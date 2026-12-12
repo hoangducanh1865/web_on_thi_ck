@@ -1,0 +1,494 @@
+[
+ {
+  "id": "hgy-cfadv-01",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong Weighted Matrix Factorization (Hu et al. 2008), độ tin cậy của một tương tác tiềm ẩn là $c_{ui} = 1 + \\alpha r_{ui}$. Với $\\alpha = 40$ và người dùng u đã xem 70% video i ($r_{ui} = 0.7$), $c_{ui}$ bằng bao nhiêu?",
+  "options": [
+   "28",
+   "29",
+   "41",
+   "1.7"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$c_{ui} = 1 + 40 \\cdot 0.7 = 29$. Slide L3 tr. 41: dữ liệu tiềm ẩn đưa về dạng nhị phân $p_{ui} = 1$ nếu $r_{ui} > 0$, còn mức độ khác nhau được thể hiện qua trọng số tin cậy $c_{ui}$ trong hàm mục tiêu $\\sum c_{ui}(p_{ui} - x_u^T y_i)^2 + \\lambda(\\ldots)$.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 40
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 41
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-cfadv-02",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong BPR, xác suất người dùng u thích item i hơn item j là $\\sigma(\\hat r_{ui} - \\hat r_{uj})$. Nếu $x_u y_i^T = 2.0$ và $x_u y_j^T = 0.5$ thì xác suất này xấp xỉ bằng?",
+  "options": [
+   "0.82",
+   "0.18",
+   "0.62",
+   "0.88"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$\\hat r_{uij} = 2.0 - 0.5 = 1.5$, $\\sigma(1.5) = 1/(1 + e^{-1.5}) \\approx 0.82$ (slide L3 tr. 45). 0.18 là $\\sigma(-1.5)$ (đảo thứ tự i, j); 0.88 là $\\sigma(2.0)$ (quên trừ điểm của j).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 44
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 45
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-cfadv-03",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ở bước lan truyền của LightGCN, embedding của item i được gửi tới user u với hệ số chuẩn hóa $\\dfrac{1}{\\sqrt{|\\mathcal N_u|}\\sqrt{|\\mathcal N_i|}}$. Nếu user u tương tác với 4 item và item i được 9 user tương tác thì hệ số này bằng?",
+  "options": [
+   "0.333",
+   "0.077",
+   "0.167",
+   "0.028"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$1/(\\sqrt{4}\\cdot\\sqrt{9}) = 1/6 \\approx 0.167$ (slide L3 tr. 36). 0.028 = 1/36 là quên lấy căn; 0.077 = 1/13 là dùng tổng thay cho tích.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 36
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-cfadv-04",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Khi dùng các phương pháp học máy cơ bản (Naïve Bayes, cây quyết định, mạng nơ-ron) cho lọc cộng tác, cần xây dựng bao nhiêu bộ phân loại?",
+  "options": [
+   "Bằng số lượng items, vì mỗi item lần lượt đóng vai trò thuộc tính nhãn",
+   "Chỉ một bộ phân loại cho toàn bộ ma trận",
+   "Bằng số mức rating khác nhau",
+   "Bằng số lượng users"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L3 tr. 9 và 14: user được biểu diễn là vector mà mỗi chiều là một item; mỗi item có thể là thuộc tính nhãn, xây bộ phân loại theo từng thuộc tính nhãn ⇒ số bộ phân loại bằng số items.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cfadv-05",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong lọc cộng tác dựa trên Naïve Bayes, đại lượng $P(\\text{Observed ratings in } I_u \\mid r_{uj} = v_s)$ được tính thế nào?",
+  "options": [
+   "Là xác suất tiên nghiệm, bằng tần suất của $v_s$ trong cột j",
+   "Là tổng $\\sum_{k\\in I_u} P(r_{uk})$ của các rating quan sát được",
+   "Là thành phần chuẩn hóa ở mẫu số, phải tính trước tiên",
+   "Là likelihood, tính bằng tích $\\prod_{k\\in I_u} P(r_{uk} \\mid r_{uj} = v_s)$ nhờ giả thiết độc lập có điều kiện"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L3 tr. 12: $P(r_{uj} = v_s)$ là xác suất tiên nghiệm; $P(\\text{Observed} \\mid r_{uj} = v_s)$ là likelihood; với giả thiết độc lập có điều kiện nó bằng tích các $P(r_{uk} \\mid r_{uj} = v_s)$. Mẫu số chỉ đóng vai trò chuẩn hóa (tr. 11). Naïve Bayes áp dụng khi feedback rời rạc; bất kỳ feature nào cũng có thể là label (tr. 10).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 11
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cfadv-06",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong mô hình Generalized Matrix Factorization (GMF), khi nào GMF trở về đúng mô hình MF thông thường?",
+  "options": [
+   "Khi dùng ReLU cho mọi tầng ẩn",
+   "Khi thay phép nhân từng phần tử bằng phép nối (concatenation)",
+   "Khi $a_{out}$ là hàm đồng nhất và mọi trọng số trong h đều bằng 1",
+   "Khi $a_{out}$ là hàm sigmoid và h là vector ngẫu nhiên"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L3 tr. 22-23: GMF có đầu vào one-hot, embedding $p_u = P^T u$, $q_i = Q^T i$, hàm kết hợp $p_u \\odot q_i$, đầu ra $\\hat y_{ui} = a_{out}(h^T(p_u \\odot q_i))$. Nếu $a_{out}$ đồng nhất và h toàn 1 thì được MF; $a_{out}$ phi tuyến cho MF phi tuyến.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 22
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cfadv-07",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Neural Matrix Factorization (NeuMF) được xây dựng như thế nào?",
+  "options": [
+   "Dùng GCN trên đồ thị hai phía user-item",
+   "Chỉ dùng MLP với một tầng embedding chung cho user và item",
+   "Dùng Naïve Bayes cho từng item rồi lấy trung bình",
+   "Kết hợp GMF (tuyến tính) và MLP (phi tuyến), mỗi mô hình có tầng embedding riêng, đầu ra dùng sigmoid"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L3 tr. 25-26: NeuMF kết hợp GMF (tuyến tính) và MLP (phi tuyến, dùng ReLU, tr. 24); dùng tầng embedding riêng cho mỗi mô hình ($p_u^G, p_u^M, q_i^G, q_i^M$) rồi tổ hợp; $a_{out}$ là sigmoid.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 24
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 25
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 26
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cfadv-08",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trong Deep Matrix Factorization (DMF, Xue et al. 2017), user và item được biểu diễn đầu vào thế nào?",
+  "options": [
+   "User và item là các đỉnh của đồ thị, đưa qua GCN",
+   "User là vector các item (hàng của ma trận tương tác), item là vector các user (cột), đưa qua mạng MLP",
+   "User là chuỗi item theo thời gian, đưa qua RNN",
+   "User và item đều là vector one-hot định danh"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L3 tr. 29: biểu diễn user là vector của các item, biểu diễn item là vector của các user; dùng mạng MLP học các tầng biểu diễn rồi kết hợp để đưa ra điểm phù hợp.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 29
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cfadv-09",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "LightGCN đã lược bỏ những gì so với GCN gốc khi dùng cho gợi ý?",
+  "options": [
+   "Việc kết hợp biểu diễn của các tầng",
+   "Biến đổi đặc trưng phi tuyến, hàm kích hoạt phi tuyến và liên kết tự nối của đỉnh tới chính nó",
+   "Đồ thị hai phía user-item",
+   "Bước lấy thông tin láng giềng"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L3 tr. 35: LightGCN dựa vào thực nghiệm, lược giảm GCN gốc: loại bỏ biến đổi phi tuyến, không dùng activation phi tuyến, loại bỏ liên kết tự kết nối. Nó vẫn dùng đồ thị hai phía user-item để bắt tương tác bậc cao (tr. 31).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 31
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 35
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cfadv-10",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong LightGCN, biểu diễn cuối cùng của một user được lấy như thế nào?",
+  "options": [
+   "Tổ hợp tuyến tính $\\sum_{k=0}^{K}\\alpha_k e_u^{(k)}$ biểu diễn của các tầng 0..K",
+   "Nối (concatenate) biểu diễn các tầng rồi qua MLP có ReLU",
+   "Lấy biểu diễn tầng 0 (embedding ban đầu)",
+   "Chỉ lấy biểu diễn ở tầng cuối $e_u^{(K)}$"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L3 tr. 36: lấy thông tin láng giềng với hệ số $1/\\sqrt{|N_u||N_i|}$, rồi kết hợp tuyến tính biểu diễn các layers: $e_u = \\sum_k \\alpha_k e_u^{(k)}$. Dạng ma trận $E^{(k+1)} = D^{-1/2} A D^{-1/2} E^{(k)}$ với $A = \\begin{pmatrix} 0 & R \\\\ R^T & 0 \\end{pmatrix}$.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 36
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cfadv-11",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "So sánh dữ liệu explicit feedback và implicit feedback, phát biểu nào đúng?",
+  "options": [
+   "Explicit nhiều và dễ thu thập; implicit hiếm và khó thu thập",
+   "Implicit luôn chứa cả phản hồi tích cực lẫn tiêu cực rõ ràng",
+   "Explicit (ratings, purchase, like) quý giá nhưng thưa, khó thu thập; implicit (click, view) nhiều, dễ thu thập nhưng có thể có nhiễu",
+   "Explicit feedback không thể dùng để học mô hình"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L3 tr. 39: explicit feedback quý giá, thể hiện sở thích, nhưng thưa, ít, khó thu thập, khó khăn khi học mô hình; implicit feedback nhiều, dễ thu thập, phản ánh tiềm ẩn mức độ ưa thích, có thể có nhiễu.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 39
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cfadv-12",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Weighted Matrix Factorization xử lý dữ liệu tiềm ẩn như thế nào?",
+  "options": [
+   "Học thứ tự giữa các cặp item bằng hàm sigmoid",
+   "Coi mọi cặp chưa quan sát là rating 0 với trọng số bằng nhau và bỏ qua mức độ tương tác",
+   "Đưa về tương tác nhị phân $p_{ui}$ và dùng trọng số tin cậy $c_{ui} = 1 + \\alpha r_{ui}$ trong hàm mục tiêu",
+   "Chỉ huấn luyện trên các cặp có $r_{ui} = 0$"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L3 tr. 40-41: tương tác tiềm ẩn đều là phản hồi tích cực với các mức độ khác nhau; $p_{ui} = 1$ nếu $r_{ui} > 0$, ngược lại 0; trọng số $c_{ui} = 1 + \\alpha r_{ui}$; nghiệm cập nhật dạng hồi quy tuyến tính $x_u = (Y^T C^u Y + \\lambda I)^{-1} Y^T C^u p(u)$.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 40
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 41
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cfadv-13",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bayesian Personalized Ranking (BPR) khác MF truyền thống ở điểm nào?",
+  "options": [
+   "Tiếp cận theo cặp item: học thứ tự $i >_u j$ thay vì dự đoán giá trị rating của từng cặp (u, i)",
+   "Dự đoán chính xác giá trị rating của từng cặp (u, i)",
+   "Coi mọi cặp chưa quan sát là chắc chắn không thích",
+   "Không cần tham số mô hình"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L3 tr. 42-44: BPR (Rendle et al. 2009) đưa ra danh sách xếp hạng cho mỗi người dùng, tiếp cận theo cặp item. Cặp quan sát được là positive; cặp không quan sát được có thể là negative hoặc missing value.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 42
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 43
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 44
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cfadv-14",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Hàm mục tiêu BPR-Opt (cần cực đại) có dạng nào?",
+  "options": [
+   "$\\sum_{u,i,j} \\sigma(\\hat r_{uj} - \\hat r_{ui}) + \\lambda_\\Theta \\|\\Theta\\|^2$",
+   "$-\\sum_{i\\in S} \\log p_i$ với $p_i$ là softmax trên K+1 tin",
+   "$\\sum_{u,i} (r_{ui} - x_u^T y_i)^2 + \\lambda(\\sum\\|x_u\\|^2 + \\sum\\|y_i\\|^2)$",
+   "$\\sum_{u,i,j} \\ln \\sigma(\\hat r_{ui} - \\hat r_{uj}) - \\lambda_\\Theta \\|\\Theta\\|^2$"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L3 tr. 46: BPR-Opt = $\\ln \\prod p(i >_u j \\mid \\Theta) p(\\Theta) = \\sum \\ln\\sigma(\\hat r_{ui} - \\hat r_{uj}) - \\lambda_\\Theta\\|\\Theta\\|^2$; khi huấn luyện thì cực tiểu loss đối dấu (tr. 47). Phương án hai là hàm mục tiêu MF, phương án cuối là loss gợi ý tin tức (L9).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 46
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 47
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cfadv-15",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Mô hình Co-rating (Nathan et al. 2010) kết hợp implicit và explicit feedback bằng cách nào?",
+  "options": [
+   "Dùng đồng thời dữ liệu implicit Y và explicit X, với trọng số eta thể hiện mức độ quan trọng giữa hai loại tương tác",
+   "Chuyển mọi explicit rating thành nhị phân rồi bỏ trọng số",
+   "Huấn luyện hai mô hình riêng rồi chọn mô hình tốt hơn",
+   "Bỏ dữ liệu implicit khi đã có explicit"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L3 tr. 48: Co-rating sử dụng cả dữ liệu implicit Y và explicit X, trọng số eta thể hiện mức độ quan trọng giữa tương tác ẩn và tường minh.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 48
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cfadv-16",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong Neural Multi-Task Recommendation (NMTR), các loại hành vi được mô hình hóa thế nào?",
+  "options": [
+   "Chỉ dùng một ma trận hành vi duy nhất có giá trị thực",
+   "Các loại hành vi độc lập, mỗi loại một mô hình riêng không chia sẻ gì",
+   "Hành vi đầu tiên là hành vi mục tiêu, các hành vi sau bị bỏ qua",
+   "R loại hành vi có thứ tự từ thấp đến cao, hành vi cuối cùng là hành vi mục tiêu; hành vi sau phụ thuộc hành vi trước"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L3 tr. 49-51: R loại hành vi, mỗi loại là ma trận nhị phân M×N, có tính thứ tự từ thấp đến cao, hành vi cuối là hành vi mục tiêu; hành vi loại sau phụ thuộc loại trước; loss tổng hợp các mô hình con với trọng số $\\lambda_r$.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 49
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 50
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 51
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cfadv-17",
+  "type": "mcq",
+  "topic": "cfadv",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ý tưởng chính của mô hình Implicit to Explicit (ITE) là gì?",
+  "options": [
+   "Dùng đồ thị tri thức để nối hai loại tương tác",
+   "Bỏ qua tương tác tiềm ẩn vì có nhiễu",
+   "Mô hình hóa tính thứ tự của hành vi: tầng cuối của mô hình tương tác tiềm ẩn làm đầu vào cho phần dự đoán tương tác rõ ràng",
+   "Dự đoán tương tác tiềm ẩn từ tương tác rõ ràng bằng một tầng tuyến tính"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L3 tr. 52-54: ITE mô hình hóa tính thứ tự của hành vi người dùng; tầng cuối trong mô hình tương tác tiềm ẩn ($\\varphi^I$) làm đầu vào cho tầng khác dự đoán điểm hành vi rõ ràng; ITE-one hot dùng vector one-hot định danh user, item; hàm a và c là sigmoid.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 52
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 53
+   },
+   {
+    "file": "materials/hgy/slides/L3_Loc_cong_tac_nang_cao.pdf",
+    "page": 54
+   }
+  ],
+  "confidence": "high"
+ }
+]

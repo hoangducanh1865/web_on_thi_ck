@@ -1,0 +1,252 @@
+[
+ {
+  "id": "lsd-c5-01",
+  "type": "mcq",
+  "topic": "c5",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Sau Cách mạng Tháng Tám, vận mệnh dân tộc Việt Nam được ví như thế nào?",
+  "options": [
+   "\"Một cổ hai tròng\"",
+   "\"Lừng lẫy năm châu, chấn động địa cầu\"",
+   "\"Đen tối như không có đường ra\"",
+   "\"Ngàn cân treo sợi tóc\""
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Sau khi nước Việt Nam Dân chủ Cộng hòa ra đời, cách mạng đứng trước tình thế \"ngàn cân treo sợi tóc\".",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c5-02",
+  "type": "mcq",
+  "topic": "c5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ở miền Bắc (từ vĩ tuyến 16 trở ra) sau Cách mạng Tháng Tám, lực lượng nào kéo vào với âm mưu \"diệt Cộng, cầm Hồ, phá Việt Minh\"?",
+  "options": [
+   "Quân đội Anh dưới danh nghĩa Đồng minh",
+   "20 vạn quân Tưởng Giới Thạch cùng tay sai Việt Quốc, Việt Cách",
+   "Quân đội Mỹ",
+   "6 vạn quân Nhật chưa giải giáp"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Ở miền Bắc, 20 vạn quân Tưởng kéo theo tay sai Việt Quốc, Việt Cách nhằm \"diệt Cộng, cầm Hồ, phá Việt Minh\".",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c5-03",
+  "type": "mcq",
+  "topic": "c5",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Thực dân Pháp nổ súng đánh chiếm Sài Gòn - Chợ Lớn, mở đầu cuộc xâm lược Việt Nam lần thứ hai vào ngày nào?",
+  "options": [
+   "6-3-1946",
+   "19-12-1946",
+   "2-9-1945",
+   "23-9-1945"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Ngày 23-9-1945, thực dân Pháp nổ súng đánh chiếm Sài Gòn - Chợ Lớn.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c5-04",
+  "type": "mcq",
+  "topic": "c5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đâu là khó khăn nội tại của nước Việt Nam Dân chủ Cộng hòa sau Cách mạng Tháng Tám theo đề cương?",
+  "options": [
+   "Mặt trận Việt Minh tan rã",
+   "Nạn đói làm 2 triệu người chết, 95% dân số mù chữ, ngân khố trống rỗng",
+   "Đảng chưa trở thành Đảng cầm quyền",
+   "Liên Xô và các nước xã hội chủ nghĩa chưa ra đời"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Khó khăn nội tại: chính quyền non trẻ; nạn đói làm 2 triệu người chết; 50% ruộng đất bỏ hoang; ngân khố kiệt quệ; 95% dân số mù chữ; chưa nước nào công nhận Nhà nước ta.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c5-05",
+  "type": "mcq",
+  "topic": "c5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Chỉ thị \"Kháng chiến kiến quốc\" (25-11-1945) xác định kẻ thù chính của nhân dân Việt Nam lúc đó là ai?",
+  "options": [
+   "Thực dân Pháp xâm lược",
+   "Phát xít Nhật",
+   "Đế quốc Anh",
+   "Quân Tưởng Giới Thạch"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Chỉ thị khẳng định kẻ thù chính là thực dân Pháp xâm lược, phải tập trung ngọn lửa đấu tranh vào chúng.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c5-06",
+  "type": "mcq",
+  "topic": "c5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Chỉ thị \"Kháng chiến kiến quốc\" đề ra khẩu hiệu nào?",
+  "options": [
+   "\"Không có gì quý hơn độc lập, tự do\"",
+   "\"Tất cả cho tiền tuyến, tất cả để chiến thắng\"",
+   "\"Dân tộc trên hết, Tổ quốc trên hết\"",
+   "\"Đánh chắc, tiến chắc\""
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Chỉ thị xác định mục tiêu vẫn là \"dân tộc giải phóng\", đề ra khẩu hiệu \"Dân tộc trên hết, Tổ quốc trên hết\".",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c5-07",
+  "type": "mcq",
+  "topic": "c5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bốn nhiệm vụ chủ yếu, cấp bách được Chỉ thị \"Kháng chiến kiến quốc\" xác định là gì?",
+  "options": [
+   "Tổng tuyển cử, ban hành Hiến pháp, giải giáp quân Nhật, hòa hoãn với Tưởng",
+   "Củng cố chính quyền, chống thực dân Pháp xâm lược, bài trừ nội phản, cải thiện đời sống nhân dân",
+   "Diệt giặc đói, diệt giặc dốt, diệt giặc ngoại xâm, xây dựng Đảng",
+   "Cải cách ruộng đất, phát triển công nghiệp, mở rộng ngoại giao, xây dựng quân đội"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Bốn nhiệm vụ: \"Củng cố chính quyền, chống thực dân Pháp xâm lược, bài trừ nội phản, cải thiện đời sống cho nhân dân\".",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c5-08",
+  "type": "mcq",
+  "topic": "c5",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong bốn nhiệm vụ của Chỉ thị \"Kháng chiến kiến quốc\", nhiệm vụ nào là trọng tâm, được đưa lên hàng đầu?",
+  "options": [
+   "Cải thiện đời sống nhân dân",
+   "Bài trừ nội phản",
+   "Chống thực dân Pháp xâm lược",
+   "Củng cố và bảo vệ chính quyền cách mạng"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Bốn nhiệm vụ tiến hành đồng thời, nhưng củng cố và bảo vệ chính quyền cách mạng là nhiệm vụ trọng tâm, phải được đưa lên hàng đầu.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c5-09",
+  "type": "mcq",
+  "topic": "c5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Chỉ thị \"Kháng chiến kiến quốc\" chủ trương sách lược ngoại giao đối với Pháp là gì?",
+  "options": [
+   "\"Hoa - Việt thân thiện\"",
+   "\"Thêm bạn bớt thù\" bằng cách nhân nhượng cả về chính trị",
+   "\"Độc lập về chính trị, nhân nhượng về kinh tế\"",
+   "Cắt đứt mọi quan hệ, không đàm phán"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Đối với quân Tưởng thực hiện \"Hoa - Việt thân thiện\", đối với Pháp thực hiện \"Độc lập về chính trị, nhân nhượng về kinh tế\".",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c5-10",
+  "type": "mcq",
+  "topic": "c5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Chỉ thị \"Kháng chiến kiến quốc\" phản ánh câu nói nào của Lênin?",
+  "options": [
+   "\"Chủ nghĩa xã hội là chính quyền Xô viết cộng với điện khí hóa toàn quốc\"",
+   "\"Học, học nữa, học mãi\"",
+   "\"Một cuộc cách mạng chỉ có giá trị khi nó biết tự bảo vệ nó\"",
+   "\"Không có lý luận cách mạng thì không có phong trào cách mạng\""
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Chỉ thị phản ánh quy luật giành chính quyền đi đôi với bảo vệ chính quyền và câu nói của Lênin: \"Một cuộc cách mạng chỉ có giá trị khi nó biết tự bảo vệ nó\".",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ }
+]

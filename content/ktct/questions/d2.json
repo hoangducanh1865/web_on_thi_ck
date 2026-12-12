@@ -1,0 +1,390 @@
+[
+ {
+  "id": "ktct-d2-01",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ban đầu, nhà tư bản ngành gia công chi tiết máy ứng ra chi phí sản xuất 4.000.000 USD với cấu tạo hữu cơ tư bản 9/1 và trình độ bóc lột 188%. Về sau, do mặt bằng giá trị hàng tiêu dùng giảm đi 10%, nhà tư bản giảm lương công nhân tương ứng; thời gian lao động, năng suất lao động và quy mô sản lượng không đổi. Tỷ suất giá trị thặng dư về sau là bao nhiêu?",
+  "options": [
+   "$m'_{\\text{sau}}$ = 198%",
+   "$m'_{\\text{sau}}$ = 220%",
+   "$m'_{\\text{sau}}$ = 206,8%",
+   "$m'_{\\text{sau}}$ = 208,89%"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Năng suất, thời gian lao động và sản lượng không đổi ⇒ $C$ không đổi, số công nhân không đổi, $V$ giảm theo lương và tổng giá trị $C + V + M$ không đổi.\n\n$C + V$ = 4.000.000 USD, $C/V$ = 9/1 ⇒ $V$ = 400.000 USD, $C$ = 3.600.000 USD, $M_{\\text{trước}}$ = 188% · 400.000 = 752.000 USD.\n\nSau: $V$ = 90% · 400.000 = 360.000 USD; $M_{\\text{sau}}$ = 4.752.000 − 3.600.000 − 360.000 = 792.000 USD; $m'_{\\text{sau}}$ = 792.000 : 360.000 = 220%.\n\n$P'_{\\text{trước}}$ = 752.000 : 4.000.000 = 18,8%; $P'_{\\text{sau}}$ = 792.000 : 3.960.000 = 20%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bài 24 của tài liệu (tr. 4-5).",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d2-02",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Ban đầu, nhà tư bản ngành cơ khí chế tạo máy có trình độ bóc lột 116%, đầu tư với cấu tạo hữu cơ tư bản 27/2. Về sau, do mặt bằng giá trị hàng tiêu dùng giảm đi 10%, nhà tư bản giảm lương công nhân tương ứng; thời gian lao động, năng suất lao động và quy mô sản lượng không đổi. Kết quả, về sau khối lượng giá trị thặng dư là 1.260.000 USD. Tỷ suất lợi nhuận về sau là bao nhiêu?",
+  "options": [
+   "$P'_{\\text{sau}}$ = 9,66%",
+   "$P'_{\\text{sau}}$ = 8,69%",
+   "$P'_{\\text{sau}}$ = 8,75%",
+   "$P'_{\\text{sau}}$ = 8%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Năng suất, thời gian lao động và sản lượng không đổi ⇒ $C$ không đổi, số công nhân không đổi, $V$ giảm theo lương và tổng giá trị $C + V + M$ không đổi.\n\nĐặt $V$ trước = x: $C$ = 13,5x, $M$ trước = 1,16x, $V$ sau = 0,9x. Từ $C + V + M$ không đổi: 13,5x + 0,9x + 1.260.000 = 13,5x + x + 1,16x ⇒ x = 1.000.000 USD, $C$ = 13.500.000 USD, $M_{\\text{trước}}$ = 1.160.000 USD.\n\nSau: $V$ = 90% · 1.000.000 = 900.000 USD; $M_{\\text{sau}}$ = 15.660.000 − 13.500.000 − 900.000 = 1.260.000 USD; $m'_{\\text{sau}}$ = 1.260.000 : 900.000 = 140%.\n\n$P'_{\\text{trước}}$ = 1.160.000 : 14.500.000 = 8%; $P'_{\\text{sau}}$ = 1.260.000 : 14.400.000 = 8,75%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bài 27 của tài liệu (tr. 5-7).",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d2-03",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Một doanh nghiệp dệt may bỏ ra 2.000.000 USD tư bản, cấu tạo hữu cơ 4/1, tỷ suất giá trị thặng dư 100%. Giá cả hàng tiêu dùng của công nhân giảm 20% nên chủ doanh nghiệp hạ lương đúng mức đó, còn giờ làm, năng suất và sản lượng giữ nguyên. Tỷ suất lợi nhuận mới là bao nhiêu?",
+  "options": [
+   "$P'_{\\text{sau}}$ = 30%",
+   "$P'_{\\text{sau}}$ = 20%",
+   "$P'_{\\text{sau}}$ = 25%",
+   "$P'_{\\text{sau}}$ = 24%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Năng suất, thời gian lao động và sản lượng không đổi ⇒ $C$ không đổi, số công nhân không đổi, $V$ giảm theo lương và tổng giá trị $C + V + M$ không đổi.\n\n$C + V$ = 2.000.000 USD, $C/V$ = 4/1 ⇒ $V$ = 400.000 USD, $C$ = 1.600.000 USD, $M_{\\text{trước}}$ = 100% · 400.000 = 400.000 USD.\n\nSau: $V$ = 80% · 400.000 = 320.000 USD; $M_{\\text{sau}}$ = 2.400.000 − 1.600.000 − 320.000 = 480.000 USD; $m'_{\\text{sau}}$ = 480.000 : 320.000 = 150%.\n\n$P'_{\\text{trước}}$ = 400.000 : 2.000.000 = 20%; $P'_{\\text{sau}}$ = 480.000 : 1.920.000 = 25%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d2-04",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Nhà tư bản ngành chế biến gỗ ứng trước 1.000.000 USD theo cấu tạo hữu cơ 3/1, m' ban đầu là 200%. Giá trị tư liệu sinh hoạt trên thị trường hạ 20%, ông giảm lương tương ứng; thời gian lao động, năng suất và quy mô sản xuất không đổi. Trình độ bóc lột mới là bao nhiêu?",
+  "options": [
+   "$m'_{\\text{sau}}$ = 240%",
+   "$m'_{\\text{sau}}$ = 220%",
+   "$m'_{\\text{sau}}$ = 250%",
+   "$m'_{\\text{sau}}$ = 275%"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Năng suất, thời gian lao động và sản lượng không đổi ⇒ $C$ không đổi, số công nhân không đổi, $V$ giảm theo lương và tổng giá trị $C + V + M$ không đổi.\n\n$C + V$ = 1.000.000 USD, $C/V$ = 3/1 ⇒ $V$ = 250.000 USD, $C$ = 750.000 USD, $M_{\\text{trước}}$ = 200% · 250.000 = 500.000 USD.\n\nSau: $V$ = 80% · 250.000 = 200.000 USD; $M_{\\text{sau}}$ = 1.500.000 − 750.000 − 200.000 = 550.000 USD; $m'_{\\text{sau}}$ = 550.000 : 200.000 = 275%.\n\n$P'_{\\text{trước}}$ = 500.000 : 1.000.000 = 50%; $P'_{\\text{sau}}$ = 550.000 : 950.000 = 57,89%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d2-05",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Tư bản ứng trước của một công ty hóa chất là 6.000.000 USD, cấu tạo hữu cơ 5/1, tỷ suất giá trị thặng dư 120%. Khi mặt bằng giá hàng tiêu dùng giảm 20%, công ty giảm lương tương ứng, các điều kiện sản xuất khác giữ nguyên. Khối lượng giá trị thặng dư về sau bằng bao nhiêu?",
+  "options": [
+   "$M_{\\text{sau}}$ = 1.440.000 USD",
+   "$M_{\\text{sau}}$ = 1.200.000 USD",
+   "$M_{\\text{sau}}$ = 960.000 USD",
+   "$M_{\\text{sau}}$ = 1.400.000 USD"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Năng suất, thời gian lao động và sản lượng không đổi ⇒ $C$ không đổi, số công nhân không đổi, $V$ giảm theo lương và tổng giá trị $C + V + M$ không đổi.\n\n$C + V$ = 6.000.000 USD, $C/V$ = 5/1 ⇒ $V$ = 1.000.000 USD, $C$ = 5.000.000 USD, $M_{\\text{trước}}$ = 120% · 1.000.000 = 1.200.000 USD.\n\nSau: $V$ = 80% · 1.000.000 = 800.000 USD; $M_{\\text{sau}}$ = 7.200.000 − 5.000.000 − 800.000 = 1.400.000 USD; $m'_{\\text{sau}}$ = 1.400.000 : 800.000 = 175%.\n\n$P'_{\\text{trước}}$ = 1.200.000 : 6.000.000 = 20%; $P'_{\\text{sau}}$ = 1.400.000 : 5.800.000 = 24,14%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d2-06",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một nhà tư bản có tỷ suất giá trị thặng dư 140% và cấu tạo hữu cơ tư bản 4/1. Giá trị hàng tiêu dùng giảm 20% nên lương công nhân bị hạ tương ứng, trong khi thời gian lao động, năng suất và sản lượng không đổi. Sau thay đổi, khối lượng giá trị thặng dư là 800.000 USD. Khối lượng giá trị thặng dư ban đầu là bao nhiêu?",
+  "options": [
+   "$M_{\\text{trước}}$ = 400.000 USD",
+   "$M_{\\text{trước}}$ = 500.000 USD",
+   "$M_{\\text{trước}}$ = 700.000 USD",
+   "$M_{\\text{trước}}$ = 640.000 USD"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Năng suất, thời gian lao động và sản lượng không đổi ⇒ $C$ không đổi, số công nhân không đổi, $V$ giảm theo lương và tổng giá trị $C + V + M$ không đổi.\n\nĐặt $V$ trước = x: $C$ = 4x, $M$ trước = 1,4x, $V$ sau = 0,8x. Từ $C + V + M$ không đổi: 4x + 0,8x + 800.000 = 4x + x + 1,4x ⇒ x = 500.000 USD, $C$ = 2.000.000 USD, $M_{\\text{trước}}$ = 700.000 USD.\n\nSau: $V$ = 80% · 500.000 = 400.000 USD; $M_{\\text{sau}}$ = 3.200.000 − 2.000.000 − 400.000 = 800.000 USD; $m'_{\\text{sau}}$ = 800.000 : 400.000 = 200%.\n\n$P'_{\\text{trước}}$ = 700.000 : 2.500.000 = 28%; $P'_{\\text{sau}}$ = 800.000 : 2.400.000 = 33,33%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d2-07",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Nhà tư bản ngành luyện kim có trình độ bóc lột 125%, cấu tạo hữu cơ 9/1. Về sau, mặt bằng giá trị hàng tiêu dùng giảm 25% và lương giảm tương ứng, các yếu tố sản xuất khác không đổi; khối lượng giá trị thặng dư về sau đạt 600.000 USD. Tỷ suất lợi nhuận ban đầu là bao nhiêu?",
+  "options": [
+   "$P'_{\\text{trước}}$ = 13,89%",
+   "$P'_{\\text{trước}}$ = 15,38%",
+   "$P'_{\\text{trước}}$ = 12,5%",
+   "$P'_{\\text{trước}}$ = 15%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Năng suất, thời gian lao động và sản lượng không đổi ⇒ $C$ không đổi, số công nhân không đổi, $V$ giảm theo lương và tổng giá trị $C + V + M$ không đổi.\n\nĐặt $V$ trước = x: $C$ = 9x, $M$ trước = 1,25x, $V$ sau = 0,75x. Từ $C + V + M$ không đổi: 9x + 0,75x + 600.000 = 9x + x + 1,25x ⇒ x = 400.000 USD, $C$ = 3.600.000 USD, $M_{\\text{trước}}$ = 500.000 USD.\n\nSau: $V$ = 75% · 400.000 = 300.000 USD; $M_{\\text{sau}}$ = 4.500.000 − 3.600.000 − 300.000 = 600.000 USD; $m'_{\\text{sau}}$ = 600.000 : 300.000 = 200%.\n\n$P'_{\\text{trước}}$ = 500.000 : 4.000.000 = 12,5%; $P'_{\\text{sau}}$ = 600.000 : 3.900.000 = 15,38%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d2-08",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Một xí nghiệp chế biến thực phẩm ứng trước 3.000.000 USD với cấu tạo hữu cơ 2/1 và tỷ suất giá trị thặng dư 170%. Giá trị hàng tiêu dùng giảm 10%, lương công nhân giảm theo đúng tỷ lệ đó; giờ làm, năng suất lao động, sản lượng giữ nguyên. Khối lượng giá trị thặng dư về sau là bao nhiêu?",
+  "options": [
+   "$M_{\\text{sau}}$ = 1.870.000 USD",
+   "$M_{\\text{sau}}$ = 1.700.000 USD",
+   "$M_{\\text{sau}}$ = 1.530.000 USD",
+   "$M_{\\text{sau}}$ = 1.800.000 USD"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Năng suất, thời gian lao động và sản lượng không đổi ⇒ $C$ không đổi, số công nhân không đổi, $V$ giảm theo lương và tổng giá trị $C + V + M$ không đổi.\n\n$C + V$ = 3.000.000 USD, $C/V$ = 2/1 ⇒ $V$ = 1.000.000 USD, $C$ = 2.000.000 USD, $M_{\\text{trước}}$ = 170% · 1.000.000 = 1.700.000 USD.\n\nSau: $V$ = 90% · 1.000.000 = 900.000 USD; $M_{\\text{sau}}$ = 4.700.000 − 2.000.000 − 900.000 = 1.800.000 USD; $m'_{\\text{sau}}$ = 1.800.000 : 900.000 = 200%.\n\n$P'_{\\text{trước}}$ = 1.700.000 : 3.000.000 = 56,67%; $P'_{\\text{sau}}$ = 1.800.000 : 2.900.000 = 62,07%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d2-09",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Chi phí sản xuất ban đầu của một nhà máy điện tử là 5.000.000 USD, cấu tạo hữu cơ 4/1, trình độ bóc lột 100%. Hàng tiêu dùng trên thị trường rẻ đi 20% nên nhà tư bản hạ lương tương ứng, còn thời gian lao động, năng suất và quy mô sản lượng như cũ. Tỷ suất giá trị thặng dư về sau là bao nhiêu?",
+  "options": [
+   "$m'_{\\text{sau}}$ = 125%",
+   "$m'_{\\text{sau}}$ = 100%",
+   "$m'_{\\text{sau}}$ = 120%",
+   "$m'_{\\text{sau}}$ = 150%"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Năng suất, thời gian lao động và sản lượng không đổi ⇒ $C$ không đổi, số công nhân không đổi, $V$ giảm theo lương và tổng giá trị $C + V + M$ không đổi.\n\n$C + V$ = 5.000.000 USD, $C/V$ = 4/1 ⇒ $V$ = 1.000.000 USD, $C$ = 4.000.000 USD, $M_{\\text{trước}}$ = 100% · 1.000.000 = 1.000.000 USD.\n\nSau: $V$ = 80% · 1.000.000 = 800.000 USD; $M_{\\text{sau}}$ = 6.000.000 − 4.000.000 − 800.000 = 1.200.000 USD; $m'_{\\text{sau}}$ = 1.200.000 : 800.000 = 150%.\n\n$P'_{\\text{trước}}$ = 1.000.000 : 5.000.000 = 20%; $P'_{\\text{sau}}$ = 1.200.000 : 4.800.000 = 25%.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d2-10",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo tài liệu, dấu hiệu nhận biết dạng bài sản xuất giá trị thặng dư tương đối là gì?",
+  "options": [
+   "Nhà tư bản kéo dài ngày lao động mà không trả thêm lương",
+   "Một phần giá trị thặng dư được tích lũy làm cấu tạo hữu cơ tư bản tăng",
+   "Mặt bằng giá trị hàng tiêu dùng giảm A% nên nhà tư bản giảm lương tương ứng, còn thời gian lao động, năng suất lao động và quy mô sản lượng không đổi",
+   "Nhà tư bản vừa tích lũy vừa kéo dài ngày lao động, sản lượng tăng cùng tỷ lệ"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Tài liệu (tr. 4): «Do mặt bằng giá trị hàng tiêu dùng trên thị trường giảm đi A% nên nhà tư bản giảm lương công nhân tương ứng. Tuy nhiên, thời gian lao động, năng suất lao động, cùng với quy mô sản lượng là không đổi».",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ktct-d2-11",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trong dạng bài 2, những đại lượng nào giữ nguyên trước và sau?",
+  "options": [
+   "Tư bản bất biến $C$ và khối lượng giá trị thặng dư $M$",
+   "Tư bản bất biến $C$ và tổng giá trị sản phẩm $C + V + M$",
+   "Tư bản khả biến $V$ và tổng giá trị sản phẩm $C + V + M$",
+   "Tỷ suất giá trị thặng dư $m'$ và tỷ suất lợi nhuận $P'$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Bài 24: quy mô sản lượng không đổi ⇒ $C$ sau = $C$ trước; năng suất không đổi ⇒ giá trị một đơn vị sản phẩm không đổi, sản lượng không đổi ⇒ $C + V + M$ không đổi. $V$ giảm theo lương nên $M$, $m'$, $P'$ đều tăng.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ktct-d2-12",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao trong dạng bài 2 tổng giá trị sản phẩm $C + V + M$ không đổi?",
+  "options": [
+   "Vì cấu tạo hữu cơ tư bản tăng bù cho phần tiền lương giảm",
+   "Vì nhà tư bản giữ nguyên giá bán sản phẩm trên thị trường",
+   "Vì số công nhân giảm đúng bằng tỷ lệ giảm lương",
+   "Năng suất lao động không đổi nên giá trị một đơn vị sản phẩm không đổi, và quy mô sản lượng cũng không đổi"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Bài 24 (tr. 5): «năng suất lao động không đổi ⇒ giá trị của 1 đơn vị sản phẩm không đổi. Trong khi đó, quy mô sản lượng không đổi ⇒ giá trị tổng sản phẩm không đổi». Số công nhân cũng không đổi (chỉ lương giảm).",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ktct-d2-13",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo kết luận của tài liệu, sự thay đổi ở dạng bài 2 là do đâu?",
+  "options": [
+   "Nhà tư bản áp dụng phương pháp sản xuất giá trị thặng dư tương đối: ứng dụng khoa học công nghệ nâng cao năng suất lao động xã hội, làm giảm giá trị sức lao động",
+   "Nhà tư bản tích lũy tư bản làm cấu tạo hữu cơ tăng",
+   "Nhà tư bản áp dụng phương pháp sản xuất giá trị thặng dư tuyệt đối, kéo dài ngày lao động",
+   "Nhà tư bản tăng cường độ lao động mà không tăng lương"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Kết luận Bài 24 và Bài 27: «nhà tư bản đã áp dụng phương pháp sản xuất giá trị thặng dư tương đối, bằng cách áp dụng thành tựu khoa học công nghệ để nâng cao năng suất lao động xã hội, từ đó làm giảm giá trị sức lao động».",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ }
+]

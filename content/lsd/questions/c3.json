@@ -1,0 +1,285 @@
+[
+ {
+  "id": "lsd-c3-01",
+  "type": "mcq",
+  "topic": "c3",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Cương lĩnh chính trị đầu tiên của Đảng (2-1930) gồm hai văn kiện chính nào?",
+  "options": [
+   "Chương trình tóm tắt và Điều lệ vắn tắt",
+   "Luận cương chính trị và Điều lệ Đảng",
+   "Chánh cương vắn tắt và Sách lược vắn tắt",
+   "Tuyên ngôn và Lời kêu gọi"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Cương lĩnh do Nguyễn Ái Quốc soạn thảo, được Hội nghị thành lập Đảng thông qua, gồm hai văn kiện chính: Chánh cương vắn tắt và Sách lược vắn tắt của Đảng.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c3-02",
+  "type": "mcq",
+  "topic": "c3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Cương lĩnh chính trị đầu tiên xác định đường lối chiến lược của cách mạng Việt Nam là gì?",
+  "options": [
+   "Làm cách mạng ruộng đất trước, sau đó mới đánh đuổi đế quốc",
+   "Đấu tranh đòi dân sinh, dân chủ trong khuôn khổ hợp pháp",
+   "Làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản",
+   "Làm cách mạng xã hội chủ nghĩa ngay, bỏ qua cách mạng dân tộc dân chủ"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Cương lĩnh: \"Chủ trương làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản\".",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c3-03",
+  "type": "mcq",
+  "topic": "c3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong Cương lĩnh chính trị đầu tiên, nhiệm vụ nào được đặt ở vị trí hàng đầu?",
+  "options": [
+   "Chống phong kiến, đem lại ruộng đất cho dân cày",
+   "Chống đế quốc, giành độc lập dân tộc",
+   "Xây dựng chủ nghĩa xã hội",
+   "Thi hành luật ngày làm 8 giờ"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Cương lĩnh xác định hai nhiệm vụ chống đế quốc và chống phong kiến, trong đó nhiệm vụ chống đế quốc, giành độc lập dân tộc được đặt ở vị trí hàng đầu.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c3-04",
+  "type": "mcq",
+  "topic": "c3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Nội dung nào sau đây thuộc nhiệm vụ về kinh tế trong Cương lĩnh chính trị đầu tiên?",
+  "options": [
+   "Nam nữ bình quyền",
+   "Dân chúng được tự do tổ chức",
+   "Dựng ra Chính phủ công nông binh",
+   "Thâu hết ruộng đất của đế quốc làm của công chia cho dân cày nghèo"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Nhiệm vụ kinh tế: thủ tiêu quốc trái; thâu sản nghiệp lớn của tư bản Pháp; thâu ruộng đất của đế quốc chia cho dân cày nghèo; bỏ sưu thuế cho dân cày nghèo; thi hành luật ngày làm 8 giờ. Tự do tổ chức và nam nữ bình quyền là nhiệm vụ xã hội; Chính phủ công nông binh là nhiệm vụ chính trị.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c3-05",
+  "type": "mcq",
+  "topic": "c3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Cương lĩnh chính trị đầu tiên, lực lượng cơ bản của cách mạng là gì?",
+  "options": [
+   "Công nhân và nông dân, trong đó giai cấp công nhân lãnh đạo",
+   "Chỉ có giai cấp vô sản và nông dân, các giai cấp khác đều là kẻ thù",
+   "Công nhân, nông dân và tư sản dân tộc, trong đó tư sản dân tộc lãnh đạo",
+   "Tiểu tư sản và trí thức, trong đó trí thức lãnh đạo"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Đoàn kết công nhân và nông dân là lực lượng cơ bản của cách mạng, trong đó giai cấp công nhân giữ vai trò lãnh đạo.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c3-06",
+  "type": "mcq",
+  "topic": "c3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo Cương lĩnh chính trị đầu tiên, đối với phú nông, trung - tiểu địa chủ và tư bản An Nam chưa rõ mặt phản cách mạng, Đảng chủ trương thế nào?",
+  "options": [
+   "Kiên quyết đánh đổ",
+   "Tịch thu toàn bộ tài sản",
+   "Lợi dụng hoặc làm cho họ đứng trung lập",
+   "Coi là lực lượng nòng cốt của cách mạng"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Đối với phú nông, trung - tiểu địa chủ và tư bản An Nam chưa rõ mặt phản cách mạng thì lợi dụng hoặc làm cho họ đứng trung lập; bộ phận đã rõ mặt phản cách mạng thì kiên quyết đánh đổ.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c3-07",
+  "type": "mcq",
+  "topic": "c3",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Phương pháp cách mạng được Cương lĩnh chính trị đầu tiên xác định là gì?",
+  "options": [
+   "Đấu tranh nghị trường là chính",
+   "Bạo lực cách mạng của quần chúng nhân dân, tuyệt đối không đi vào đường lối thỏa hiệp",
+   "Cải cách ôn hòa, dựa vào chính quyền thực dân",
+   "Dựa vào sự giúp đỡ của nước ngoài là chủ yếu"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Phương pháp cách mạng: tiến hành bằng con đường bạo lực cách mạng của quần chúng nhân dân, tuyệt đối không đi vào đường lối thỏa hiệp.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c3-08",
+  "type": "mcq",
+  "topic": "c3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ý nghĩa nào sau đây thể hiện sự vận dụng sáng tạo chủ nghĩa Mác - Lênin trong Cương lĩnh chính trị đầu tiên?",
+  "options": [
+   "Đặt nhiệm vụ chống phong kiến lên hàng đầu",
+   "Chủ trương làm cách mạng xã hội chủ nghĩa ngay",
+   "Chỉ dựa vào giai cấp công nhân, loại bỏ các giai cấp khác",
+   "Đánh giá đúng mâu thuẫn chủ yếu là mâu thuẫn dân tộc, đặt nhiệm vụ giải phóng dân tộc lên hàng đầu"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Cương lĩnh thể hiện bản lĩnh độc lập, tự chủ, sáng tạo: đánh giá đúng mâu thuẫn chủ yếu là mâu thuẫn dân tộc, đặt nhiệm vụ giải phóng dân tộc lên hàng đầu, đánh giá đúng thái độ các giai tầng.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c3-09",
+  "type": "mcq",
+  "topic": "c3",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Luận cương chính trị tháng 10-1930 do ai soạn thảo và được thông qua tại hội nghị nào?",
+  "options": [
+   "Lê Hồng Phong, Đại hội I của Đảng",
+   "Nguyễn Ái Quốc, Hội nghị thành lập Đảng",
+   "Hà Huy Tập, Hội nghị Trung ương 6",
+   "Trần Phú, Hội nghị Trung ương lần thứ nhất của Đảng"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Luận cương chính trị tháng 10-1930 do Trần Phú soạn thảo, được thông qua tại Hội nghị Trung ương lần thứ nhất của Đảng.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c3-10",
+  "type": "mcq",
+  "topic": "c3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Điểm khác biệt (hạn chế) của Luận cương chính trị tháng 10-1930 so với Cương lĩnh chính trị đầu tiên là gì?",
+  "options": [
+   "Chủ trương thành lập Mặt trận Việt Minh",
+   "Đặt nhiệm vụ chống phong kiến lên hàng đầu và chỉ coi công nhân, nông dân là động lực cách mạng",
+   "Xác định cách mạng Việt Nam là bộ phận của cách mạng vô sản thế giới",
+   "Đặt nhiệm vụ chống đế quốc lên hàng đầu và đoàn kết mọi giai cấp"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Luận cương đặt nhiệm vụ chống phong kiến lên hàng đầu, chỉ xác định giai cấp vô sản và nông dân là hai động lực chính, chưa đánh giá đúng khả năng cách mạng của các giai cấp khác nên không đề ra được chiến lược liên minh dân tộc rộng rãi.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c3-11",
+  "type": "mcq",
+  "topic": "c3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Nguyên nhân của những hạn chế trong Luận cương chính trị tháng 10-1930 là gì?",
+  "options": [
+   "Do Nguyễn Ái Quốc chỉ đạo sai",
+   "Nhận thức chưa đầy đủ về thực tiễn cách mạng thuộc địa và ảnh hưởng tư tưởng tả khuynh trong Quốc tế Cộng sản",
+   "Do ảnh hưởng của tư tưởng cải lương tư sản",
+   "Do thực dân Pháp đàn áp nên không có thời gian soạn thảo"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Nguyên nhân: nhận thức chưa đầy đủ về thực tiễn cách mạng thuộc địa và chịu ảnh hưởng của tư tưởng tả khuynh, nhấn mạnh một chiều đấu tranh giai cấp trong Quốc tế Cộng sản và một số Đảng Cộng sản thời đó.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ }
+]

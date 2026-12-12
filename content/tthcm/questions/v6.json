@@ -1,0 +1,331 @@
+[
+ {
+  "id": "tthcm-v6-01",
+  "type": "mcq",
+  "topic": "v6",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Nguyên tắc \"Đảng phải thường xuyên tự chỉnh đốn, tự đổi mới\" gắn chặt với những nguyên tắc nào?",
+  "options": [
+   "Tự phê bình và phê bình; kỷ luật nghiêm minh, tự giác",
+   "Đoàn kết quốc tế; liên hệ mật thiết với nhân dân",
+   "Nhà nước pháp quyền; đại đoàn kết dân tộc",
+   "Kinh tế thị trường; hội nhập quốc tế"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Tự chỉnh đốn gắn chặt với tự phê bình và phê bình và kỷ luật nghiêm minh, tự giác: tự phê bình và phê bình là công cụ, kỷ luật là bảo đảm.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v6-02",
+  "type": "mcq",
+  "topic": "v6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong quan hệ với việc tự chỉnh đốn Đảng, tự phê bình và phê bình đóng vai trò gì?",
+  "options": [
+   "Không liên quan đến tự chỉnh đốn",
+   "Là mục tiêu cuối cùng của tự chỉnh đốn",
+   "Là bảo đảm của việc tự chỉnh đốn",
+   "Là công cụ thường xuyên của việc tự chỉnh đốn"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Tự phê bình và phê bình là công cụ (phương pháp thường xuyên), kỷ luật là bảo đảm; tự chỉnh đốn là mục tiêu, nhiệm vụ lớn hơn.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v6-03",
+  "type": "mcq",
+  "topic": "v6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Lý do thứ nhất khiến Đảng phải thường xuyên tự chỉnh đốn là gì?",
+  "options": [
+   "Đảng cần tăng số lượng đảng viên",
+   "Quốc tế Cộng sản yêu cầu",
+   "Quyền lực của Đảng do giai cấp công nhân, nhân dân lao động và toàn dân tộc giao phó",
+   "Đảng có quá nhiều đảng viên"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Lý do 1 (nguồn gốc quyền lực): quyền lực do giai cấp công nhân, nhân dân lao động và toàn dân tộc giao phó, nên Đảng phải tự chỉnh đốn để xứng đáng.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v6-04",
+  "type": "mcq",
+  "topic": "v6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh khẳng định Đảng \"không phải là một tổ chức để...\" Vế còn thiếu là gì?",
+  "options": [
+   "\"lãnh đạo nhân dân\"",
+   "\"đấu tranh cách mạng\"",
+   "\"làm quan phát tài\"",
+   "\"phục vụ Tổ quốc\""
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "\"Đảng không phải là một tổ chức để làm quan phát tài\"; Đảng hoạt động vì \"Tổ quốc giàu mạnh, đồng bào sung sướng\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v6-05",
+  "type": "mcq",
+  "topic": "v6",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Vì sao khi đã cầm quyền, Đảng càng phải tự chỉnh đốn?",
+  "options": [
+   "Vì khi cầm quyền Đảng không còn kẻ thù",
+   "Vì khi cầm quyền không cần dựa vào dân nữa",
+   "Vì cầm quyền có quyền và lợi ích nên dễ thoái hóa; uy tín không tự bền vững",
+   "Vì Đảng cầm quyền không được phép mắc sai lầm nên không cần sửa"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Lý do 3: trước thử thách lớn, khi chuyển giai đoạn, nhất là khi cầm quyền; cầm quyền có quyền và lợi ích nên dễ thoái hóa.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v6-06",
+  "type": "mcq",
+  "topic": "v6",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Câu \"Một dân tộc, một đảng và mỗi con người, ngày hôm qua là vĩ đại... không nhất định hôm nay và ngày mai vẫn được mọi người yêu mến\" cảnh báo điều gì?",
+  "options": [
+   "Con người không thể thay đổi",
+   "Dân tộc vĩ đại thì không bao giờ suy yếu",
+   "Uy tín không tự bền vững nếu lòng dạ không trong sáng, sa vào chủ nghĩa cá nhân",
+   "Đảng chỉ cần giữ thành tích quá khứ"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Câu cảnh báo cho thấy uy tín không tự bền vững \"nếu lòng dạ không trong sáng nữa, nếu sa vào chủ nghĩa cá nhân\", nên phải chỉnh đốn thường xuyên.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v6-07",
+  "type": "mcq",
+  "topic": "v6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo giáo trình (được đề cương dẫn), thường xuyên tự chỉnh đốn Đảng là gì?",
+  "options": [
+   "Một nhiệm vụ cực kỳ quan trọng trong xây dựng Đảng",
+   "Một phong trào thi đua định kỳ",
+   "Một nhiệm vụ phụ, chỉ làm khi có sai phạm",
+   "Một nhiệm vụ của riêng Ủy ban Kiểm tra"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Kết luận của giáo trình: thường xuyên tự chỉnh đốn là \"một nhiệm vụ cực kỳ quan trọng trong xây dựng Đảng\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v6-08",
+  "type": "mcq",
+  "topic": "v6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong Di chúc (1969), Hồ Chí Minh căn dặn sau khi kháng chiến chống Mỹ thắng lợi, việc cần làm trước tiên là gì?",
+  "options": [
+   "Xây dựng lại các thành phố",
+   "Chỉnh đốn lại Đảng",
+   "Mở rộng quan hệ quốc tế",
+   "Phát triển kinh tế"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Di chúc: \"việc cần phải làm trước tiên là chỉnh đốn lại Đảng, làm cho mỗi đảng viên, mỗi đoàn viên, mỗi chi bộ đều ra sức làm tròn nhiệm vụ đảng giao phó cho mình, toàn tâm toàn ý phục vụ nhân dân\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 27
+   },
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v6-09",
+  "type": "mcq",
+  "topic": "v6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Tác phẩm nào nêu 12 điều tư cách của Đảng chân chính cách mạng?",
+  "options": [
+   "Đường cách mệnh (1927)",
+   "Di chúc (1969)",
+   "Sửa đổi lối làm việc (1947)",
+   "Bản án chế độ thực dân Pháp"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Sửa đổi lối làm việc (1947) nêu 12 điều tư cách của Đảng chân chính cách mạng.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v6-10",
+  "type": "mcq",
+  "topic": "v6",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Điều 10 trong 12 điều tư cách của Đảng chân chính cách mạng có nội dung gì?",
+  "options": [
+   "\"Đảng phải chọn lựa những người rất trung thành và rất hăng hái, đoàn kết họ thành nhóm trung kiên lãnh đạo\"",
+   "\"Đảng phải thực hành dân chủ rộng rãi\"",
+   "\"Đảng phải luôn luôn tẩy bỏ những phần tử hủ hóa ra ngoài\"",
+   "\"Đảng phải giữ gìn sự đoàn kết như giữ gìn con ngươi của mắt mình\""
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Điều 9: chọn lựa người rất trung thành, rất hăng hái thành nhóm trung kiên lãnh đạo; Điều 10: luôn luôn tẩy bỏ những phần tử hủ hóa ra ngoài.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v6-11",
+  "type": "mcq",
+  "topic": "v6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, nếu thường xuyên tự chỉnh đốn, Đảng sẽ đạt kết quả gì?",
+  "options": [
+   "Mất uy tín vì phải công khai khuyết điểm",
+   "Giảm mạnh số lượng đảng viên",
+   "Chỉ mạnh về số lượng",
+   "Luôn luôn lớn mạnh cả về số lượng và chất lượng"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Kết quả: Đảng \"luôn luôn lớn mạnh cả về số lượng và chất lượng\"; chỉnh đốn không làm Đảng yếu đi mà làm Đảng mạnh lên.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v6-12",
+  "type": "mcq",
+  "topic": "v6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Kết luận 21-KL/TW (25/10/2021) có nội dung gì?",
+  "options": [
+   "Đổi mới giáo dục và đào tạo",
+   "Xây dựng Nhà nước pháp quyền XHCN",
+   "Đẩy mạnh xây dựng, chỉnh đốn Đảng và hệ thống chính trị",
+   "Phát triển khoa học, công nghệ và chuyển đổi số"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Kết luận 21-KL/TW (25/10/2021) về đẩy mạnh xây dựng, chỉnh đốn Đảng và hệ thống chính trị.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v6-13",
+  "type": "mcq",
+  "topic": "v6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Nhận định \"Đảng mạnh là ở số lượng đảng viên đông\" là đúng hay sai theo tư tưởng Hồ Chí Minh?",
+  "options": [
+   "Đúng, vì càng đông đảng viên Đảng càng mạnh",
+   "Đúng, vì số lượng quyết định chất lượng",
+   "Sai, vì Đảng chỉ cần một nhóm nhỏ lãnh đạo",
+   "Sai, vì Người nhấn mạnh chất lượng, tẩy bỏ phần tử hủ hóa để lớn mạnh cả về số lượng và chất lượng"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Sai: Người nhấn mạnh chất lượng, \"tẩy bỏ những phần tử hủ hóa\", lớn mạnh \"cả về số lượng và chất lượng\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261_giua_ky.pdf",
+    "page": 30
+   }
+  ],
+  "confidence": "high"
+ }
+]

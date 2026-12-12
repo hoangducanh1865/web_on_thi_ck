@@ -1,0 +1,177 @@
+[
+ {
+  "id": "lsd-c7-01",
+  "type": "mcq",
+  "topic": "c7",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo Kế hoạch Nava, Điện Biên Phủ được xây dựng thành tập đoàn cứ điểm mạnh nhất Đông Dương với bao nhiêu cứ điểm?",
+  "options": [
+   "54 cứ điểm",
+   "36 cứ điểm",
+   "49 cứ điểm",
+   "60 cứ điểm"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Pháp - Mỹ xây dựng Điện Biên Phủ thành tập đoàn cứ điểm mạnh nhất Đông Dương với 49 cứ điểm.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c7-02",
+  "type": "mcq",
+  "topic": "c7",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Bộ Chính trị quyết định mở Chiến dịch Điện Biên Phủ vào ngày nào?",
+  "options": [
+   "6-12-1953",
+   "21-7-1954",
+   "7-5-1954",
+   "13-3-1954"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Ngày 6-12-1953, Bộ Chính trị quyết định mở Chiến dịch Điện Biên Phủ.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c7-03",
+  "type": "mcq",
+  "topic": "c7",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Ai được giao làm Tư lệnh kiêm Bí thư Đảng ủy Chiến dịch Điện Biên Phủ?",
+  "options": [
+   "Đại tướng Võ Nguyên Giáp",
+   "Đồng chí Văn Tiến Dũng",
+   "Đồng chí Trường Chinh",
+   "Đồng chí Phạm Văn Đồng"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Bộ Chính trị giao Đại tướng Võ Nguyên Giáp làm Tư lệnh kiêm Bí thư Đảng ủy chiến dịch.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c7-04",
+  "type": "mcq",
+  "topic": "c7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Tại mặt trận Điện Biên Phủ, phương châm tác chiến được chuyển như thế nào?",
+  "options": [
+   "Từ \"Đánh chắc, tiến chắc\" sang \"Đánh nhanh, thắng nhanh\"",
+   "Từ \"Toàn dân kháng chiến\" sang \"Kháng chiến lâu dài\"",
+   "Từ \"Đánh nhanh, thắng nhanh\" sang \"Đánh chắc, tiến chắc\"",
+   "Từ du kích chiến sang vận động chiến"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Đại tướng Võ Nguyên Giáp quyết định chuyển phương châm tác chiến từ \"Đánh nhanh, thắng nhanh\" sang \"Đánh chắc, tiến chắc\".",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c7-05",
+  "type": "mcq",
+  "topic": "c7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Chiến thắng Điện Biên Phủ tạo thế mạnh buộc Pháp phải ký hiệp định nào?",
+  "options": [
+   "Hiệp định Pari (27-1-1973)",
+   "Hiệp định Giơnevơ (21-7-1954)",
+   "Hiệp định Sơ bộ (6-3-1946)",
+   "Tạm ước (14-9-1946)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Chiến thắng Điện Biên Phủ buộc Pháp ký Hiệp định Giơnevơ (21-7-1954), công nhận các quyền dân tộc cơ bản của Việt Nam, Lào, Campuchia.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c7-06",
+  "type": "mcq",
+  "topic": "c7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ý nghĩa của Chiến thắng Điện Biên Phủ đối với cách mạng Việt Nam là gì?",
+  "options": [
+   "Thống nhất hoàn toàn đất nước về mặt nhà nước",
+   "Kết thúc 117 năm chống đế quốc xâm lược",
+   "Giải phóng hoàn toàn miền Bắc, tạo tiền đề để miền Bắc tiến lên CNXH, làm hậu phương lớn cho miền Nam",
+   "Buộc Mỹ rút quân khỏi miền Nam"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Chiến thắng giải phóng hoàn toàn miền Bắc, tạo tiền đề để miền Bắc tiến lên CNXH, trở thành hậu phương lớn cho cuộc đấu tranh giải phóng miền Nam.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c7-07",
+  "type": "mcq",
+  "topic": "c7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao Chiến thắng Điện Biên Phủ được coi là sự kiện \"chấn động địa cầu\" đối với phong trào cách mạng thế giới?",
+  "options": [
+   "Vì đánh bại chiến lược \"Chiến tranh cục bộ\" của Mỹ",
+   "Lần đầu một dân tộc thuộc địa nhỏ bé đánh bại cuộc chiến tranh xâm lược của một cường quốc thực dân, báo hiệu sự sụp đổ của chủ nghĩa thực dân cũ",
+   "Vì là trận đánh có quy mô lớn nhất thế kỷ XX",
+   "Vì mở đầu sự sụp đổ của chủ nghĩa thực dân mới"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Lần đầu tiên một dân tộc thuộc địa nhỏ bé đánh bại cường quốc thực dân; được ghi nhận là \"thiên sử vàng\", báo hiệu sự sụp đổ hoàn toàn của chủ nghĩa thực dân cũ, cổ vũ phong trào giải phóng dân tộc.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ }
+]

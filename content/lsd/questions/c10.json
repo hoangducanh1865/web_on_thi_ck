@@ -1,0 +1,156 @@
+[
+ {
+  "id": "lsd-c10-01",
+  "type": "mcq",
+  "topic": "c10",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Đại hội đại biểu toàn quốc lần thứ IV của Đảng họp ở đâu, vào thời gian nào?",
+  "options": [
+   "Hà Nội, từ 15 đến 18-12-1986",
+   "Tuyên Quang, tháng 2-1951",
+   "Hà Nội, từ 14 đến 20-12-1976",
+   "Hà Nội, tháng 9-1960"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Đại hội IV họp từ 14 đến 20-12-1976 tại Hà Nội, đề ra đường lối xây dựng CNXH trên phạm vi cả nước.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c10-02",
+  "type": "mcq",
+  "topic": "c10",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Đại hội IV, đặc điểm lớn nhất của cách mạng Việt Nam là gì?",
+  "options": [
+   "Từ một xã hội mà nền kinh tế phổ biến là sản xuất nhỏ tiến thẳng lên CNXH, bỏ qua giai đoạn phát triển TBCN",
+   "Hậu quả chiến tranh nặng nề",
+   "Cách mạng diễn ra trong bối cảnh quốc tế thuận lợi",
+   "Đất nước bị chia cắt làm hai miền"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Đặc điểm lớn nhất (quy định nội dung, hình thức, bước đi của cách mạng): từ sản xuất nhỏ tiến thẳng lên CNXH, bỏ qua giai đoạn phát triển tư bản chủ nghĩa.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c10-03",
+  "type": "mcq",
+  "topic": "c10",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đại hội IV chủ trương tiến hành đồng thời ba cuộc cách mạng nào?",
+  "options": [
+   "Cách mạng quan hệ sản xuất, cách mạng khoa học - kỹ thuật, cách mạng tư tưởng và văn hóa",
+   "Cách mạng dân tộc, cách mạng dân chủ, cách mạng XHCN",
+   "Cách mạng ruộng đất, cách mạng công nghiệp, cách mạng văn hóa",
+   "Cách mạng chính trị, cách mạng kinh tế, cách mạng xã hội"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Đường lối chung: tiến hành đồng thời ba cuộc cách mạng: quan hệ sản xuất, khoa học - kỹ thuật, tư tưởng và văn hóa.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 19
+   },
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c10-04",
+  "type": "mcq",
+  "topic": "c10",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong ba cuộc cách mạng do Đại hội IV đề ra, cuộc cách mạng nào là then chốt?",
+  "options": [
+   "Cách mạng khoa học - kỹ thuật",
+   "Cách mạng quan hệ sản xuất",
+   "Cách mạng tư tưởng và văn hóa",
+   "Cả ba có vai trò ngang nhau, không có then chốt"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Trong ba cuộc cách mạng, cách mạng khoa học - kỹ thuật là then chốt.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c10-05",
+  "type": "mcq",
+  "topic": "c10",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đại hội IV xác định nhiệm vụ trung tâm của cả thời kỳ quá độ là gì?",
+  "options": [
+   "Phát triển kinh tế nhiều thành phần",
+   "Đẩy mạnh công nghiệp hóa XHCN",
+   "Cải tạo XHCN đối với nông nghiệp",
+   "Thực hiện ba chương trình kinh tế lớn"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Đẩy mạnh công nghiệp hóa XHCN là nhiệm vụ trung tâm của cả thời kỳ quá độ.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c10-06",
+  "type": "mcq",
+  "topic": "c10",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Đường lối phát triển kinh tế của Đại hội IV có nội dung chủ yếu là gì?",
+  "options": [
+   "Xóa bỏ cơ chế tập trung quan liêu bao cấp",
+   "Phát triển kinh tế thị trường định hướng XHCN",
+   "Tập trung ba chương trình lương thực - thực phẩm, hàng tiêu dùng, hàng xuất khẩu",
+   "Ưu tiên phát triển công nghiệp nặng một cách hợp lý trên cơ sở phát triển nông nghiệp và công nghiệp nhẹ"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Đại hội IV: đẩy mạnh công nghiệp hóa XHCN bằng ưu tiên phát triển công nghiệp nặng một cách hợp lý trên cơ sở phát triển nông nghiệp và công nghiệp nhẹ. Ba chương trình kinh tế và xóa bao cấp là của Đại hội VI.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ }
+]

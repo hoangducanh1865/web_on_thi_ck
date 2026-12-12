@@ -1,0 +1,306 @@
+[
+ {
+  "id": "tthcm-v8-01",
+  "type": "mcq",
+  "topic": "v8",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, chủ thể của khối đại đoàn kết dân tộc là ai?",
+  "options": [
+   "Toàn thể nhân dân, mọi người Việt Nam yêu nước ở trong và ngoài nước",
+   "Chỉ những người sống trong nước",
+   "Chỉ giai cấp công nhân và nông dân",
+   "Chỉ đảng viên Đảng Cộng sản"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Chủ thể: toàn thể nhân dân - mọi người Việt Nam yêu nước ở các giai cấp, tầng lớp, ngành, giới, lứa tuổi, dân tộc, tôn giáo, đảng phái; ở trong nước hay ở nước ngoài.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v8-02",
+  "type": "mcq",
+  "topic": "v8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, khái niệm \"nhân dân\" trong khối đại đoàn kết được hiểu như thế nào?",
+  "options": [
+   "Chỉ là những người đã giác ngộ cách mạng",
+   "Chỉ là những người có tài sản",
+   "Chỉ là tập hợp quần chúng lao động",
+   "Vừa là mỗi con người Việt Nam cụ thể, vừa là tập hợp đông đảo quần chúng"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "\"Nhân dân\" vừa là mỗi con người Việt Nam cụ thể, vừa là tập hợp đông đảo quần chúng; cả hai đều là chủ thể.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v8-03",
+  "type": "mcq",
+  "topic": "v8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Tiêu chí đoàn kết của Hồ Chí Minh được thể hiện qua câu nào?",
+  "options": [
+   "\"Ai là công nhân, nông dân thì ta đoàn kết với họ\"",
+   "\"Ai là đảng viên thì ta đoàn kết với họ\"",
+   "\"Ai có tài, có đức, có sức, có lòng phụng sự Tổ quốc và phục vụ nhân dân thì ta đoàn kết với họ\"",
+   "\"Ai cùng tôn giáo với ta thì ta đoàn kết với họ\""
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Tiêu chí: \"ai có tài, có đức, có sức, có lòng phụng sự Tổ quốc và phục vụ nhân dân thì ta đoàn kết với họ\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v8-04",
+  "type": "mcq",
+  "topic": "v8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong câu \"ai có tài, có đức... thì ta đoàn kết với họ\", chữ \"ta\" chỉ ai?",
+  "options": [
+   "Chỉ là Mặt trận Tổ quốc",
+   "Chỉ là Chính phủ",
+   "Chỉ là Đảng Cộng sản",
+   "Vừa là Đảng, vừa là mọi người dân Việt Nam"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "\"Ta\" vừa là Đảng, vừa là mọi người dân Việt Nam.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v8-05",
+  "type": "mcq",
+  "topic": "v8",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, nền tảng của khối đại đoàn kết dân tộc là gì?",
+  "options": [
+   "Các tôn giáo lớn",
+   "Sự đoàn kết thống nhất trong Đảng",
+   "Kiều bào ở nước ngoài",
+   "Liên minh công nhân - nông dân - trí thức"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Nền tảng: liên minh công nhân - nông dân - trí thức. Hạt nhân là sự đoàn kết thống nhất trong Đảng.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v8-06",
+  "type": "mcq",
+  "topic": "v8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh ví nền tảng của khối đại đoàn kết như thế nào?",
+  "options": [
+   "\"Như bốn phương của đất\"",
+   "\"Như con ngươi của mắt mình\"",
+   "\"Như hai chân của con người\"",
+   "\"Như cái nền của nhà, gốc của cây\""
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "\"Đó là nền gốc của đại đoàn kết. Nó cũng như cái nền của nhà, gốc của cây. Nhưng đã có nền vững, gốc tốt, còn phải đoàn kết các tầng lớp nhân dân khác.\"",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v8-07",
+  "type": "mcq",
+  "topic": "v8",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Lý do nào KHÔNG được Hồ Chí Minh nêu khi giải thích vì sao lấy công nông làm nền tảng của khối đại đoàn kết?",
+  "options": [
+   "Vì họ là người trực tiếp sản xuất tất cả mọi tài phú làm cho xã hội sống",
+   "Vì họ có trình độ học vấn cao nhất trong xã hội",
+   "Vì chí khí cách mạng của họ chắc chắn, bền bỉ hơn mọi tầng lớp khác",
+   "Vì họ đông hơn hết và bị áp bức bóc lột nặng nề hơn hết"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "\"Vì họ là người trực tiếp sản xuất tất cả mọi tài phú... Vì họ đông hơn hết, mà cũng bị áp bức bóc lột nặng nề hơn hết. Vì chí khí cách mạng của họ chắc chắn, bền bỉ hơn\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v8-08",
+  "type": "mcq",
+  "topic": "v8",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, hạt nhân của khối đại đoàn kết dân tộc là gì?",
+  "options": [
+   "Liên minh công - nông - trí",
+   "Sự đoàn kết, thống nhất trong Đảng",
+   "Quân đội nhân dân",
+   "Mặt trận Tổ quốc Việt Nam"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Hạt nhân: sự đoàn kết, thống nhất trong Đảng, là điều kiện cho sự đoàn kết ngoài xã hội.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v8-09",
+  "type": "mcq",
+  "topic": "v8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Cấu trúc lực lượng của khối đại đoàn kết theo đề cương được sắp xếp thế nào?",
+  "options": [
+   "Chủ thể là Mặt trận, nền tảng là Đảng, hạt nhân là toàn dân",
+   "Chủ thể là Đảng, nền tảng là toàn dân, hạt nhân là công nông",
+   "Chủ thể (toàn dân) bao lấy nền tảng (công - nông - trí), nền tảng bao lấy hạt nhân (đoàn kết trong Đảng)",
+   "Chủ thể là công nông, nền tảng là trí thức, hạt nhân là Mặt trận"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Chủ thể (toàn dân) ⊃ Nền tảng (công - nông - trí) ⊃ Hạt nhân (đoàn kết trong Đảng).",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v8-10",
+  "type": "mcq",
+  "topic": "v8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Câu \"Lúc nào dân ta đoàn kết muôn người như một thì nước ta độc lập, tự do\" thể hiện bài học gì?",
+  "options": [
+   "Đoàn kết quốc tế quan trọng hơn đoàn kết dân tộc",
+   "Đoàn kết chỉ cần trong thời chiến",
+   "Độc lập chỉ cần dựa vào sức mạnh quân sự",
+   "Đại đoàn kết là bài học lịch sử, chiến lược lâu dài của cách mạng"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "\"Sử dạy cho ta bài học này: Lúc nào dân ta đoàn kết muôn người như một thì nước ta độc lập, tự do. Trái lại lúc nào dân ta không đoàn kết thì bị nước ngoài xâm lấn\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 29
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v8-11",
+  "type": "mcq",
+  "topic": "v8",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, khi xây dựng khối đại đoàn kết cần đứng vững trên lập trường nào?",
+  "options": [
+   "Lập trường giai cấp tư sản dân tộc",
+   "Lập trường tôn giáo",
+   "Lập trường trung lập, không giai cấp",
+   "Lập trường giai cấp công nhân, giải quyết hài hòa quan hệ giai cấp - dân tộc"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Đứng vững trên lập trường giai cấp công nhân; giải quyết hài hòa quan hệ giai cấp - dân tộc; không bỏ sót lực lượng nào miễn là trung thành với Tổ quốc.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 28
+   },
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 29
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v8-12",
+  "type": "mcq",
+  "topic": "v8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong Di chúc, Hồ Chí Minh căn dặn giữ gìn sự đoàn kết nhất trí của Đảng như thế nào?",
+  "options": [
+   "\"Như mỗi ngày phải rửa mặt\"",
+   "\"Như cái nền của nhà\"",
+   "\"Như giữ gìn con ngươi của mắt mình\"",
+   "\"Như hoa mùa xuân\""
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Di chúc: \"giữ gìn sự đoàn kết nhất trí của Đảng như giữ gìn con ngươi của mắt mình\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 30
+   }
+  ],
+  "confidence": "high"
+ }
+]

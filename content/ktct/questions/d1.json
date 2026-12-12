@@ -1,0 +1,374 @@
+[
+ {
+  "id": "ktct-d1-01",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ban đầu, công nhân làm thuê tạo nên khối lượng giá trị mới là 250.000 USD mỗi ngày, tỷ suất giá trị thặng dư 150%. Về sau, với số công nhân đó, nhà tư bản kéo dài thời gian làm việc từ 7,5 h/ngày lên 9 h/ngày mà không trả thêm lương. Tỷ suất giá trị thặng dư về sau là bao nhiêu?",
+  "options": [
+   "$m'_{\\text{sau}}$ = 66,67%",
+   "$m'_{\\text{sau}}$ = 200%",
+   "$m'_{\\text{sau}}$ = 300%",
+   "$m'_{\\text{sau}}$ = 180%"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Kéo dài ngày lao động mà không trả thêm lương, số công nhân giữ nguyên ⇒ thời gian lao động tất yếu $t$ và tư bản khả biến $V$ không đổi.\n\nTrước: $t + t'$ = 7,5 giờ và $t'/t = m'$ = 150% ⇒ $t$ = 7,5 : (1 + 1,5) = 3 giờ.\n\nSau: $t'$ = 9 − 3 = 6 giờ ⇒ $m'_{\\text{sau}}$ = 6 : 3 = 200%.\n\n$V + M$ trước = 250.000 USD ⇒ $V$ = 250.000 : (1 + 1,5) = 100.000 USD.\n\n$M_{\\text{trước}}$ = 150% · 100.000 = 150.000 USD; $M_{\\text{sau}}$ = 200% · 100.000 = 200.000 USD.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 1
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 2
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bài 11 của tài liệu (tr. 1-2).",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d1-02",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ban đầu, nhà tư bản có trình độ bóc lột 300%, thuê công nhân làm việc 8 h/ngày. Về sau, với số công nhân đó, nhà tư bản kéo dài thời gian làm việc lên 9 h/ngày mà không trả thêm lương; kết quả về sau thu được khối lượng giá trị mới là 45.000 USD. Khối lượng giá trị thặng dư ban đầu là bao nhiêu?",
+  "options": [
+   "$M_{\\text{trước}}$ = 10.000 USD",
+   "$M_{\\text{trước}}$ = 35.000 USD",
+   "$M_{\\text{trước}}$ = 30.000 USD",
+   "$M_{\\text{trước}}$ = 34.000 USD"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Kéo dài ngày lao động mà không trả thêm lương, số công nhân giữ nguyên ⇒ thời gian lao động tất yếu $t$ và tư bản khả biến $V$ không đổi.\n\nTrước: $t + t'$ = 8 giờ và $t'/t = m'$ = 300% ⇒ $t$ = 8 : (1 + 3) = 2 giờ.\n\nSau: $t'$ = 9 − 2 = 7 giờ ⇒ $m'_{\\text{sau}}$ = 7 : 2 = 350%.\n\n$V + M$ sau = 45.000 USD ⇒ $V$ = 45.000 : (1 + 3,5) = 10.000 USD.\n\n$M_{\\text{trước}}$ = 300% · 10.000 = 30.000 USD; $M_{\\text{sau}}$ = 350% · 10.000 = 35.000 USD.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 2
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high",
+  "notes": "Bài 18 của tài liệu (tr. 2-3). Tài liệu ghi t' trước = 6,5 h là nhầm (đúng là 6 h); đáp số của tài liệu không đổi.",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d1-03",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Công nhân một xưởng dệt làm 8 giờ mỗi ngày, tạo ra lượng giá trị mới 400.000 USD với tỷ suất giá trị thặng dư 100%. Chủ xưởng buộc họ làm 10 giờ mỗi ngày, giữ nguyên số người và tiền lương. Khối lượng giá trị thặng dư chủ xưởng thu được sau thay đổi bằng bao nhiêu?",
+  "options": [
+   "$M_{\\text{sau}}$ = 200.000 USD",
+   "$M_{\\text{sau}}$ = 300.000 USD",
+   "$M_{\\text{sau}}$ = 250.000 USD",
+   "$M_{\\text{sau}}$ = 500.000 USD"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Kéo dài ngày lao động mà không trả thêm lương, số công nhân giữ nguyên ⇒ thời gian lao động tất yếu $t$ và tư bản khả biến $V$ không đổi.\n\nTrước: $t + t'$ = 8 giờ và $t'/t = m'$ = 100% ⇒ $t$ = 8 : (1 + 1) = 4 giờ.\n\nSau: $t'$ = 10 − 4 = 6 giờ ⇒ $m'_{\\text{sau}}$ = 6 : 4 = 150%.\n\n$V + M$ trước = 400.000 USD ⇒ $V$ = 400.000 : (1 + 1) = 200.000 USD.\n\n$M_{\\text{trước}}$ = 100% · 200.000 = 200.000 USD; $M_{\\text{sau}}$ = 150% · 200.000 = 300.000 USD.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 1
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 2
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d1-04",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong ngành may mặc, một nhà tư bản có trình độ bóc lột 200% khi ngày lao động dài 6 giờ, và lực lượng lao động của ông tạo nên 300.000 USD giá trị mới. Ông kéo dài ngày lao động lên 8 giờ, không tăng lương, không thuê thêm người. Tính khối lượng giá trị thặng dư mới.",
+  "options": [
+   "$M_{\\text{sau}}$ = 267.000 USD",
+   "$M_{\\text{sau}}$ = 300.000 USD",
+   "$M_{\\text{sau}}$ = 400.000 USD",
+   "$M_{\\text{sau}}$ = 200.000 USD"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Kéo dài ngày lao động mà không trả thêm lương, số công nhân giữ nguyên ⇒ thời gian lao động tất yếu $t$ và tư bản khả biến $V$ không đổi.\n\nTrước: $t + t'$ = 6 giờ và $t'/t = m'$ = 200% ⇒ $t$ = 6 : (1 + 2) = 2 giờ.\n\nSau: $t'$ = 8 − 2 = 6 giờ ⇒ $m'_{\\text{sau}}$ = 6 : 2 = 300%.\n\n$V + M$ trước = 300.000 USD ⇒ $V$ = 300.000 : (1 + 2) = 100.000 USD.\n\n$M_{\\text{trước}}$ = 200% · 100.000 = 200.000 USD; $M_{\\text{sau}}$ = 300% · 100.000 = 300.000 USD.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 1
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 2
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d1-05",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Ở một mỏ than, ngày làm việc ban đầu là 10 giờ và tỷ suất giá trị thặng dư là 150%. Chủ mỏ bắt thợ làm 12 giờ/ngày nhưng giữ nguyên tiền lương và số thợ; khi đó giá trị mới tạo ra mỗi ngày là 600.000 USD. Khối lượng giá trị thặng dư trước khi kéo dài ngày lao động là bao nhiêu?",
+  "options": [
+   "$M_{\\text{trước}}$ = 200.000 USD",
+   "$M_{\\text{trước}}$ = 300.000 USD",
+   "$M_{\\text{trước}}$ = 400.000 USD",
+   "$M_{\\text{trước}}$ = 360.000 USD"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Kéo dài ngày lao động mà không trả thêm lương, số công nhân giữ nguyên ⇒ thời gian lao động tất yếu $t$ và tư bản khả biến $V$ không đổi.\n\nTrước: $t + t'$ = 10 giờ và $t'/t = m'$ = 150% ⇒ $t$ = 10 : (1 + 1,5) = 4 giờ.\n\nSau: $t'$ = 12 − 4 = 8 giờ ⇒ $m'_{\\text{sau}}$ = 8 : 4 = 200%.\n\n$V + M$ sau = 600.000 USD ⇒ $V$ = 600.000 : (1 + 2) = 200.000 USD.\n\n$M_{\\text{trước}}$ = 150% · 200.000 = 300.000 USD; $M_{\\text{sau}}$ = 200% · 200.000 = 400.000 USD.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 2
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d1-06",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Công nhân một nhà máy giấy làm 8 giờ/ngày, tạo ra 80.000 USD giá trị mới với tỷ suất giá trị thặng dư 300%. Nhà tư bản kéo dài ngày làm việc tới 10 giờ mà không trả thêm lương. Trình độ bóc lột mới bằng bao nhiêu?",
+  "options": [
+   "$m'_{\\text{sau}}$ = 400%",
+   "$m'_{\\text{sau}}$ = 500%",
+   "$m'_{\\text{sau}}$ = 80%",
+   "$m'_{\\text{sau}}$ = 375%"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Kéo dài ngày lao động mà không trả thêm lương, số công nhân giữ nguyên ⇒ thời gian lao động tất yếu $t$ và tư bản khả biến $V$ không đổi.\n\nTrước: $t + t'$ = 8 giờ và $t'/t = m'$ = 300% ⇒ $t$ = 8 : (1 + 3) = 2 giờ.\n\nSau: $t'$ = 10 − 2 = 8 giờ ⇒ $m'_{\\text{sau}}$ = 8 : 2 = 400%.\n\n$V + M$ trước = 80.000 USD ⇒ $V$ = 80.000 : (1 + 3) = 20.000 USD.\n\n$M_{\\text{trước}}$ = 300% · 20.000 = 60.000 USD; $M_{\\text{sau}}$ = 400% · 20.000 = 80.000 USD.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 1
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 2
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d1-07",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một nhà tư bản ngành đóng giày ban đầu có m' = 100%, ngày làm 8 giờ. Về sau, vẫn với số công nhân cũ, ngày làm được kéo thành 9 giờ không thêm lương, và tổng giá trị mới về sau đạt 900.000 USD. Khối lượng giá trị thặng dư về sau bằng bao nhiêu?",
+  "options": [
+   "$M_{\\text{sau}}$ = 450.000 USD",
+   "$M_{\\text{sau}}$ = 900.000 USD",
+   "$M_{\\text{sau}}$ = 400.000 USD",
+   "$M_{\\text{sau}}$ = 500.000 USD"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Kéo dài ngày lao động mà không trả thêm lương, số công nhân giữ nguyên ⇒ thời gian lao động tất yếu $t$ và tư bản khả biến $V$ không đổi.\n\nTrước: $t + t'$ = 8 giờ và $t'/t = m'$ = 100% ⇒ $t$ = 8 : (1 + 1) = 4 giờ.\n\nSau: $t'$ = 9 − 4 = 5 giờ ⇒ $m'_{\\text{sau}}$ = 5 : 4 = 125%.\n\n$V + M$ sau = 900.000 USD ⇒ $V$ = 900.000 : (1 + 1,25) = 400.000 USD.\n\n$M_{\\text{trước}}$ = 100% · 400.000 = 400.000 USD; $M_{\\text{sau}}$ = 125% · 400.000 = 500.000 USD.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 2
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d1-08",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Thợ của một xưởng cơ khí làm 7 giờ/ngày, tỷ suất giá trị thặng dư 250%, giá trị mới tạo ra 70.000 USD/ngày. Nếu ngày lao động bị kéo dài thành 8 giờ mà tiền lương giữ nguyên thì thời gian lao động thặng dư mỗi ngày là bao lâu?",
+  "options": [
+   "$t'_{\\text{sau}}$ = 1 giờ",
+   "$t'_{\\text{sau}}$ = 6 giờ",
+   "$t'_{\\text{sau}}$ = 5,5 giờ",
+   "$t'_{\\text{sau}}$ = 5 giờ"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Kéo dài ngày lao động mà không trả thêm lương, số công nhân giữ nguyên ⇒ thời gian lao động tất yếu $t$ và tư bản khả biến $V$ không đổi.\n\nTrước: $t + t'$ = 7 giờ và $t'/t = m'$ = 250% ⇒ $t$ = 7 : (1 + 2,5) = 2 giờ.\n\nSau: $t'$ = 8 − 2 = 6 giờ ⇒ $m'_{\\text{sau}}$ = 6 : 2 = 300%.\n\n$V + M$ trước = 70.000 USD ⇒ $V$ = 70.000 : (1 + 2,5) = 20.000 USD.\n\n$M_{\\text{trước}}$ = 250% · 20.000 = 50.000 USD; $M_{\\text{sau}}$ = 300% · 20.000 = 60.000 USD.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 1
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 2
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d1-09",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Lúc đầu trình độ bóc lột ở một xí nghiệp là 400% với ngày làm việc 10 giờ. Sau đó chủ xí nghiệp kéo dài ngày làm việc lên 12 giờ, không tăng lương, không đổi số công nhân; lượng giá trị mới về sau là 240.000 USD. Tỷ suất giá trị thặng dư về sau là bao nhiêu?",
+  "options": [
+   "$m'_{\\text{sau}}$ = 500%",
+   "$m'_{\\text{sau}}$ = 600%",
+   "$m'_{\\text{sau}}$ = 480%",
+   "$m'_{\\text{sau}}$ = 83,33%"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Kéo dài ngày lao động mà không trả thêm lương, số công nhân giữ nguyên ⇒ thời gian lao động tất yếu $t$ và tư bản khả biến $V$ không đổi.\n\nTrước: $t + t'$ = 10 giờ và $t'/t = m'$ = 400% ⇒ $t$ = 10 : (1 + 4) = 2 giờ.\n\nSau: $t'$ = 12 − 2 = 10 giờ ⇒ $m'_{\\text{sau}}$ = 10 : 2 = 500%.\n\n$V + M$ sau = 240.000 USD ⇒ $V$ = 240.000 : (1 + 5) = 40.000 USD.\n\n$M_{\\text{trước}}$ = 400% · 40.000 = 160.000 USD; $M_{\\text{sau}}$ = 500% · 40.000 = 200.000 USD.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 2
+   },
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/ktct.py"
+ },
+ {
+  "id": "ktct-d1-10",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo tài liệu, dấu hiệu nhận biết dạng bài sản xuất giá trị thặng dư tuyệt đối là gì?",
+  "options": [
+   "Nhà tư bản áp dụng công nghệ mới làm năng suất lao động cá biệt tăng",
+   "Một phần giá trị thặng dư được dùng để tích lũy, làm cấu tạo hữu cơ tư bản tăng",
+   "Giá trị hàng tiêu dùng trên thị trường giảm nên nhà tư bản giảm lương tương ứng",
+   "Nhà tư bản kéo dài thời gian làm việc từ A h/ngày lên B h/ngày mà không trả thêm lương"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Tài liệu (tr. 1): «Nhà tư bản kéo dài thời gian làm việc từ A h/ngày lên B h/ngày mà không trả thêm lương». Giảm lương theo giá hàng tiêu dùng là dạng 2, tích lũy làm cấu tạo hữu cơ tăng là dạng 3.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 1
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ktct-d1-11",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Khi nhà tư bản kéo dài ngày lao động mà không trả thêm lương và giữ nguyên số công nhân, đại lượng nào không đổi?",
+  "options": [
+   "Thời gian lao động tất yếu $t$ và tư bản khả biến $V$",
+   "Khối lượng giá trị thặng dư $M$ và tổng giá trị mới $V + M$",
+   "Tỷ suất giá trị thặng dư $m'$ và tư bản khả biến $V$",
+   "Thời gian lao động thặng dư $t'$ và tỷ suất giá trị thặng dư $m'$"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Lời giải Bài 11 và Bài 18: «thời gian lao động tất yếu không đổi» ($t$ sau = $t$ trước) và «số lượng công nhân không đổi, tiền lương 1 công nhân không đổi ⇒ $V$ sau = $V$ trước». Phần kéo dài thêm rơi hết vào $t'$, nên $m'$, $M$ và $V + M$ đều tăng.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 1
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ktct-d1-12",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trong dạng bài 1, tỷ suất giá trị thặng dư được tính theo thời gian lao động như thế nào?",
+  "options": [
+   "$m' = (t + t')/t$: độ dài ngày lao động chia thời gian lao động tất yếu",
+   "$m' = t/t'$: thời gian lao động tất yếu chia thời gian lao động thặng dư",
+   "$m' = t'/t$: thời gian lao động thặng dư chia thời gian lao động tất yếu",
+   "$m' = t'/(t + t')$: thời gian lao động thặng dư chia độ dài ngày lao động"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Tài liệu dùng $m' = t'/t$ (Bài 11: $m'$ trước = $t'/t$ = 150% với $t + t'$ = 7,5 h ⇒ $t$ = 3 h, $t'$ = 4,5 h). Cũng có $m' = M/V$.",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 1
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "ktct-d1-13",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo kết luận của tài liệu, vì sao ở dạng bài 1 tỷ suất và khối lượng giá trị thặng dư tăng?",
+  "options": [
+   "Nhà tư bản tư bản hóa giá trị thặng dư làm cấu tạo hữu cơ tăng",
+   "Nhà tư bản áp dụng phương pháp sản xuất giá trị thặng dư tương đối, nâng cao năng suất lao động xã hội",
+   "Nhà tư bản áp dụng phương pháp sản xuất giá trị thặng dư tuyệt đối, kéo dài ngày lao động mà không trả thêm lương",
+   "Giá trị sức lao động giảm do hàng tiêu dùng rẻ đi"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Kết luận Bài 11 và Bài 18 (tr. 2-3): «Sự thay đổi đó là do nhà tư bản đã áp dụng phương pháp sản xuất giá trị thặng dư tuyệt đối bằng cách kéo dài thời gian làm việc… mà không trả thêm lương».",
+  "refs": [
+   {
+    "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+    "page": 1
+   }
+  ],
+  "confidence": "high"
+ }
+]

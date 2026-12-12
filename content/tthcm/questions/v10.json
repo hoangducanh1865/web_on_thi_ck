@@ -1,0 +1,331 @@
+[
+ {
+  "id": "tthcm-v10-01",
+  "type": "mcq",
+  "topic": "v10",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh ví đạo đức của người cách mạng như thế nào trong Sửa đổi lối làm việc (1947)?",
+  "options": [
+   "Như cái nền của nhà",
+   "Như nguồn của sông, gốc của cây",
+   "Như con ngươi của mắt",
+   "Như hai chân của con người"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "\"Cũng như sông thì có nguồn mới có nước... Cây phải có gốc... Người cách mạng phải có đạo đức, không có đạo đức thì dù tài giỏi mấy cũng không lãnh đạo được nhân dân\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 34
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v10-02",
+  "type": "mcq",
+  "topic": "v10",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Chuẩn mực đạo đức nào được coi là phẩm chất bao trùm, quan trọng nhất?",
+  "options": [
+   "Thương yêu con người",
+   "Trung với nước, hiếu với dân",
+   "Tinh thần quốc tế trong sáng",
+   "Cần, kiệm, liêm, chính"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Trung với nước, hiếu với dân là phẩm chất bao trùm, quan trọng nhất, chi phối các phẩm chất khác.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 34
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v10-03",
+  "type": "mcq",
+  "topic": "v10",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh so sánh đạo đức cũ và đạo đức mới như thế nào?",
+  "options": [
+   "Đạo đức mới chỉ là sự lặp lại đạo đức cũ",
+   "Đạo đức cũ là gốc, đạo đức mới là ngọn",
+   "Đạo đức cũ như người đầu ngược xuống đất chân chống lên trời; đạo đức mới như người hai chân đứng vững dưới đất, đầu ngẩng lên trời",
+   "Đạo đức cũ và đạo đức mới hoàn toàn giống nhau"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "\"Đạo đức cũ như người đầu ngược xuống đất chân chống lên trời. Đạo đức mới như người hai chân đứng vững được dưới đất, đầu ngẩng lên trời\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 34
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v10-04",
+  "type": "mcq",
+  "topic": "v10",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, \"hiếu với dân\" thể hiện ở điều gì?",
+  "options": [
+   "Tuyệt đối phục tùng cấp trên",
+   "Chỉ phụng dưỡng cha mẹ",
+   "Ra lệnh cho dân làm theo",
+   "Thương dân, tin dân, học dân, kính trọng dân, hết lòng phục vụ nhân dân, không lên mặt \"quan cách mạng\""
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Hiếu với dân: thương dân, tin dân, thân dân, học dân, kính trọng dân, \"hết lòng hết sức phục vụ nhân dân... Tuyệt đối không được lên mặt 'quan cách mạng' ra lệnh ra oai\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 34
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v10-05",
+  "type": "mcq",
+  "topic": "v10",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, \"Cần\" là gì?",
+  "options": [
+   "\"Trong sạch, không tham lam\"",
+   "\"Tiết kiệm, không xa xỉ, không hoang phí\"",
+   "\"Không tà, thẳng thắn, đúng đắn\"",
+   "\"Siêng năng, chăm chỉ, cố gắng dẻo dai\""
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Cần: \"siêng năng, chăm chỉ, cố gắng dẻo dai\". Kiệm: tiết kiệm; Liêm: trong sạch; Chính: không tà.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 35
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v10-06",
+  "type": "mcq",
+  "topic": "v10",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, \"Kiệm\" khác \"bủn xỉn\" ở điểm nào?",
+  "options": [
+   "Kiệm là không bao giờ tiêu tiền",
+   "Kiệm và bủn xỉn là một",
+   "Bủn xỉn là đức tính tốt của người cách mạng",
+   "Việc đáng tiêu mà không tiêu là bủn xỉn, chứ không phải là kiệm"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "\"Tiết kiệm không phải là bủn xỉn... Việc đáng tiêu mà không tiêu, là bủn xỉn, chứ không phải là kiệm\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 35
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v10-07",
+  "type": "mcq",
+  "topic": "v10",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hồ Chí Minh ví mối quan hệ giữa \"cần\" và \"kiệm\" như thế nào?",
+  "options": [
+   "\"Như hai chân của con người\"",
+   "\"Như nền của nhà\"",
+   "\"Như bốn mùa của trời\"",
+   "\"Như nguồn của sông\""
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "\"Cần với kiệm phải đi đôi với nhau, như hai chân của con người\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 35
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v10-08",
+  "type": "mcq",
+  "topic": "v10",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo Hồ Chí Minh, người có đức \"Liêm\" chỉ có một thứ ham là gì?",
+  "options": [
+   "Ham được người tâng bốc",
+   "Ham địa vị, tiền tài",
+   "Ham học, ham làm, ham tiến bộ",
+   "Ham sung sướng"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Liêm: \"không tham địa vị. Không tham tiền tài. Không tham sung sướng. Không ham người tâng bốc mình... Chỉ có một thứ ham là ham học, ham làm, ham tiến bộ\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 35
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v10-09",
+  "type": "mcq",
+  "topic": "v10",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Đức \"Chính\" theo Hồ Chí Minh thể hiện trong những mối quan hệ nào?",
+  "options": [
+   "Đối với gia đình, đối với làng xã, đối với quốc gia",
+   "Đối với Đảng, đối với Nhà nước, đối với Mặt trận",
+   "Đối với vua, đối với cha mẹ, đối với bạn bè",
+   "Đối với mình, đối với người, đối với việc"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Chính \"không tà, thẳng thắn, đúng đắn\": đối với mình chớ tự kiêu, tự đại; đối với người chớ nịnh hót, chớ xem khinh; đối với việc để việc nước lên trên việc tư.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 35
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v10-10",
+  "type": "mcq",
+  "topic": "v10",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Câu \"Việc thiện thì dù nhỏ mấy cũng làm. Việc ác thì dù nhỏ mấy cũng tránh\" thuộc đức tính nào?",
+  "options": [
+   "Liêm",
+   "Chính",
+   "Kiệm",
+   "Cần"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Đức Chính, đối với việc: để việc nước lên trên việc tư, \"việc thiện thì dù nhỏ mấy cũng làm. Việc ác thì dù nhỏ mấy cũng tránh\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 35
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v10-11",
+  "type": "mcq",
+  "topic": "v10",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "\"Chí công vô tư\" theo Hồ Chí Minh thực chất là gì?",
+  "options": [
+   "Không quan tâm đến bất kỳ ai",
+   "Chống chủ nghĩa cá nhân, hoàn toàn vì lợi ích chung, \"lo trước thiên hạ, vui sau thiên hạ\"",
+   "Chỉ lo cho gia đình mình",
+   "Không tham gia công việc chung"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Chí công vô tư: hoàn toàn vì lợi ích chung, không vì tư lợi; \"lo trước thiên hạ, vui sau thiên hạ\"; là chống chủ nghĩa cá nhân, tiếp nối cần, kiệm, liêm, chính.",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 35
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v10-12",
+  "type": "mcq",
+  "topic": "v10",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Hồ Chí Minh ví bốn đức cần, kiệm, liêm, chính như thế nào?",
+  "options": [
+   "Như bốn chân của chiếc bàn",
+   "Như \"bốn mùa của trời, bốn phương của đất\"; \"thiếu một đức, thì không thành người\"",
+   "Như bốn bức tường của ngôi nhà",
+   "Như bốn mùa, có thể thiếu một mùa"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Bốn đức như \"bốn mùa của trời, bốn phương của đất\"; \"Thiếu một đức, thì không thành người\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 35
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "tthcm-v10-13",
+  "type": "mcq",
+  "topic": "v10",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Câu \"Quan sơn muôn dặm một nhà, Bốn phương vô sản đều là anh em\" thể hiện chuẩn mực đạo đức nào?",
+  "options": [
+   "Thương yêu con người",
+   "Tinh thần quốc tế trong sáng",
+   "Trung với nước, hiếu với dân",
+   "Cần, kiệm, liêm, chính"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Tinh thần quốc tế trong sáng: đoàn kết với vô sản và nhân dân các nước; chống chủ nghĩa dân tộc hẹp hòi, sôvanh; \"Quan sơn muôn dặm một nhà, Bốn phương vô sản đều là anh em\".",
+  "refs": [
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 35
+   },
+   {
+    "file": "materials/tthcm/De_cuong_TTHCM_20261.pdf",
+    "page": 37
+   }
+  ],
+  "confidence": "high"
+ }
+]

@@ -1,0 +1,206 @@
+[
+ {
+  "id": "lsd-c9-01",
+  "type": "mcq",
+  "topic": "c9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đâu KHÔNG phải là nguyên nhân thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước (1954-1975) theo đề cương?",
+  "options": [
+   "Sự viện trợ quân sự trực tiếp của quân đội các nước Đồng minh phương Tây",
+   "Tình đoàn kết chiến đấu của nhân dân ba nước Đông Dương và sự ủng hộ quốc tế",
+   "Sự lãnh đạo đúng đắn của Đảng với đường lối độc lập, tự chủ, sáng tạo",
+   "Sức mạnh của hậu phương miền Bắc xã hội chủ nghĩa"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Bốn nguyên nhân: sự lãnh đạo đúng đắn của Đảng; đoàn kết, hy sinh của nhân dân; hậu phương miền Bắc; đoàn kết quốc tế (ba nước Đông Dương, các nước XHCN, nhân dân tiến bộ kể cả nhân dân Mỹ).",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 18
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c9-02",
+  "type": "mcq",
+  "topic": "c9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Thắng lợi năm 1975 kết thúc bao nhiêu năm chống Mỹ, bao nhiêu năm chiến tranh cách mạng và bao nhiêu năm chống đế quốc xâm lược?",
+  "options": [
+   "30 năm chống Mỹ, 21 năm chiến tranh cách mạng, 117 năm chống đế quốc",
+   "21 năm chống Mỹ, 9 năm chiến tranh cách mạng, 117 năm chống đế quốc",
+   "21 năm chống Mỹ, 30 năm chiến tranh cách mạng, 117 năm chống đế quốc",
+   "20 năm chống Mỹ, 30 năm chiến tranh cách mạng, 100 năm chống đế quốc"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Thắng lợi 1975 kết thúc 21 năm chống Mỹ, 30 năm chiến tranh cách mạng và 117 năm chống đế quốc xâm lược.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 18
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c9-03",
+  "type": "mcq",
+  "topic": "c9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Thắng lợi của cuộc kháng chiến chống Mỹ mở ra kỷ nguyên nào cho dân tộc Việt Nam?",
+  "options": [
+   "Kỷ nguyên cả nước hòa bình, thống nhất, cùng đi lên chủ nghĩa xã hội",
+   "Kỷ nguyên đổi mới và hội nhập quốc tế",
+   "Kỷ nguyên độc lập dân tộc gắn liền với chủ nghĩa xã hội lần đầu tiên",
+   "Kỷ nguyên vươn mình của dân tộc"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Thắng lợi mở ra kỷ nguyên mới: kỷ nguyên cả nước hòa bình, thống nhất, cùng đi lên chủ nghĩa xã hội.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 18
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c9-04",
+  "type": "mcq",
+  "topic": "c9",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Ý nghĩa quốc tế của thắng lợi kháng chiến chống Mỹ (1954-1975) là gì?",
+  "options": [
+   "Làm sụp đổ hệ thống xã hội chủ nghĩa ở Đông Âu",
+   "Đánh bại cuộc chiến tranh xâm lược quy mô lớn nhất của chủ nghĩa đế quốc từ sau Thế chiến II, làm phá sản các chiến lược chiến tranh thực dân kiểu mới của Mỹ",
+   "Buộc Pháp ký Hiệp định Giơnevơ",
+   "Lần đầu một dân tộc thuộc địa đánh bại chủ nghĩa thực dân cũ"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Đánh bại cuộc chiến tranh xâm lược quy mô lớn nhất của chủ nghĩa đế quốc kể từ sau Chiến tranh thế giới thứ hai; làm phá sản các chiến lược chiến tranh thực dân kiểu mới; mở ra sự sụp đổ của chủ nghĩa thực dân mới.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 18
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c9-05",
+  "type": "mcq",
+  "topic": "c9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đại hội nào của Đảng khẳng định thắng lợi chống Mỹ \"mãi mãi được ghi vào lịch sử dân tộc ta như một trong những trang chói lọi nhất\"?",
+  "options": [
+   "Đại hội V (3-1982)",
+   "Đại hội VI (12-1986)",
+   "Đại hội III (9-1960)",
+   "Đại hội IV (12-1976)"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Đại hội IV của Đảng (12-1976) khẳng định thắng lợi này mãi mãi được ghi vào lịch sử dân tộc như một trong những trang chói lọi nhất và đi vào lịch sử thế giới như một chiến công vĩ đại của thế kỷ XX.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 18
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c9-06",
+  "type": "mcq",
+  "topic": "c9",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Kinh nghiệm lãnh đạo đầu tiên của Đảng trong kháng chiến chống Mỹ là gì?",
+  "options": [
+   "Chỉ sử dụng đấu tranh chính trị",
+   "Dựa hoàn toàn vào viện trợ quốc tế",
+   "Giương cao ngọn cờ độc lập dân tộc và chủ nghĩa xã hội",
+   "Đặt nhiệm vụ chống phong kiến lên hàng đầu"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Kinh nghiệm 1: giương cao ngọn cờ độc lập dân tộc và chủ nghĩa xã hội nhằm huy động sức mạnh toàn dân đánh Mỹ, cả nước đánh Mỹ.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 18
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c9-07",
+  "type": "mcq",
+  "topic": "c9",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Phương pháp cách mạng tổng hợp mà Đảng sử dụng trong kháng chiến chống Mỹ được tóm tắt là gì?",
+  "options": [
+   "Toàn dân, toàn diện, lâu dài",
+   "Dân biết, dân bàn, dân làm, dân kiểm tra",
+   "2 chân, 3 mũi, 3 vùng",
+   "Đánh chắc, tiến chắc"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Kinh nghiệm 2: tìm ra phương pháp đấu tranh đúng đắn, sáng tạo: khởi nghĩa toàn dân và chiến tranh nhân dân, phương pháp cách mạng tổng hợp (2 chân, 3 mũi, 3 vùng).",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 18
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "lsd-c9-08",
+  "type": "mcq",
+  "topic": "c9",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo đề cương, Đảng thực hiện giành thắng lợi trong kháng chiến chống Mỹ theo cách nào?",
+  "options": [
+   "Giành thắng lợi từng bước, tiến lên giành thắng lợi hoàn toàn",
+   "Đánh nhanh, giành thắng lợi hoàn toàn ngay từ đầu",
+   "Chờ thời cơ quốc tế rồi tổng khởi nghĩa một lần",
+   "Chỉ đàm phán ngoại giao, không đấu tranh vũ trang"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Kinh nghiệm 3: công tác tổ chức chiến đấu giỏi, thực hiện giành thắng lợi từng bước tiến lên giành thắng lợi hoàn toàn.",
+  "refs": [
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ }
+]

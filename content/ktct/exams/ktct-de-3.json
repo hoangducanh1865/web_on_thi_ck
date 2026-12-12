@@ -1,0 +1,22 @@
+{
+ "id": "ktct-de-3",
+ "title": "Đề 3",
+ "difficulty": "mixed",
+ "description": "13 câu trắc nghiệm, phủ đủ 4 chủ đề.",
+ "timeLimitMin": 45,
+ "questions": [
+  "ktct-d1-03",
+  "ktct-d1-08",
+  "ktct-d1-12",
+  "ktct-d2-03",
+  "ktct-d2-06",
+  "ktct-d2-12",
+  "ktct-d3-04",
+  "ktct-d3-05",
+  "ktct-d3-08",
+  "ktct-d3-09",
+  "ktct-d4-07",
+  "ktct-d4-10",
+  "ktct-d4-13"
+ ]
+}

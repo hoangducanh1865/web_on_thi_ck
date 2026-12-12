@@ -1,0 +1,357 @@
+[
+ {
+  "id": "hgy-cl-01",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong SimCLR, một batch có N = 128 điểm dữ liệu, mỗi điểm qua 2 phép augmentation. Với mỗi mẫu neo, mẫu số của hàm loss chứa bao nhiêu mẫu âm (các view khác ngoài chính nó và mẫu dương của nó)?",
+  "options": [
+   "254",
+   "127",
+   "256",
+   "255"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "2N = 256 view; mẫu số $\\sum_{k=1}^{2N} 1_{[k \\ne i]}$ bỏ chính mẫu i (255 số hạng), trong đó 1 là mẫu dương j ⇒ 2N − 2 = 254 mẫu âm (slide L10 tr. 8).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-cl-02",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Mục tiêu của học tương phản (contrastive learning) là gì?",
+  "options": [
+   "Sinh dữ liệu mới giống dữ liệu thật",
+   "Tái tạo chính xác dữ liệu đầu vào từ biểu diễn nén",
+   "Biểu diễn của các điểm dữ liệu tương đồng gần nhau, của các điểm khác biệt xa nhau",
+   "Phân loại dữ liệu theo nhãn có sẵn"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L10 tr. 6: học tương phản hướng tới biểu diễn của điểm tương đồng gần nhau, điểm khác biệt xa nhau; dùng được cho học tự giám sát, tận dụng dữ liệu không nhãn (CV, NLP, recsys).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cl-03",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hàm loss của học tương phản được xây dựng để làm gì?",
+  "options": [
+   "Cực tiểu số tham số của encoder",
+   "Cực đại xác suất sinh dữ liệu huấn luyện",
+   "Cực đại độ tương đồng giữa biểu diễn của cặp positive và cực tiểu độ tương đồng giữa biểu diễn của cặp negative",
+   "Cực tiểu sai số bình phương giữa rating dự đoán và thật"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L10 tr. 7: tạo cặp positive (cùng lớp hoặc sinh từ data augmentation) và dữ liệu negative; encoder học biểu diễn; chọn độ đo tương đồng; loss cực đại tương đồng cặp positive, cực tiểu tương đồng cặp negative.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cl-04",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong SimCLR, cặp dữ liệu dương được tạo ra như thế nào?",
+  "options": [
+   "Cho mỗi điểm dữ liệu x qua 2 phép data augmentation khác nhau để được cặp (x′, x″)",
+   "Cho ảnh qua encoder hai lần với cùng một augmentation",
+   "Ghép hai ảnh khác nhau cùng nhãn lớp",
+   "Ghép ảnh với chú thích văn bản của nó"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L10 tr. 8: mỗi x qua 2 phép augmentation khác nhau được cặp positive; từ N điểm sinh N cặp (2N điểm); $z_i = f(x')$, $z_j = f(x'')$; độ tương đồng cosine; loss có nhiệt độ τ.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cl-05",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "SimCSE không giám sát tạo cặp positive cho câu như thế nào?",
+  "options": [
+   "Ghép hai câu có cùng nhãn lớp",
+   "Dịch câu sang ngôn ngữ khác rồi dịch ngược",
+   "Cho cùng một câu đi qua encoder có dropout hai lần; các câu khác trong mini-batch là negative",
+   "Xóa ngẫu nhiên một nửa số từ trong câu"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L10 tr. 9: unsupervised SimCSE dùng dropout để tạo cặp positive (một câu 2 lần qua encoder có dropout); các biểu diễn câu khác trong cùng mini-batch là negative. Supervised: cặp dương là các dữ liệu cùng nhãn lớp.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cl-06",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Ý tưởng của học tương phản trong hệ gợi ý là gì?",
+  "options": [
+   "Người dùng có lịch sử tương tác tương đồng thì biểu diễn từ user encoder gần nhau; tối ưu biểu diễn của cùng một user theo các view khác nhau",
+   "Người dùng có lịch sử khác nhau thì biểu diễn trùng nhau",
+   "Chỉ dùng rating explicit để tạo cặp dương",
+   "Bỏ user encoder và chỉ học biểu diễn item"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L10 tr. 10: user có hành vi tương đồng thì vector biểu diễn gần nhau, khác biệt thì xa nhau; cải thiện user representation bằng cách tối ưu biểu diễn của cùng một user theo các view khác nhau, tạo bằng cropping, masking, reordering.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cl-07",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Mô hình CL4Rec cho gợi ý phiên gồm những module nào?",
+  "options": [
+   "GMF, MLP và tầng sigmoid",
+   "Data augmentation tạo 2 view cho mỗi user, user encoder dùng Transformer, hàm contrastive loss trên 2N view của N user trong batch",
+   "Constraint solver, ranking, explanation",
+   "News encoder, user encoder, click predictor"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L10 tr. 12: ba module: data augmentation (cropping, masking, reordering); user representation encoder dùng Transformer; contrastive loss: batch N users có 2N views.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cl-08",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ba phép data augmentation của CL4Rec được định nghĩa thế nào?",
+  "options": [
+   "Item Crop: xáo trộn toàn bộ chuỗi; Item Mask: thêm item mới; Item Reorder: xóa item cuối",
+   "Item Crop: chọn ngẫu nhiên một tập con; Item Mask: che ngẫu nhiên một số item; Item Reorder: xáo trộn ngẫu nhiên một đoạn con trong lịch sử click",
+   "Cả ba đều thay item bằng item tương quan",
+   "Cả ba đều dùng dropout trong encoder"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L10 tr. 14: Item Crop ngẫu nhiên chọn ra tập con; Item Mask mask ngẫu nhiên các item; Item Reorder shuffle ngẫu nhiên một subsequence trong lịch sử click của user.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cl-09",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Theo CoSeRec, nhược điểm của các phép augmentation ngẫu nhiên crop, mask, reorder là gì?",
+  "options": [
+   "Crop và mask có thể gây cold start; reorder làm mất thông tin tuần tự",
+   "Crop và mask làm chuỗi dài hơn; reorder làm mất item",
+   "Cả ba đều làm tăng số user",
+   "Cả ba đều cần nhãn lớp"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L10 tr. 19: «Crop, mask: gây ra cold start; Reorder: làm mất thông tin tuần tự». CoSeRec (Liu et al. 2021) đề xuất augmentation dựa trên thông tin item.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cl-10",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hai phép augmentation dựa trên thông tin item của CoSeRec là gì?",
+  "options": [
+   "Reorder và Reverse",
+   "Substitute: thay item trong lịch sử bằng item tương quan; Insert: chèn item tương quan vào vị trí ngẫu nhiên",
+   "Crop và Mask",
+   "Dropout và Noise"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L10 tr. 20: Substitute thay ngẫu nhiên item bằng item tương quan, mở rộng không gian quan tâm của người dùng; Insert bổ sung item tương quan vào ngẫu nhiên một vị trí trong chuỗi.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cl-11",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "CoSeRec đo độ tương đồng giữa hai item để chọn item tương quan bằng cách nào?",
+  "options": [
+   "Dựa trên giá của item",
+   "Dựa trên luật kết hợp với minsup cố định",
+   "Chỉ dựa trên tiêu đề của item",
+   "Dựa trên bộ nhớ: item-based CF với nghịch đảo tần suất người dùng; hoặc dựa trên mô hình: tương đồng giữa vector biểu diễn item đã học"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L10 tr. 21: cách dựa trên bộ nhớ dùng item-based CF tính nghịch đảo tần suất người dùng ($N_i$, $N_j$: số người dùng tương tác item i, j; $N_u$: số item user u tương tác); cách dựa trên mô hình dùng độ tương đồng giữa các vector biểu diễn item.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cl-12",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao CoSeRec chọn phép augmentation theo độ dài chuỗi?",
+  "options": [
+   "Vì chuỗi ngắn nhạy cảm với crop, nên mỗi chuỗi dùng loại augmentation riêng tùy độ dài",
+   "Vì Transformer chỉ nhận chuỗi có độ dài cố định",
+   "Vì chuỗi ngắn không có item tương quan",
+   "Vì chuỗi dài không thể bị mask"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L10 tr. 22: các chuỗi ngắn thường nhạy cảm với crop ⇒ mỗi chuỗi có loại augmentation riêng tùy độ dài; lựa chọn trong Mask, Crop, Reorder, Substitute, Insert.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cl-13",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong hàm loss SimCLR $\\mathcal L^{(i,j)} = -\\log \\dfrac{\\exp(sim(z_i, z_j)/\\tau)}{\\sum_{k=1}^{2N} 1_{[k\\ne i]}\\exp(sim(z_i, z_k)/\\tau)}$, hàm chỉ thị $1_{[k\\ne i]}$ dùng để làm gì?",
+  "options": [
+   "Loại chính mẫu i khỏi mẫu số, chỉ giữ mẫu dương j và các mẫu âm",
+   "Chuẩn hóa vector về độ dài 1",
+   "Loại mẫu dương j khỏi mẫu số",
+   "Chỉ giữ các mẫu cùng nhãn lớp"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L10 tr. 8: $1_{[k\\ne i]}$ trả về 1 nếu k ≠ i, 0 nếu k = i, nên mẫu số gồm mẫu dương và 2N − 2 mẫu âm. Loss của CL4Rec (tr. 12) có cùng dạng: tử số là cặp hai view của cùng user, mẫu số thêm các view âm $s^-$.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-cl-14",
+  "type": "mcq",
+  "topic": "cl",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo kết luận của slide L10, học tương phản mang lại lợi ích gì cho hệ gợi ý?",
+  "options": [
+   "Bảo đảm không còn cold start",
+   "Thay thế mọi độ đo đánh giá offline",
+   "Loại bỏ hoàn toàn nhu cầu dữ liệu tương tác",
+   "Cải thiện chất lượng biểu diễn cho user và item"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L10 tr. 26: học tương phản hiệu quả cho nhiều lĩnh vực; trong hệ gợi ý giúp cải thiện chất lượng biểu diễn cho user, item; các phương pháp data augmentation đang được khảo sát và ứng dụng.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L10_Deep_learning_hoc_tuong_phan.pdf",
+    "page": 26
+   }
+  ],
+  "confidence": "high"
+ }
+]

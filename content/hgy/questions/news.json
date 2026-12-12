@@ -1,0 +1,444 @@
+[
+ {
+  "id": "hgy-news-01",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong mô hình gợi ý tin tức, với một tin được click có điểm $\\hat y^+ = 2.0$ và K = 3 tin không được click có điểm 1.0; 0.0; 0.0, xác suất $p_i = \\dfrac{\\exp(\\hat y^+)}{\\exp(\\hat y^+) + \\sum_{j=1}^{K}\\exp(\\hat y_j^-)}$ xấp xỉ bằng?",
+  "options": [
+   "0.88",
+   "0.67",
+   "0.22",
+   "0.61"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$p = e^2/(e^2 + e^1 + e^0 + e^0) = 7.389/(7.389 + 2.718 + 1 + 1) \\approx 0.61$. Loss là $-\\sum_{i\\in S}\\log p_i$ (slide L9 tr. 25). 0.88 là $\\sigma(2)$; 0.67 là tỉ lệ điểm thô 2/3.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-news-02",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Tập huấn luyện MIND small có 5 843 444 mẫu hiển thị, trong đó 236 344 mẫu dương (tin được click). Tỉ lệ mẫu dương xấp xỉ bằng?",
+  "options": [
+   "0.040",
+   "0.96",
+   "0.25",
+   "0.042"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "236 344 / 5 843 444 ≈ 0.040 (khoảng 4%); số mẫu âm là 5 607 100 (slide L9 tr. 10). Dữ liệu mất cân bằng mạnh, nên mỗi mẫu dương được ghép với K mẫu âm (negative sampling, tr. 15). 0.042 là 236 344/5 607 100 (chia cho số mẫu âm).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-news-03",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trong bài toán gợi ý tin tức bằng học sâu, một item (bản tin) gồm những thông tin nào?",
+  "options": [
+   "Rating 1-5 sao của người đọc",
+   "Giá và thuộc tính kỹ thuật",
+   "Chỉ mã định danh của bản tin",
+   "Tiêu đề, snippet/nội dung, chuyên mục và các chuyên mục con"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L9 tr. 5: items là các bản tin gồm title, snippet/content, category, sub-categories; users là người đọc, mỗi người có danh sách các bản tin đã đọc; mục tiêu là gợi ý bản tin phù hợp.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-news-04",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong file behaviors.tsv của bộ MIND, trường Impressions chứa gì?",
+  "options": [
+   "Danh sách ID tin người dùng đã click trước đó, sắp theo thời gian",
+   "Vector nhúng các thực thể Wikidata",
+   "Danh sách tin được hiển thị trong lần hiển thị đó kèm nhãn click (1 là click, 0 là không), đã được xáo trộn",
+   "Tiêu đề và tóm tắt của tin"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L9 tr. 7: History là lịch sử click (ID tin đã nhấp) trước lần hiển thị, sắp theo thời gian; Impressions là danh sách tin hiển thị và hành vi nhấp (1-click, 0-no click), đã xáo trộn. Embedding thực thể nằm trong entity_embedding.vec (tr. 6).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-news-05",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Kiến trúc tổng quan của mô hình gợi ý tin tức dựa trên học sâu gồm những thành phần nào?",
+  "options": [
+   "Retriever, ranker, re-ranker",
+   "Embedding, GCN, pooling",
+   "Encoder, decoder, discriminator",
+   "News encoder, user encoder, click predictor"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L9 tr. 16 và tr. 46: mô hình gồm 3 thành phần: news encoder, user encoder, click predictor.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 15
+   },
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-news-06",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong mô hình gợi ý đa góc nhìn (Wu et al. 2019a), vì sao tin «Olympic Toán» đóng góp nhiều hơn tin «thời tiết» khi suy ra sở thích người dùng?",
+  "options": [
+   "Vì tin «Olympic Toán» có tiêu đề dài hơn",
+   "Tin ít người khác cùng xem cho thấy rõ sở thích riêng của người dùng hơn tin phổ biến",
+   "Vì tin «thời tiết» không có chuyên mục",
+   "Vì mô hình bỏ qua mọi tin phổ biến"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L9 tr. 19: mức độ phổ biến của các bài user đọc giúp tìm ra sở thích: tin «thời tiết» nhiều người xem nên đóng góp ít; tin «Olympic Toán» ít người xem nên đóng góp nhiều hơn.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-news-07",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong news encoder của mô hình đa góc nhìn, title encoder gồm những bước nào?",
+  "options": [
+   "GRU hai chiều và max pooling",
+   "Multi-head self-attention rồi GCN",
+   "Word embedding, mạng CNN, attention mức từ",
+   "Category embedding và tầng dense"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L9 tr. 21-22: title encoder và body encoder gồm word embedding, CNN, attention; categories encoder gồm categories embedding và dense. Sau đó dùng attention cho biểu diễn của title, categories, body để được biểu diễn item.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 21
+   },
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 22
+   },
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-news-08",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong mô hình gợi ý đa góc nhìn, khả năng user click vào tin $c$ được dự đoán thế nào?",
+  "options": [
+   "Tích vô hướng $\\hat y = \\mathbf{u}^T \\mathbf{r}_c$ giữa biểu diễn user và biểu diễn tin",
+   "Khoảng cách Euclid giữa hai vector",
+   "Hàm sigmoid của tổng các phần tử của $\\mathbf{r}_c$",
+   "Số từ trùng nhau giữa tiêu đề tin và lịch sử đọc"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L9 tr. 25: $\\hat y = \\mathbf{u}^T\\mathbf{r}_c$; loss xây dựng bằng cách lấy mỗi tin được đọc cùng K tin chưa được đọc ngẫu nhiên (K + 1 tin), $\\mathcal L = -\\sum_{i\\in S}\\log p_i$.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-news-09",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Điểm đặc trưng của NPA (Neural News Recommendation with Personalized Attention) là gì?",
+  "options": [
+   "Attention cá nhân hóa: embedding userID thành vector, qua lớp fully connected để làm query cho attention trên các từ và các tin",
+   "Dùng multi-head self-attention giữa các từ, không phụ thuộc người dùng",
+   "Dùng đồ thị tri thức Wikidata để biểu diễn tin",
+   "Dùng GRU mô hình hóa sở thích ngắn hạn"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L9 tr. 27-31: các từ khác nhau được những người dùng khác nhau chú ý với mức độ khác nhau ⇒ personalized attention: embed userID thành $e_u$, qua fully connected để có vector query, tính trọng số attention cho từng từ (news encoder) và từng tin (user encoder).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 27
+   },
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 29
+   },
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 30
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-news-10",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong NRMS, news encoder biểu diễn một tiêu đề như thế nào?",
+  "options": [
+   "GRU trên chuỗi từ rồi lấy trạng thái cuối",
+   "Word embedding, rồi multi-head self-attention giữa các từ, rồi additive attention để tổng hợp thành vector $\\mathbf r$",
+   "CNN trên từ rồi max pooling",
+   "Chỉ lấy trung bình các word embedding"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L9 tr. 34 và 36: sự tương tác giữa các từ quan trọng để hiểu tin ⇒ dùng multi-head self-attention ($\\alpha_{i,j}^k$, $h_{i,k}^w$), sau đó attention với $q_w$ để có $\\mathbf r = \\sum \\alpha_i^w h_i^w$.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 34
+   },
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 36
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-news-11",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong NRMS, user encoder xây dựng biểu diễn người dùng thế nào?",
+  "options": [
+   "Đếm số tin theo chuyên mục",
+   "Lấy embedding userID làm biểu diễn duy nhất",
+   "Multi-head self-attention trên biểu diễn các tin đã duyệt, rồi additive attention để được vector $\\mathbf u$",
+   "Dùng LSTM trên các rating"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L9 tr. 34 và 37: các tin được cùng người dùng duyệt có liên quan và có tầm quan trọng khác nhau ⇒ self-attention giữa các tin ($\\beta_{i,j}^k$), rồi attention với $q_n$: $\\mathbf u = \\sum_i \\alpha_i^n h_i^n$.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 37
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-news-12",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong LSTUR, news encoder sử dụng những thông tin nào?",
+  "options": [
+   "Tiêu đề (word embedding, CNN, attention) cùng topic và subtopic được embedding, rồi nối các vector lại",
+   "Chỉ tiêu đề qua self-attention",
+   "Chỉ nội dung bài báo qua GRU",
+   "Chỉ các thực thể Wikidata"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L9 tr. 42-43: title encoder: embedding (word2vec…), CNN trích ngữ cảnh, attention với v, $v_b$ học được, tổng có trọng số các $c_i$; topic encoder: embedding topic và subtopic học khi huấn luyện; nối các vector thành biểu diễn tin.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 40
+   },
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 42
+   },
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 43
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-news-13",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "LSTUR biểu diễn sở thích dài hạn và ngắn hạn của người dùng bằng gì?",
+  "options": [
+   "Dài hạn bằng CNN; ngắn hạn bằng self-attention",
+   "Dài hạn bằng GRU; ngắn hạn bằng user embedding",
+   "Dài hạn bằng user embedding; ngắn hạn bằng mạng GRU chạy trên các tin đã click gần đây",
+   "Cả hai đều bằng một vector one-hot"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L9 tr. 40 và 44: user có sở thích dài hạn và ngắn hạn, cần khai thác cả hai; user encoder dùng GRU (short-term) và user embedding (long-term).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 40
+   },
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 44
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-news-14",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Hai biến thể LSTUR-ini và LSTUR-con khác nhau thế nào?",
+  "options": [
+   "Hai biến thể chỉ khác nhau ở hàm loss",
+   "LSTUR-ini nối hai biểu diễn; LSTUR-con khởi tạo GRU bằng user embedding",
+   "LSTUR-ini không dùng GRU; LSTUR-con không dùng user embedding",
+   "LSTUR-ini dùng biểu diễn dài hạn để khởi tạo trạng thái ẩn của GRU; LSTUR-con nối biểu diễn ngắn hạn và dài hạn"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L9 tr. 44 (hình): (a) LSTUR-ini: user embedding $u_l$ làm trạng thái đầu của GRU, đầu ra GRU là $\\mathbf u$; (b) LSTUR-con: $u_s$ từ GRU nối ($\\oplus$) với $u_l$. Điểm là tích vô hướng với biểu diễn tin ứng viên.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 44
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-news-15",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Ở bước tiền xử lý dữ liệu behaviors cho gợi ý tin tức, negative sampling được thực hiện thế nào?",
+  "options": [
+   "Bỏ toàn bộ mẫu âm",
+   "Coi mọi tin chưa hiển thị là mẫu dương",
+   "Nhân bản mẫu dương cho bằng số mẫu âm",
+   "Với mỗi mẫu dương, chia các mẫu âm thành các tập gồm K mẫu"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L9 tr. 15: chuyển UserID thành số thứ tự; negative sampling: với mỗi mẫu dương xác định, chia các mẫu âm thành các tập gồm K mẫu (khớp với loss K + 1 tin ở tr. 25).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 15
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-news-16",
+  "type": "mcq",
+  "topic": "news",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Theo kết luận của slide L9, những mạng nào được dùng để mã hóa đặc trưng dạng chuỗi trong news encoder hoặc user encoder?",
+  "options": [
+   "Chỉ Naïve Bayes và cây quyết định",
+   "Chỉ GCN trên đồ thị user-item",
+   "Chỉ mạng fully connected",
+   "CNN, RNN, BERT, self-attention"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L9 tr. 46: các mạng sâu CNN, RNN, BERT, self-attention mã hóa đặc trưng dạng chuỗi trong tin tức (news encoder) hoặc chuỗi tương tác (user encoder); hướng này còn phát triển mạnh theo các mô hình ngôn ngữ lớn.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L9_Deep_learning_goi_y_tin_tuc.pdf",
+    "page": 46
+   }
+  ],
+  "confidence": "high"
+ }
+]

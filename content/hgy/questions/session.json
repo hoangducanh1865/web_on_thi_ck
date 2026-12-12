@@ -1,0 +1,553 @@
+[
+ {
+  "id": "hgy-session-01",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Cho 5 giao dịch:\n\n| TID | Items |\n|---|---|\n| 1 | Bread, Milk |\n| 2 | Bread, Diaper, Beer, Eggs |\n| 3 | Milk, Diaper, Beer, Coke |\n| 4 | Bread, Milk, Diaper, Beer |\n| 5 | Bread, Milk, Diaper, Coke |\n\nĐộ hỗ trợ (support) của tập mục {Bread, Diaper} bằng bao nhiêu?",
+  "options": [
+   "0.6",
+   "0.8",
+   "0.4",
+   "0.75"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "{Bread, Diaper} có trong giao dịch 2, 4, 5 ⇒ support count = 3, s = 3/5 = 0.6. Slide L6 tr. 10: độ hỗ trợ là tỷ lệ giao dịch chứa tập mục.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-session-02",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Xét 5 giỏ hàng $T_1=\\{\\text{Bread, Milk}\\}$; $T_2=\\{\\text{Bread, Diaper, Beer, Eggs}\\}$; $T_3=\\{\\text{Milk, Diaper, Beer, Coke}\\}$; $T_4=\\{\\text{Bread, Milk, Diaper, Beer}\\}$; $T_5=\\{\\text{Bread, Milk, Diaper, Coke}\\}$. Luật kết hợp $\\{\\text{Diaper}\\} \\to \\{\\text{Beer}\\}$ có độ tin cậy (confidence) là bao nhiêu?",
+  "options": [
+   "0.5",
+   "0.75",
+   "0.6",
+   "1.0"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Diaper xuất hiện trong 4 giao dịch (2, 3, 4, 5); cả Diaper và Beer trong 3 giao dịch (2, 3, 4) ⇒ c = 3/4 = 0.75. Slide L6 tr. 11: độ tin cậy là tỷ lệ giao dịch chứa cả X và Y trên các giao dịch chứa X. 0.6 là độ hỗ trợ của luật (3/5); 1.0 là độ tin cậy của Beer → Diaper.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-session-03",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Dữ liệu giỏ hàng gồm $T_1=\\{\\text{Bread, Milk}\\}$; $T_2=\\{\\text{Bread, Diaper, Beer, Eggs}\\}$; $T_3=\\{\\text{Milk, Diaper, Beer, Coke}\\}$; $T_4=\\{\\text{Bread, Milk, Diaper, Beer}\\}$; $T_5=\\{\\text{Bread, Milk, Diaper, Coke}\\}$. Tính confidence của luật $\\{\\text{Bread, Milk}\\} \\to \\{\\text{Diaper}\\}$.",
+  "options": [
+   "0.67",
+   "0.50",
+   "0.40",
+   "0.75"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "{Bread, Milk} có trong giao dịch 1, 4, 5 (3 lần); {Bread, Milk, Diaper} có trong 4, 5 (2 lần) ⇒ c = 2/3 ≈ 0.67. Slide tr. 10 cũng ghi σ({Milk, Bread, Diaper}) = 2. 0.40 là độ hỗ trợ 2/5 của luật.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-session-04",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Từ một tập mục thường xuyên L có 5 mục, cần xét bao nhiêu luật kết hợp dạng $f \\to L \\setminus f$ (bỏ qua $L \\to \\emptyset$ và $\\emptyset \\to L$)?",
+  "options": [
+   "32",
+   "31",
+   "25",
+   "30"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L6 tr. 22: nếu |L| = k thì phải xét $2^k - 2$ luật; với k = 5: 32 − 2 = 30. Ví dụ slide với {A, B, C, D}: 14 luật.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-session-05",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Chạy Apriori với minsup = 3 (support count) trên 5 giỏ hàng $T_1=\\{\\text{Bread, Milk}\\}$; $T_2=\\{\\text{Bread, Diaper, Beer, Eggs}\\}$; $T_3=\\{\\text{Milk, Diaper, Beer, Coke}\\}$; $T_4=\\{\\text{Bread, Milk, Diaper, Beer}\\}$; $T_5=\\{\\text{Bread, Milk, Diaper, Coke}\\}$. Có bao nhiêu tập mục thường xuyên mức 2 (2-itemset)?",
+  "options": [
+   "3",
+   "4",
+   "2",
+   "6"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Mức 1 thường xuyên: Bread 4, Milk 4, Beer 3, Diaper 4 (Coke 2, Eggs 1 bị loại nên không xét tập chứa chúng). Mức 2: {Bread, Milk} 3, {Bread, Beer} 2, {Bread, Diaper} 3, {Milk, Beer} 2, {Milk, Diaper} 3, {Beer, Diaper} 3 ⇒ 4 tập thường xuyên (slide tr. 20).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 20
+   },
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high",
+  "notes": "Slide tr. 20 ghi count 3 cho {Bread, Milk, Diaper}, nhưng theo bảng giao dịch (và chính slide tr. 10) count là 2. Câu này chỉ hỏi mức 2 nên không bị ảnh hưởng.",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-session-06",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Độ tương đồng item-to-item dựa trên xác suất có điều kiện có hiệu chỉnh: $Sim(u, v) = \\dfrac{freq(uv)}{freq(u)^{\\alpha}\\, freq(v)}$. Biết freq(uv) = 30, freq(u) = 400, freq(v) = 120 và α = 0.5. Sim(u, v) bằng?",
+  "options": [
+   "0.25",
+   "0.0125",
+   "0.000625",
+   "0.075"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$Sim = 30 / (400^{0.5} \\cdot 120) = 30 / (20 \\cdot 120) = 0.0125$. 0.25 là $P(u|v) = freq(uv)/freq(v)$ chưa phạt độ phổ biến; 0.000625 là dùng α = 1. Slide tr. 8: α là hệ số điều chỉnh để phạt mức độ phổ biến của item u.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high",
+  "verify": "scripts/verify/hgy.py"
+ },
+ {
+  "id": "hgy-session-07",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Khi nào nên dùng gợi ý dựa trên phiên (session-based)?",
+  "options": [
+   "Khi khó định danh người dùng, chỉ có tương tác trong một phiên, hoặc khi hệ thống ưu tiên sở thích ngắn hạn",
+   "Khi người dùng muốn nêu rõ yêu cầu bằng ràng buộc",
+   "Khi chỉ có mô tả nội dung item mà không có tương tác",
+   "Khi đã có ma trận rating dày đặc của mọi người dùng"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L6 tr. 6 và tr. 43: gợi ý dựa trên phiên dùng khi hệ thống khó định danh user, chỉ có thông tin tương tác trong phiên, và khi quan tâm đến sở thích ngắn hạn.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-session-08",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Slide nêu ba cách tiếp cận phổ biến cho gợi ý dựa trên phiên. Đó là những cách nào?",
+  "options": [
+   "Trọng số, chuyển dịch, thác nước",
+   "Pearson user-based, phân tích ma trận, Naïve Bayes",
+   "Truy vấn liên kết, nới lỏng ràng buộc, MAUT",
+   "Độ tương đồng item-to-item, tập mục thường xuyên (luật kết hợp), mạng nơ-ron hồi quy (RNN)"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L6 tr. 6 và tr. 43: tính độ tương đồng item-to-item; dựa trên tập mục thường xuyên (association rules); dựa trên dự đoán item tiếp theo trong chuỗi bằng RNN.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-session-09",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong tiếp cận item-to-item cho gợi ý phiên, các item ứng viên được xếp hạng thế nào?",
+  "options": [
+   "Theo số lần item ứng viên được mua trên toàn hệ thống",
+   "Theo rating trung bình của item ứng viên",
+   "Theo tổng độ tương đồng giữa item ứng viên và các item người dùng đã tương tác trong phiên",
+   "Theo thứ tự thời gian item được thêm vào hệ thống"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L6 tr. 7: với mỗi item đã tương tác lấy top K items tương đồng; tập ứng viên là hợp các tập con, loại bỏ trùng lặp; xếp hạng bằng tổng độ tương đồng với các items trong phiên, lấy top cao nhất.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-session-10",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao quá trình phát hiện luật kết hợp có thể tách riêng yêu cầu về độ hỗ trợ và độ tin cậy?",
+  "options": [
+   "Các luật sinh ra từ cùng một tập mục có cùng độ hỗ trợ nhưng có thể khác độ tin cậy",
+   "Độ hỗ trợ không phụ thuộc vào tập mục",
+   "Các luật từ cùng một tập mục luôn có cùng độ tin cậy",
+   "Độ tin cậy luôn bằng độ hỗ trợ"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L6 tr. 13-14: các luật là phân tách của cùng tập mục (ví dụ {Milk, Diaper, Beer}) có cùng s = 0.4 nhưng c khác nhau (0.67, 1.0, 0.5…). Do đó quy trình gồm 2 bước: sinh tập mục thường xuyên (support ≥ minsup), rồi sinh luật có confidence ≥ minconf.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-session-11",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Với d mục khác nhau, phương pháp vét cạn phải xét bao nhiêu tập mục có thể?",
+  "options": [
+   "$2d$",
+   "$2^d$",
+   "$d^2$",
+   "$d!$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L6 tr. 15: lattice tập mục với d mục có $2^d$ tập mục có thể; độ phức tạp vét cạn ~ O(N·M·w) với M = $2^d$ (tr. 16), quá lớn trong thực tế.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 15
+   },
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-session-12",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Nguyên tắc Apriori dùng để cắt tỉa tập mục cần xét là gì?",
+  "options": [
+   "Nếu một tập mục không thường xuyên thì mọi tập con của nó cũng không thường xuyên",
+   "Độ hỗ trợ của một tập mục luôn lớn hơn độ hỗ trợ của các tập con",
+   "Nếu một tập mục thường xuyên thì mọi tập cha của nó cũng thường xuyên",
+   "Nếu một tập mục không thường xuyên thì mọi tập cha của nó cũng không thường xuyên"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L6 tr. 18: nếu một tập mục là thường xuyên thì mọi tập con của nó thường xuyên; nếu không thường xuyên thì mọi tập cha không thường xuyên. Dựa trên tính anti-monotone của độ hỗ trợ: $X \\subseteq Y \\Rightarrow s(X) \\ge s(Y)$.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-session-13",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong ví dụ của slide với 6 mục và minsup = 3, nếu xét tất cả tập mục mức 1, 2, 3 thì có $C_6^1 + C_6^2 + C_6^3 = 41$ ứng viên. Với cơ chế loại bỏ dựa trên độ hỗ trợ thì còn bao nhiêu?",
+  "options": [
+   "41",
+   "13",
+   "7",
+   "20"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L6 tr. 20: 6 + 6 + 1 = 13 ứng viên: 6 tập mức 1, 6 tập mức 2 (bỏ các tập chứa Coke hoặc Eggs vì không thường xuyên), 1 tập mức 3.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-session-14",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Với tập mục thường xuyên L = {A, B, C, D}, quan hệ nào giữa độ tin cậy luôn đúng?",
+  "options": [
+   "c(A → BCD) ≥ c(AB → CD) ≥ c(ABC → D)",
+   "c(ABC → D) = c(AB → CD) = c(A → BCD)",
+   "Không có quan hệ nào vì độ tin cậy không có tính anti-monotone",
+   "c(ABC → D) ≥ c(AB → CD) ≥ c(A → BCD)"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L6 tr. 23: xét tổng quát độ tin cậy không anti-monotone (c(ABC → D) có thể lớn hơn hoặc nhỏ hơn c(AB → D)), nhưng với các luật từ cùng một tập mục, độ tin cậy anti-monotone theo số mục ở vế phải: chuyển mục sang vế phải làm mẫu số lớn lên.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-session-15",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong bước sinh luật của Apriori, kết hợp hai luật CD → AB và BD → AC sẽ sinh ra luật ứng viên nào?",
+  "options": [
+   "CD → ABC",
+   "BCD → A",
+   "ABCD → ∅",
+   "D → ABC"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L6 tr. 25: luật ứng viên được sinh bằng cách kết hợp 2 luật có cùng tiền tố ở phần kết luận; (CD → AB, BD → AC) sinh D → ABC. Loại D → ABC nếu một luật con của nó (AD → BC, BCD → A…) có độ tin cậy < minconf.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-session-16",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong mạng RNN dùng cho gợi ý phiên, trạng thái ẩn và đầu ra tại bước t được tính thế nào?",
+  "options": [
+   "$h_t = W h_{t-1} \\odot U x_t$ và $o_t = h_t$",
+   "$h_t = F(W h_{t-1} + U x_t)$ và $o_t = G(V h_t)$",
+   "$h_t = F(U x_t)$ và $o_t = G(V x_t)$",
+   "$h_t = F(W h_{t+1} + U x_t)$ và $o_t = G(V h_{t-1})$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L6 tr. 27: $x_t$ là item thứ t, $o_t$ là item dự đoán tiếp theo; $h_t = F(W h_{t-1} + U x_t)$, $o_t = G(V h_t)$.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-session-17",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hàm loss tại bước t của RNN gợi ý phiên trong slide được xây dựng dựa trên gì?",
+  "options": [
+   "Khoảng cách Euclid giữa hai phiên",
+   "BPR: $L_t = -\\frac{1}{N_s}\\sum_{j=1}^{N_s} \\log(\\text{sigmoid}(o_{t,i} - o_{t,j}))$ với i là item tương tác tiếp theo và j là các mẫu âm",
+   "Độ tin cậy của luật kết hợp",
+   "Sai số bình phương giữa rating dự đoán và rating thật"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slide L6 tr. 28: loss tại t dựa trên BPR với $N_s$ negative samples. RNN gặp vấn đề vanishing hoặc exploding gradient với chuỗi dài; LSTM và GRU giúp giảm ảnh hưởng này.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 28
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-session-18",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong LSTM, cổng quên (forget gate) làm gì?",
+  "options": [
+   "Quyết định lấy bao nhiêu thông tin mới $\\tilde C_t$ từ $x_t$",
+   "Trích xuất thông tin từ memory cell để tạo $h_t$",
+   "Sinh $f_t \\in [0, 1]$ quyết định giữ lại bao nhiêu thông tin trong memory cell từ bước trước, qua phép $f_t * C_{t-1}$",
+   "Đặt lại toàn bộ memory cell về 0 ở mỗi bước"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Slide L6 tr. 29-32: LSTM có 3 cổng; forget gate «quên» thông tin $C_{t-1}$ nhiều hay ít, $f_t \\in [0,1]$, thông tin đi qua là $f_t * C_{t-1}$. Input gate lưu $i_t * \\tilde C_t$; output gate trích xuất $h_t$.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 29
+   },
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 31
+   },
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 32
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-session-19",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Phát biểu nào về memory cell C và trạng thái h của LSTM là đúng?",
+  "options": [
+   "C và h là hai vector cùng kích thước (LSTM cell size) và đều cần trạng thái khởi đầu $C^{(0)}$, $h^{(0)}$",
+   "C có kích thước gấp đôi h",
+   "Chỉ h cần trạng thái khởi đầu, C luôn bắt đầu từ $x_1$",
+   "C chỉ lưu thông tin của bước hiện tại, không tích lũy qua các bước"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Slide L6 tr. 39-41: memory cell chứa thông tin nội bộ $C_t$ tích lũy qua các timestep; output gate đưa ra $h_t$; C và h cùng kích thước (lstm size); cần trạng thái khởi đầu h(0) và C(0).",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 40
+   },
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 41
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "hgy-session-20",
+  "type": "mcq",
+  "topic": "session",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Slide nêu hai mô hình mở rộng nào cho gợi ý tuần tự dựa trên phiên?",
+  "options": [
+   "NeuMF và LightGCN",
+   "NPA và NRMS",
+   "SimCLR và SimCSE",
+   "SASRec và BERT4Rec"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Slide L6 tr. 42: «Một số mở rộng: SaSRec và Bert4rec». NeuMF, LightGCN thuộc L3; NPA, NRMS thuộc L9; SimCLR, SimCSE thuộc L10.",
+  "refs": [
+   {
+    "file": "materials/hgy/slides/L6_Goi_y_dua_tren_phien.pdf",
+    "page": 42
+   }
+  ],
+  "confidence": "high"
+ }
+]
