@@ -127,6 +127,27 @@ def check_shared(q, topics, manifest):
             fail(where, f"file missing from materials: {ref['file']}")
 
 
+def check_docs(subject, topics, manifest, assets):
+    for doc in subject.get("docs", []):
+        where = f"{subject['id']} doc {doc.get('file')}"
+        for key in ("file", "title", "sections"):
+            if key not in doc:
+                fail(where, f"missing {key}")
+        entry = manifest.get(doc.get("file"))
+        if entry is None:
+            fail(where, "not in materials.manifest.json")
+            continue
+        if doc["file"] not in assets:
+            fail(where, "no public URL in assets.json")
+        for section in doc.get("sections", []):
+            if not section.get("label"):
+                fail(where, "section without label")
+            if not 1 <= section.get("page", 0) <= entry["pages"]:
+                fail(where, f"page {section.get('page')} outside the file")
+            if "topic" in section and section["topic"] not in topics:
+                fail(where, f"unknown topic {section['topic']}")
+
+
 def check_choice(q):
     options, answer = q.get("options", []), q.get("answer", [])
     if len(options) < 2 or len(set(options)) != len(options):
@@ -256,6 +277,7 @@ def check_coverage():
 
 def main():
     manifest = load_json(CONTENT / "materials.manifest.json")
+    assets = load_json(CONTENT / "assets.json")
     cases = load_cases()
     seen_cases = set()
     all_questions = []
@@ -264,6 +286,7 @@ def main():
         subject_dir = CONTENT / subject_id
         subject = load_json(subject_dir / "subject.json")
         topics = {t["id"] for t in subject["topics"]}
+        check_docs(subject, topics, manifest, assets)
         by_id = {}
         for path in sorted((subject_dir / "questions").glob("*.json")):
             for q in load_json(path):

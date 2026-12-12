@@ -63,6 +63,51 @@ function Exams({ meta, history, subject }) {
   );
 }
 
+// Outlines to read and learn by heart. A section with a topic also offers its questions.
+function Docs({ meta, subject }) {
+  const byTopic = useMemo(() => {
+    const map = new Map();
+    for (const [id, topic] of meta.index) map.set(topic, [...(map.get(topic) ?? []), id]);
+    return map;
+  }, [meta]);
+  return meta.docs.map((doc) => (
+    <section key={doc.url} class="doc">
+      <div class="doc-head">
+        <span class="grow">
+          <strong>{doc.title}</strong>
+          <span class="muted small">
+            {doc.pages} trang{doc.note && ` · ${doc.note}`}
+          </span>
+        </span>
+        <a class="button" href={doc.url} target="_blank" rel="noopener">
+          Mở đề cương
+        </a>
+      </div>
+      <ol class="toc">
+        {doc.sections.map((section) => {
+          const ids = section.topic && byTopic.get(section.topic);
+          return (
+            <li key={section.url}>
+              <a class="grow" href={section.url} target="_blank" rel="noopener">
+                {section.label} <span class="muted small">· tr. {section.page}</span>
+              </a>
+              {ids && (
+                <button
+                  type="button"
+                  class="chip"
+                  onClick={() => start({ subject, title: section.label, mode: 'practice', ids, shuffled: true })}
+                >
+                  Luyện {ids.length}
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  ));
+}
+
 function Filter({ meta, subject }) {
   const [topics, setTopics] = useState(() => new Set());
   const [levels, setLevels] = useState(() => new Set());
@@ -129,6 +174,14 @@ export function Subject({ subject }) {
             Tiếp tục
           </button>
         </section>
+      )}
+
+      {meta.docs?.length > 0 && (
+        <>
+          <h2>Đề cương</h2>
+          <p class="muted small">Bấm vào một câu để mở đề cương đúng trang đó; nút Luyện mở trắc nghiệm của câu.</p>
+          <Docs meta={meta} subject={subject} />
+        </>
       )}
 
       <h2>Đề thi</h2>

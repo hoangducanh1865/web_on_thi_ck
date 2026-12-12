@@ -1,8 +1,10 @@
 const cache = new Map();
+// Set by vite.config.js from a hash of public/data; absent when modules run under node.
+const VERSION = typeof __DATA_VERSION__ === 'undefined' ? '' : `?v=${__DATA_VERSION__}`;
 
 export function getJSON(url) {
   if (!cache.has(url)) {
-    const pending = fetch(url)
+    const pending = fetch(url + VERSION)
       .then((res) => {
         if (!res.ok) throw new Error(`${url}: ${res.status}`);
         return res.json();

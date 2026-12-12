@@ -2,7 +2,93 @@
   "id": "ktct",
   "name": "Kinh tế chính trị Mác - Lênin",
   "code": "SSH1121",
-  "description": "Phần bài tập tính toán (3 điểm): bốn dạng bài của tài liệu CLB HTHT 2025.2, kèm câu nhận biết dạng và công thức. Chưa có phần lý thuyết.",
+  "description": "Lý thuyết: đề cương 13 câu hỏi ôn tập để đọc và học thuộc. Bài tập tính toán (3 điểm): bốn dạng bài của tài liệu CLB HTHT 2025.2, có trắc nghiệm kèm câu nhận biết dạng và công thức.",
+  "docs": [
+    {
+      "file": "materials/ktct/KTCT_De_cuong_20252.pdf",
+      "title": "Câu hỏi ôn tập lý thuyết (CLB HTHT 2025.2)",
+      "sections": [
+        {
+          "label": "Câu 1. Nền sản xuất hàng hóa",
+          "page": 1
+        },
+        {
+          "label": "Câu 2. Hai thuộc tính của hàng hóa và các nhân tố ảnh hưởng đến lượng giá trị",
+          "page": 2
+        },
+        {
+          "label": "Câu 3. Nguồn gốc, bản chất và chức năng của tiền",
+          "page": 4
+        },
+        {
+          "label": "Câu 4. Vì sao tiền là hàng hóa đặc biệt",
+          "page": 6
+        },
+        {
+          "label": "Câu 5. Quy luật giá trị",
+          "page": 7
+        },
+        {
+          "label": "Câu 6. Cơ chế thị trường và vai trò của các chủ thể",
+          "page": 8
+        },
+        {
+          "label": "Câu 14. Tập trung sản xuất và các tổ chức độc quyền",
+          "page": 9
+        },
+        {
+          "label": "Câu 15. Xuất khẩu tư bản",
+          "page": 10
+        },
+        {
+          "label": "Câu 16. Chủ nghĩa tư bản độc quyền nhà nước",
+          "page": 12
+        },
+        {
+          "label": "Câu 17. Đặc trưng của kinh tế thị trường định hướng XHCN ở Việt Nam",
+          "page": 13
+        },
+        {
+          "label": "Câu 18. Thể chế kinh tế thị trường định hướng XHCN",
+          "page": 16
+        },
+        {
+          "label": "Câu 19. Quan hệ lợi ích kinh tế và vai trò của Nhà nước",
+          "page": 17
+        },
+        {
+          "label": "Câu 20. Cách mạng khoa học công nghệ hiện đại và nội dung công nghiệp hóa ở Việt Nam",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
+      "title": "Các dạng bài tập (CLB HTHT 2025.2)",
+      "sections": [
+        {
+          "label": "Dạng 1. Giá trị thặng dư tuyệt đối",
+          "page": 1,
+          "topic": "d1"
+        },
+        {
+          "label": "Dạng 2. Giá trị thặng dư tương đối",
+          "page": 4,
+          "topic": "d2"
+        },
+        {
+          "label": "Dạng 3. Tích lũy tư bản và thất nghiệp",
+          "page": 8,
+          "topic": "d3"
+        },
+        {
+          "label": "Dạng 4. Tích lũy kết hợp kéo dài ngày lao động",
+          "page": 12,
+          "topic": "d4"
+        }
+      ]
+    }
+  ],
   "topics": [
     {
       "id": "d1",

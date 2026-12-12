@@ -3,6 +3,89 @@
   "name": "Lịch sử Đảng Cộng sản Việt Nam",
   "code": "SSH1141",
   "description": "Trắc nghiệm bám 15 câu đề cương ôn tập, mỗi đề phủ đủ các câu.",
+  "docs": [
+    {
+      "file": "materials/lsd/De_cuong_Lich_su_Dang.pdf",
+      "title": "Đề cương ôn tập Lịch sử Đảng Cộng sản Việt Nam",
+      "sections": [
+        {
+          "label": "Câu 1. Phong trào yêu nước trước khi có Đảng",
+          "page": 3,
+          "topic": "c1"
+        },
+        {
+          "label": "Câu 2. Nguyễn Ái Quốc và việc thành lập Đảng",
+          "page": 5,
+          "topic": "c2"
+        },
+        {
+          "label": "Câu 3. Cương lĩnh chính trị đầu tiên (2-1930)",
+          "page": 7,
+          "topic": "c3"
+        },
+        {
+          "label": "Câu 4. Hội nghị Trung ương 8 (5-1941)",
+          "page": 9,
+          "topic": "c4"
+        },
+        {
+          "label": "Câu 5. Chỉ thị Kháng chiến kiến quốc (11-1945)",
+          "page": 11,
+          "topic": "c5"
+        },
+        {
+          "label": "Câu 6. Đường lối kháng chiến chống Pháp",
+          "page": 13,
+          "topic": "c6"
+        },
+        {
+          "label": "Câu 7. Chiến dịch Điện Biên Phủ",
+          "page": 16,
+          "topic": "c7"
+        },
+        {
+          "label": "Câu 8. Đại hội III và hai chiến lược cách mạng",
+          "page": 17,
+          "topic": "c8"
+        },
+        {
+          "label": "Câu 9. Kháng chiến chống Mỹ (1954-1975)",
+          "page": 18,
+          "topic": "c9"
+        },
+        {
+          "label": "Câu 10. Đại hội IV (12-1976)",
+          "page": 19,
+          "topic": "c10"
+        },
+        {
+          "label": "Câu 11. Đường lối Đổi mới, Đại hội VI",
+          "page": 20,
+          "topic": "c11"
+        },
+        {
+          "label": "Câu 12. Bốn nguy cơ (1-1994)",
+          "page": 21,
+          "topic": "c12"
+        },
+        {
+          "label": "Câu 13. Cương lĩnh bổ sung, phát triển 2011",
+          "page": 22,
+          "topic": "c13"
+        },
+        {
+          "label": "Câu 14. Mục tiêu và đột phá Đại hội XIII",
+          "page": 23,
+          "topic": "c14"
+        },
+        {
+          "label": "Câu 15. Thành tựu từ 1930 đến nay",
+          "page": 24,
+          "topic": "c15"
+        }
+      ]
+    }
+  ],
   "topics": [
     {
       "id": "c1",

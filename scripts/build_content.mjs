@@ -44,6 +44,19 @@ function refLink(ref, assets) {
   return { label: `${name}, trang ${ref.page}`, url: asset ? `${asset.url}#p=${ref.page}` : null };
 }
 
+// Outlines to read: each section opens the Drive viewer at its page.
+function compileDocs(docs = [], assets, manifest) {
+  return docs.map(({ file, sections, ...doc }) => {
+    const { url } = assets[file];
+    return {
+      ...doc,
+      url,
+      pages: manifest[file].pages,
+      sections: sections.map((s) => ({ ...s, url: `${url}#p=${s.page}` })),
+    };
+  });
+}
+
 function compile(q, assets) {
   const { stem, options, explanation, refs, notes, verify, ...rest } = q;
   return {
@@ -56,7 +69,7 @@ function compile(q, assets) {
   };
 }
 
-async function buildSubject(id, assets) {
+async function buildSubject(id, assets, manifest) {
   const dir = path.join(CONTENT, id);
   const subject = await readJson(path.join(dir, 'subject.json'));
   const questions = new Map();
@@ -88,6 +101,7 @@ async function buildSubject(id, assets) {
 
   await emit(`${id}/index.json`, {
     ...subject,
+    docs: compileDocs(subject.docs, assets, manifest),
     exams,
     topics,
     index: all.map((q) => [q.id, q.topic, q.difficulty, owner.get(q.id), q.type]),
@@ -105,9 +119,10 @@ async function buildSubject(id, assets) {
 async function main() {
   await rm(OUT, { recursive: true, force: true });
   const assets = await readJson(path.join(CONTENT, 'assets.json'));
+  const manifest = await readJson(path.join(CONTENT, 'materials.manifest.json'));
   const { subjects } = await readJson(path.join(CONTENT, 'registry.json'));
   const built = [];
-  for (const id of subjects) built.push(await buildSubject(id, assets));
+  for (const id of subjects) built.push(await buildSubject(id, assets, manifest));
   await emit('registry.json', { subjects: built });
   console.log(built.map((s) => `${s.id}: ${s.questionCount} questions`).join(', '));
 }
