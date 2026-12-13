@@ -71,7 +71,8 @@ export function topicIds(meta) {
 }
 
 // Outlines to read and learn by heart: each entry opens in the reader, or in the PDF when
-// it has no text version. A topic adds a button that practises that topic's questions.
+// it has no text version, or shows its note when no source covers it. A topic adds a
+// button that practises that topic's questions.
 function Outline({ meta, subject }) {
   const byTopic = useMemo(() => topicIds(meta), [meta]);
   return (
@@ -85,10 +86,15 @@ function Outline({ meta, subject }) {
                 <a class="grow" href={`#/s/${subject}/read/${entry.id}`}>
                   {entry.label}
                 </a>
-              ) : (
+              ) : entry.pdf ? (
                 <a class="grow" href={entry.pdf} target="_blank" rel="noopener">
                   {entry.label} <span class="muted small">· PDF tr. {entry.page}</span>
                 </a>
+              ) : (
+                <span class="grow missing">
+                  {entry.label}
+                  <span class="muted small"> · {entry.note}</span>
+                </span>
               )}
               {ids && (
                 <button

@@ -134,11 +134,18 @@ def check_outline(subject, subject_dir, topics, manifest, assets):
     ids = []
     for entry in subject.get("outline", []):
         ids.append(entry.get("id"))
-        files.append(entry.get("file"))
         if not entry.get("label"):
             fail(where, f"outline entry {entry.get('id')} without label")
         if "topic" in entry and entry["topic"] not in topics:
             fail(where, f"outline {entry['id']}: unknown topic {entry['topic']}")
+        if "file" not in entry:
+            # a question no source outline covers: listed with a note, nothing to read
+            if not entry.get("note") or "page" in entry:
+                fail(where, f"outline {entry['id']}: no file needs a note and no page")
+            if (subject_dir / "outline" / f"{entry['id']}.md").exists():
+                fail(where, f"outline {entry['id']}: has text but no source file")
+            continue
+        files.append(entry["file"])
         pages = manifest.get(entry.get("file"), {}).get("pages", 0)
         if not 1 <= entry.get("page", 0) <= pages:
             fail(where, f"outline {entry['id']}: page {entry.get('page')} outside {entry.get('file')}")

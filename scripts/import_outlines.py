@@ -419,17 +419,27 @@ def tthcm():
 
 
 # KTCT: rebuild paragraphs and lists from line positions in the PDF.
+# Câu 1-6 and 14-20 come from the CLB 2025.2 outline; câu 7-13, which it dropped,
+# from the CLB 2023.1 outline. Câu 21 is in no CLB outline.
 KTCT_PDF = MAT / "ktct/KTCT_De_cuong_20252.pdf"
+KTCT_PDF_OLD = MAT / "ktct/KTCT_De_cuong_20231.pdf"
+KTCT_OLD = range(7, 14)
+
+
+SUB = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+SUP = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 
 
 def pdf_lines(pdf):
+    """Text lines of a PDF with their position; each span is
+    (left, width, text, bold, italic, offset from the line's widest span)."""
     xml = subprocess.run(
         ["pdftohtml", "-xml", "-i", "-q", "-stdout", str(pdf)],
         capture_output=True,
         text=True,
         check=True,
     ).stdout
-    lines = []
+    pages = {}
     page = 0
     for m in re.finditer(
         r'<page number="(\d+)"|<text top="(\d+)" left="(\d+)" width="(\d+)" '
@@ -443,30 +453,85 @@ def pdf_lines(pdf):
         if top < 75 or top > 1190:  # running header and page number
             continue
         raw = m.group(6)
-        bold = "<b>" in raw
-        italic = "<i>" in raw
         text = html.unescape(re.sub(r"<[^>]+>", "", raw))
-        if lines and lines[-1]["page"] == page and abs(lines[-1]["top"] - top) <= 3:
-            lines[-1]["spans"].append((left, width, text, bold, italic))
-        else:
-            lines.append(
-                {"page": page, "top": top, "spans": [(left, width, text, bold, italic)]}
+        pages.setdefault(page, []).append(
+            (top, left, width, text, "<b>" in raw, "<i>" in raw)
+        )
+    lines = []
+    for page, spans in sorted(pages.items()):
+        rows = []
+        for span in sorted(spans):
+            row = next((r for r in rows if abs(r["top"] - span[0]) <= 3), None)
+            if row:
+                row["spans"].append(span)
+            else:
+                rows.append({"page": page, "top": span[0], "spans": [span]})
+        # Fraction parts, subscripts and primes sit a few pixels off their line:
+        # measure every row from its widest span and attach the small ones.
+        for row in rows:
+            row["ref"] = max(row["spans"], key=lambda sp: sp[2])[0]
+            row["small"] = all(len(sp[3].strip()) <= 2 for sp in row["spans"])
+        base = [r for r in rows if not r["small"]]
+        for row in rows:
+            if not row["small"]:
+                continue
+            near = min(base, key=lambda b: abs(b["ref"] - row["ref"]), default=None)
+            if near and abs(near["ref"] - row["ref"]) <= 13:
+                near["spans"].extend(row["spans"])
+            else:
+                base.append(row)
+        for row in sorted(base, key=lambda r: r["ref"]):
+            row["spans"] = sorted(
+                (left, width, text, bold, italic, top - row["ref"])
+                for top, left, width, text, bold, italic in row["spans"]
             )
-    for line in lines:
-        line["spans"].sort()
-        line["left"] = line["spans"][0][0]
-        line["right"] = max(l + w for l, w, *_ in line["spans"])
-        line["bold"] = all(b for *_, t, b, _ in line["spans"] if t.strip())
+            row["left"] = row["spans"][0][0]
+            row["right"] = max(sp[0] + sp[1] for sp in row["spans"])
+            row["bold"] = all(sp[3] for sp in row["spans"] if sp[2].strip())
+            lines.append(row)
     return lines
+
+
+def paren(term):
+    return f"({term})" if re.search(r"[ +−-]", term) else term
+
+
+def math_spans(spans):
+    """Write a numerator stacked over its denominator as "a/b" and small raised
+    or lowered digits as super- or subscripts."""
+    out = []
+    i = 0
+    while i < len(spans):
+        run = []
+        while i + len(run) < len(spans) and abs(spans[i + len(run)][5]) >= 10:
+            run.append(spans[i + len(run)])
+        num = "".join(sp[2].strip() for sp in run if sp[5] < 0)
+        den = "".join(sp[2].strip() for sp in run if sp[5] > 0)
+        if num and den:
+            left, *_, bold, italic, _ = run[0]
+            right = max(sp[0] + sp[1] for sp in run)
+            out.append(
+                (left, right - left, f"{paren(num)}/{paren(den)}", bold, italic, 0)
+            )
+            i += len(run)
+            continue
+        left, width, text, bold, italic, off = spans[i]
+        if text.strip().isdigit() and 4 <= abs(off) <= 9:
+            text = text.translate(SUB if off > 0 else SUP)
+        out.append((left, width, text, bold, italic, off))
+        i += 1
+    return out
 
 
 def spans_md(spans):
     out = ""
     prev_end = None
-    for left, width, text, bold, italic in spans:
+    for left, width, text, bold, italic, off in math_spans(spans):
         if (
             prev_end is not None
             and left - prev_end > 2
+            and not (abs(off) >= 4 and len(text.strip()) <= 2)
+            and text != "′"
             and not out.endswith(" ")
             and not text.startswith(" ")
         ):
@@ -510,17 +575,44 @@ KTCT_TABLES = [
 | Kết quả | Khởi đầu Công nghiệp hóa, hình thành chủ nghĩa tư bản, nhưng vẫn dựa trên các phương pháp quản trị thủ công | Hạ tầng phát triển, hình thành chủ nghĩa tư bản độc quyền, thúc đẩy thương mại quốc tế | Bùng nổ thông tin, toàn cầu hóa | Siêu hạ tầng kỹ thuật, kinh tế tri thức thay cho kinh tế công nghiệp |""",
     ),
 ]
+KTCT_TABLES_OLD = []
+# Câu 13 of the 2023.1 outline draws the bars of P̄ and M̄ as lines and its ∑ in a
+# math font, so these lines are typed from the rendered pages (None drops a line).
+KTCT_FIXES_OLD = {
+    (19, 890): None,  # the numerator row of the fraction below
+    (19, 902): "+ Công thức: P̄′ = ∑Pi / ∑Ki",
+    (19, 1050): "+ Công thức: P̄ = K.P̄′",
+    (20, 156): "– *Trong tổng thể xã hội:* ta vẫn có ∑P̄ = ∑M̄.",
+    (20, 299): "thực tế lại chính là lợi nhuận bình quân ( P̄)",
+    (20, 405): "giá cả sản xuất (K + P̄ )",
+    (20, 442): "– *Trong tổng thể xã hội:* ∑(K + P̄) = ∑(C + V + M)",
+    (20, 585): "nhiên thực tế giá cả xoay quanh mức giá cả sản xuất (K+ P̄)",
+}
+
 MARKER = re.compile(r"^(–|•|\+|\\\*)\s*")
 TEXT_COLUMN = {1: 129, 2: 168, 3: 200}  # where an item's wrapped lines start
 
 
 def ktct():
-    lines = pdf_lines(KTCT_PDF)
+    new = ktct_pdf(KTCT_PDF, KTCT_TABLES)
+    old = ktct_pdf(KTCT_PDF_OLD, KTCT_TABLES_OLD, KTCT_FIXES_OLD)
+    merged = {k: v for k, v in new.items() if int(k[1:]) not in KTCT_OLD}
+    merged |= {f"q{n}": old[f"q{n}"] for n in KTCT_OLD}
+    return dict(sorted(merged.items(), key=lambda kv: int(kv[0][1:])))
+
+
+def ktct_pdf(pdf, tables, fixes=None):
+    fixes = fixes or {}
+    lines = [
+        line
+        for line in pdf_lines(pdf)
+        if fixes.get((line["page"], line["top"]), "") is not None
+    ]
     sections = {}
     blocks = None
     title = None
     for k, line in enumerate(lines):
-        text = spans_md(line["spans"])
+        text = fixes.get((line["page"], line["top"])) or spans_md(line["spans"])
         plain = re.sub(r"[*\\]", "", text).strip()
         m = re.fullmatch(r"Câu (\d+)", plain)
         if m and line["bold"]:
@@ -535,7 +627,7 @@ def ktct():
         table = next(
             (
                 md
-                for (page, top0, top1), md in KTCT_TABLES
+                for (page, top0, top1), md in tables
                 if line["page"] == page and top0 <= line["top"] <= top1
             ),
             None,
@@ -548,6 +640,8 @@ def ktct():
         gap = line["top"] - prev["top"] if prev["page"] == line["page"] else 28
         ended = prev["right"] < 790  # the previous line closed its paragraph
         last = blocks[-1] if blocks else {"kind": None}
+        # a marker set in the same bold or italic as its item: "**– *x***" -> "– ***x***"
+        text = re.sub(r"^(\*{1,3})(–|•|\+)\s+", r"\2 \1", text)
         marker = MARKER.match(text)
         if marker and line["left"] >= 105:
             level = 1 if line["left"] < 140 else 2 if line["left"] < 175 else 3
@@ -577,10 +671,15 @@ def ktct():
                 owner["paras"].append(text)
             else:
                 owner["paras"][-1] = join(owner["paras"][-1], text)
-        elif last["kind"] == "p" and line["left"] <= 90 and not ended and gap < 35:
+        elif (
+            last["kind"] == "p"
+            and (line["left"] <= 90 or abs(line["left"] - last["left"]) <= 3)
+            and not ended
+            and gap < 35
+        ):
             last["text"] = join(last["text"], text)
         else:
-            blocks.append({"kind": "p", "text": text})
+            blocks.append({"kind": "p", "text": text, "left": line["left"]})
     return {
         key: render_blocks(f"Câu {key[1:]}. " + " ".join(title), blocks)
         for key, (title, blocks) in sections.items()
@@ -705,7 +804,9 @@ def check(targets):
         44,
     )
     kt = targets["ktct"]
-    compare("ktct", [kt[k] for k in sorted(kt, key=lambda k: int(k[1:]))], KTCT_PDF)
+    new = [n for n in range(1, 21) if n not in KTCT_OLD]
+    compare("ktct 2025.2", [kt[f"q{n}"] for n in new], KTCT_PDF)
+    compare("ktct 2023.1", [kt[f"q{n}"] for n in KTCT_OLD], KTCT_PDF_OLD, 10, 20)
 
 
 if __name__ == "__main__":

@@ -45,7 +45,8 @@ function refLink(ref, assets) {
 }
 
 // Outlines (đề cương): full PDFs, and one entry per question that opens in the reader when
-// content/<subject>/outline/<id>.md exists, else in the Drive viewer at its page.
+// content/<subject>/outline/<id>.md exists, else in the Drive viewer at its page. An entry
+// with no file is a question that no source outline covers; it is listed with its note.
 async function buildOutline(id, subject, assets, manifest) {
   const docs = (subject.docs ?? []).map(({ file, ...doc }) => ({ ...doc, url: assets[file].url, pages: manifest[file].pages }));
   const outline = [];
@@ -57,7 +58,8 @@ async function buildOutline(id, subject, assets, manifest) {
       if (stray) throw new Error(`${id}/outline/${entry.id}.md: unrendered emphasis near "${stray[0]}"`);
       await emit(`${id}/outline/${entry.id}.json`, { html });
     }
-    outline.push({ ...entry, pdf: `${assets[file].url}#p=${entry.page}`, read: md !== null });
+    const pdf = file ? `${assets[file].url}#p=${entry.page}` : null;
+    outline.push({ ...entry, pdf, read: md !== null });
   }
   return { docs, outline };
 }

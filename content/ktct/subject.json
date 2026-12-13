@@ -2,11 +2,15 @@
   "id": "ktct",
   "name": "Kinh tế chính trị Mác - Lênin",
   "code": "SSH1121",
-  "description": "Lý thuyết: đọc 13 câu hỏi ôn tập ngay trên web. Bài tập tính toán (3 điểm): bốn dạng bài của tài liệu CLB HTHT 2025.2, có trắc nghiệm kèm câu nhận biết dạng và công thức.",
+  "description": "Lý thuyết: đọc 20/21 câu ôn tập ngay trên web (câu 7–13 theo bản CLB HTHT 2023.1, câu 21 chưa có đề cương chuẩn). Bài tập tính toán (3 điểm): bốn dạng bài của tài liệu CLB HTHT 2025.2, có trắc nghiệm kèm câu nhận biết dạng và công thức.",
   "docs": [
     {
       "file": "materials/ktct/KTCT_De_cuong_20252.pdf",
       "title": "Câu hỏi ôn tập lý thuyết (CLB HTHT 2025.2)"
+    },
+    {
+      "file": "materials/ktct/KTCT_De_cuong_20231.pdf",
+      "title": "Câu hỏi ôn tập lý thuyết (CLB HTHT 2023.1), dùng cho câu 7–13"
     },
     {
       "file": "materials/ktct/KTCT_Bai_tap_20252.pdf",
@@ -51,6 +55,55 @@
       "page": 8
     },
     {
+      "id": "q7",
+      "label": "Câu 7. Sức lao động (một hàng hóa đặc biệt) và tiền công trong CNTB",
+      "file": "materials/ktct/KTCT_De_cuong_20231.pdf",
+      "page": 10,
+      "note": "Bản CLB HTHT 2025.2 không có câu này; nội dung lấy từ đề cương CLB HTHT 2023.1."
+    },
+    {
+      "id": "q8",
+      "label": "Câu 8. Nguồn gốc và bản chất giá trị thặng dư",
+      "file": "materials/ktct/KTCT_De_cuong_20231.pdf",
+      "page": 11,
+      "note": "Bản CLB HTHT 2025.2 không có câu này; nội dung lấy từ đề cương CLB HTHT 2023.1."
+    },
+    {
+      "id": "q9",
+      "label": "Câu 9. Hai phương pháp sản xuất giá trị thặng dư",
+      "file": "materials/ktct/KTCT_De_cuong_20231.pdf",
+      "page": 13,
+      "note": "Bản CLB HTHT 2025.2 không có câu này; nội dung lấy từ đề cương CLB HTHT 2023.1."
+    },
+    {
+      "id": "q10",
+      "label": "Câu 10. Quy luật tích lũy tư bản, tập trung tư bản",
+      "file": "materials/ktct/KTCT_De_cuong_20231.pdf",
+      "page": 15,
+      "note": "Bản CLB HTHT 2025.2 không có câu này; nội dung lấy từ đề cương CLB HTHT 2023.1."
+    },
+    {
+      "id": "q11",
+      "label": "Câu 11. Cấu tạo tư bản ngày càng tăng và thất nghiệp trong CNTB",
+      "file": "materials/ktct/KTCT_De_cuong_20231.pdf",
+      "page": 16,
+      "note": "Bản CLB HTHT 2025.2 không có câu này; nội dung lấy từ đề cương CLB HTHT 2023.1."
+    },
+    {
+      "id": "q12",
+      "label": "Câu 12. Quy luật giá trị thặng dư, quy luật tuyệt đối của CNTB",
+      "file": "materials/ktct/KTCT_De_cuong_20231.pdf",
+      "page": 17,
+      "note": "Bản CLB HTHT 2025.2 không có câu này; nội dung lấy từ đề cương CLB HTHT 2023.1."
+    },
+    {
+      "id": "q13",
+      "label": "Câu 13. Quy luật giá trị và quy luật GTTD trong CNTB tự do cạnh tranh",
+      "file": "materials/ktct/KTCT_De_cuong_20231.pdf",
+      "page": 18,
+      "note": "Bản CLB HTHT 2025.2 không có câu này; nội dung lấy từ đề cương CLB HTHT 2023.1."
+    },
+    {
       "id": "q14",
       "label": "Câu 14. Tập trung sản xuất và các tổ chức độc quyền",
       "file": "materials/ktct/KTCT_De_cuong_20252.pdf",
@@ -66,7 +119,8 @@
       "id": "q16",
       "label": "Câu 16. Chủ nghĩa tư bản độc quyền nhà nước",
       "file": "materials/ktct/KTCT_De_cuong_20252.pdf",
-      "page": 12
+      "page": 12,
+      "note": "Danh sách ôn tập còn hỏi hình thức kết hợp về cơ chế; cả hai bản đề cương CLB HTHT (2023.1, 2025.2) đều không có ý này."
     },
     {
       "id": "q17",
@@ -91,6 +145,11 @@
       "label": "Câu 20. Cách mạng khoa học công nghệ hiện đại và nội dung công nghiệp hóa ở Việt Nam",
       "file": "materials/ktct/KTCT_De_cuong_20252.pdf",
       "page": 21
+    },
+    {
+      "id": "q21",
+      "label": "Câu 21. Nội dung cách mạng XHCN trong kinh tế chính trị Việt Nam thời kỳ quá độ",
+      "note": "Chưa có đề cương chuẩn: các bản đề cương CLB HTHT (2022, 2023.1, 2025.2) không có câu này."
     },
     {
       "id": "d1",
