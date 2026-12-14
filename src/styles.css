@@ -295,3 +295,14 @@ a.button.ghost-link { border: 1px solid var(--line); background: var(--surface);
 .steps { display: grid; gap: 8px; }
 .steps li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .steps .grow { display: grid; gap: 2px; }
+
+/* Exam schedule */
+.schedule { margin-bottom: 2rem; }
+.next-exam { background: var(--warn-soft); color: var(--warn); }
+.table-wrap { overflow-x: auto; }
+.exam-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.exam-table th, .exam-table td { padding: 0.45rem 0.6rem; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); text-align: left; vertical-align: top; }
+.exam-table th { white-space: nowrap; }
+.exam-table td:first-child, .exam-table td:nth-child(2), .exam-table td:last-child { white-space: nowrap; }
+.exam-table tr.next { background: var(--warn-soft); font-weight: 600; }
+.exam-table tr.past { opacity: 0.5; }

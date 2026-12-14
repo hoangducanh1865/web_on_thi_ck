@@ -127,10 +127,10 @@ async function main() {
   await rm(OUT, { recursive: true, force: true });
   const assets = await readJson(path.join(CONTENT, 'assets.json'));
   const manifest = await readJson(path.join(CONTENT, 'materials.manifest.json'));
-  const { subjects } = await readJson(path.join(CONTENT, 'registry.json'));
+  const { subjects, exams } = await readJson(path.join(CONTENT, 'registry.json'));
   const built = [];
   for (const id of subjects) built.push(await buildSubject(id, assets, manifest));
-  await emit('registry.json', { subjects: built });
+  await emit('registry.json', { subjects: built, exams });
   console.log(built.map((s) => `${s.id}: ${s.questionCount} questions`).join(', '));
 }
 
