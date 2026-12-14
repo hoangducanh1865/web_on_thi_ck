@@ -256,6 +256,25 @@ def check_exams(subject, subject_dir, by_id):
         fail(qid, "question belongs to no exam")
 
 
+def check_vocab(subject, subject_dir):
+    """A word list: unique ids, the shown fields present, known sections."""
+    vocab = load_json(subject_dir / subject["vocab"])
+    sections = {sec["id"] for sec in vocab["sections"]}
+    seen = set()
+    for w in vocab["words"]:
+        where = f"{subject['id']}/{w.get('id')}"
+        if w.get("id") in seen:
+            fail(where, "duplicate word id")
+        seen.add(w.get("id"))
+        if not all(w.get(k) for k in ("word", "pron", "meaning")):
+            fail(where, "word, pron and meaning are required")
+        if w.get("section") not in sections and sections:
+            fail(where, f"unknown section {w.get('section')}")
+        if w.get("confidence") == "low":
+            warnings.append(f"{where}: readers disagree on this slide")
+    return len(seen)
+
+
 def check_dist():
     dist = ROOT / "dist"
     if not dist.exists():
@@ -298,6 +317,9 @@ def main():
     for subject_id in load_json(CONTENT / "registry.json")["subjects"]:
         subject_dir = CONTENT / subject_id
         subject = load_json(subject_dir / "subject.json")
+        if subject.get("vocab"):
+            check_vocab(subject, subject_dir)
+            continue
         topics = {t["id"] for t in subject["topics"]}
         check_outline(subject, subject_dir, topics, manifest, assets)
         by_id = {}

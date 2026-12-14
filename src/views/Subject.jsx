@@ -1,8 +1,11 @@
+import { lazy, Suspense } from 'preact/compat';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { loadExam, loadSubject } from '../data.js';
 import { go } from '../router.js';
 import { start } from '../session.js';
 import { getHistory, getSession, getWrong } from '../store.js';
+
+const Vocab = lazy(() => import('./Vocab.jsx'));
 
 const LEVELS = { easy: 'Dễ', medium: 'Trung bình', hard: 'Khó', mixed: 'Tổng hợp' };
 const DIFFICULTIES = [
@@ -173,6 +176,18 @@ export function Subject({ subject }) {
   }, [subject]);
   if (failed) return <p class="notice bad">Không tìm thấy môn học này.</p>;
   if (!meta) return <p class="muted loading">Đang tải…</p>;
+
+  if (meta.vocab) {
+    return (
+      <>
+        <h1>{meta.name}</h1>
+        <p class="muted">{meta.description}</p>
+        <Suspense fallback={<p class="muted loading">Đang tải…</p>}>
+          <Vocab meta={meta} subject={subject} />
+        </Suspense>
+      </>
+    );
+  }
 
   const session = getSession(subject);
   const wrong = getWrong(subject);

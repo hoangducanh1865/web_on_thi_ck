@@ -1,79 +1,15 @@
 {
-  "subjects": [
-    "dl",
-    "xstk",
-    "lsd",
-    "tthcm",
-    "ktct",
-    "hgy"
-  ],
+  "subjects": ["dl", "xstk", "lsd", "tthcm", "ktct", "hgy", "fr"],
   "exams": {
     "term": "Học kỳ 1 năm học 2026–2027 (kỳ 20261)",
     "items": [
-      {
-        "date": "2027-01-06",
-        "time": "9h30",
-        "slot": 2,
-        "code": "SSH1141",
-        "name": "Lịch sử Đảng CSVN",
-        "class": "175556",
-        "room": "D9-205"
-      },
-      {
-        "date": "2027-01-09",
-        "time": "7h00",
-        "slot": 1,
-        "code": "MI2020",
-        "name": "Xác suất thống kê",
-        "class": "172867",
-        "room": "D3,5-301"
-      },
-      {
-        "date": "2027-01-10",
-        "time": "7h00",
-        "slot": 1,
-        "code": "SSH1151",
-        "name": "Tư tưởng Hồ Chí Minh",
-        "class": "175608",
-        "room": "D5-403"
-      },
-      {
-        "date": "2027-01-12",
-        "time": "15h00",
-        "slot": 4,
-        "code": "IT4613",
-        "name": "Hệ gợi ý",
-        "class": "172917",
-        "room": "Phòng máy TTMT"
-      },
-      {
-        "date": "2027-01-13",
-        "time": "7h00",
-        "slot": 1,
-        "code": "IT1108",
-        "name": "Nhập môn lập trình",
-        "class": "171988",
-        "room": "Phòng máy TTMT",
-        "note": "Cả 5 nhóm của lớp thi cùng giờ, cùng phòng."
-      },
-      {
-        "date": "2027-01-17",
-        "time": "12h30",
-        "slot": 3,
-        "code": "SSH1121",
-        "name": "Kinh tế chính trị Mác - Lênin",
-        "class": "175313",
-        "room": "D5-404"
-      },
-      {
-        "date": "2027-01-22",
-        "time": "15h00",
-        "slot": 4,
-        "code": "IT4653",
-        "name": "Học sâu và ứng dụng",
-        "class": "172902",
-        "room": "Phòng máy TTMT"
-      }
+      { "date": "2027-01-06", "time": "9h30", "slot": 2, "code": "SSH1141", "name": "Lịch sử Đảng CSVN", "class": "175556", "room": "D9-205" },
+      { "date": "2027-01-09", "time": "7h00", "slot": 1, "code": "MI2020", "name": "Xác suất thống kê", "class": "172867", "room": "D3,5-301" },
+      { "date": "2027-01-10", "time": "7h00", "slot": 1, "code": "SSH1151", "name": "Tư tưởng Hồ Chí Minh", "class": "175608", "room": "D5-403" },
+      { "date": "2027-01-12", "time": "15h00", "slot": 4, "code": "IT4613", "name": "Hệ gợi ý", "class": "172917", "room": "Phòng máy TTMT" },
+      { "date": "2027-01-13", "time": "7h00", "slot": 1, "code": "IT1108", "name": "Nhập môn lập trình", "class": "171988", "room": "Phòng máy TTMT", "note": "Cả 5 nhóm của lớp thi cùng giờ, cùng phòng." },
+      { "date": "2027-01-17", "time": "12h30", "slot": 3, "code": "SSH1121", "name": "Kinh tế chính trị Mác - Lênin", "class": "175313", "room": "D5-404" },
+      { "date": "2027-01-22", "time": "15h00", "slot": 4, "code": "IT4653", "name": "Học sâu và ứng dụng", "class": "172902", "room": "Phòng máy TTMT" }
     ]
   }
 }

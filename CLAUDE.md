@@ -111,6 +111,7 @@ Docusaurus was not used: its runtime conflicts with the latency goal. The app is
 - After changing `materials/`: `python3 scripts/make_manifest.py`
 - After changing the DL bank: `python3 scripts/coverage.py`
 - After changing an outline source (LaTeX in `materials/*/tex`, KTCT PDF): `python3 scripts/import_outlines.py --check`
+- French vocab (`content/fr`): `uv run scripts/french_vocab.py segment|frames|clips|pictures|build|sheets|upload`. Videos live in `data/` (gitignored); clips and pictures are on Cloudflare R2 (bucket `web-on-thi-ck-media`, public r2.dev URL in `vocab.json`; token `API_KEY_CLOUDFLARE`), not Drive, because Drive cannot stream ~2000 short clips. Slide text is read by two vision models; disagreements are settled by eye in `content/fr/fixes.json`.
 - Drive links: `python3 scripts/check_assets.py --write`
 - Grader consistency: `node --env-file=.env scripts/grade_consistency.mjs <question-id> <file>...`
 - Deploy: `npx vercel@latest build --prod --yes --token "$VERCEL_ACCESS_TOKEN"`, then `npx vercel@latest deploy --prebuilt --prod --yes --token "$VERCEL_ACCESS_TOKEN"`. The global CLI 46 rejects Node 24, and the build needs `pnpm` on PATH (`corepack enable`).

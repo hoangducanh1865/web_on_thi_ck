@@ -53,3 +53,7 @@ export function updateWrong(subject, items) {
   }
   write(`wrong:${subject}`, [...wrong]);
 }
+
+// Vocabulary words picked for the learning loop, by subject.
+export const getPicked = (subject) => read(`picked:${subject}`, []);
+export const setPicked = (subject, ids) => write(`picked:${subject}`, ids);

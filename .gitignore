@@ -232,3 +232,4 @@ public/data/
 tmp_*.txt
 PROMPT.md
 .vercel
+data/

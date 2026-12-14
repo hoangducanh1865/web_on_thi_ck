@@ -76,9 +76,18 @@ function compile(q, assets) {
   };
 }
 
+// A vocabulary subject: a word list whose clips and pictures live on the media host.
+async function buildVocab(id, subject) {
+  const vocab = await readJson(path.join(CONTENT, id, subject.vocab));
+  await emit(`${id}/index.json`, { ...subject, exams: [], topics: [], index: [], vocab });
+  const { name, code, description } = subject;
+  return { id, name, code, description, examCount: 0, questionCount: 0, wordCount: vocab.words.length };
+}
+
 async function buildSubject(id, assets, manifest) {
   const dir = path.join(CONTENT, id);
   const subject = await readJson(path.join(dir, 'subject.json'));
+  if (subject.vocab) return buildVocab(id, subject);
   const questions = new Map();
   for (const file of await readdir(path.join(dir, 'questions'))) {
     for (const q of await readJson(path.join(dir, 'questions', file))) {
@@ -131,7 +140,7 @@ async function main() {
   const built = [];
   for (const id of subjects) built.push(await buildSubject(id, assets, manifest));
   await emit('registry.json', { subjects: built, exams });
-  console.log(built.map((s) => `${s.id}: ${s.questionCount} questions`).join(', '));
+  console.log(built.map((s) => `${s.id}: ${s.wordCount ?? s.questionCount} ${s.wordCount ? 'words' : 'questions'}`).join(', '));
 }
 
 await main();

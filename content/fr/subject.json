@@ -1,0 +1,9 @@
+{
+  "id": "fr",
+  "name": "Tiếng Pháp: từ vựng",
+  "code": "FR",
+  "description": "Danh sách từ từ hai video List từ vựng: ảnh, nghĩa, chữ Pháp và cách đọc. Chọn các từ muốn học rồi bấm Học để nghe lặp lại các đoạn video của chúng.",
+  "vocab": "vocab.json",
+  "topics": [],
+  "exams": []
+}
