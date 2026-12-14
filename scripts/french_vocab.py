@@ -16,6 +16,7 @@ only needed here, so they are inline script dependencies, not project ones.
 
 import itertools
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -433,11 +434,29 @@ READERS = {
 }
 
 
+def agy_run(cmd):
+    """Run agy without a terminal; stop everything rather than open a sign-in page or
+    keep asking once the quota is gone."""
+    proc = subprocess.run(
+        cmd,
+        cwd=WORK,
+        capture_output=True,
+        text=True,
+        check=False,
+        stdin=subprocess.DEVNULL,
+    )
+    out = proc.stdout + proc.stderr
+    if "Authentication required" in out or "quota reached" in out:
+        print("agy stopped:", out.strip().splitlines()[0][:120], flush=True)
+        os._exit(3)
+    return proc
+
+
 def read_batch(model, files):
     prompt = READ_PROMPT.format(files="\n".join(files))
     cmd = ["agy", "-p", prompt, "--model", model, "--output-format", "json"]
     cmd += ["--print-timeout", "900s"]
-    proc = subprocess.run(cmd, cwd=WORK, capture_output=True, text=True, check=False)
+    proc = agy_run(cmd)
     try:
         reply = json.loads(proc.stdout)["response"]
         found = json.loads(reply[reply.index("{") : reply.rindex("}") + 1])
@@ -480,7 +499,7 @@ def norm(entry):
     return ("word", *out)
 
 
-def build():
+def build(settle=None):
     """Merge the readers into content/fr/vocab.json. Two readers that agree win; a
     third settles disagreements by majority; anything still split is marked low."""
     reads = {
@@ -494,9 +513,11 @@ def build():
         for f in files
         if len({norm(reads[r][f]) for r in ("neon", "carbon") if f in reads[r]}) != 1
     ]
-    if split and "--settle" in sys.argv:
+    if settle is None:
+        settle = "--settle" in sys.argv
+    if split and settle:
         read("hydrogen", only=set(split))
-        return build()
+        return build(settle=False)
     old = json.loads(VOCAB.read_text()) if VOCAB.exists() else {}
     examples = {w["id"]: w.get("example") for w in old.get("words", [])}
     words, sections, section, low = [], [], None, []
@@ -562,7 +583,7 @@ wrong, {{"ok": false, "fr": "<fixed sentence>", "vi": "<fixed translation>"}}.""
 def agy_json(prompt, model):
     cmd = ["agy", "-p", prompt, "--model", model, "--output-format", "json"]
     cmd += ["--print-timeout", "900s"]
-    proc = subprocess.run(cmd, cwd=WORK, capture_output=True, text=True, check=False)
+    proc = agy_run(cmd)
     try:
         reply = json.loads(proc.stdout)["response"]
         return json.loads(reply[reply.index("{") : reply.rindex("}") + 1])
