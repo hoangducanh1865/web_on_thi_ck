@@ -1,0 +1,363 @@
+[
+ {
+  "id": "semg-d2-01",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Patch 100 ms, bước 40 ms. Bạn che **đúng một** patch ở giữa cửa sổ, còn mọi patch khác vẫn nhìn thấy. Phần tín hiệu thô nào của patch bị che vẫn lộ ra qua các patch bên cạnh?",
+  "options": [
+   "20 ms ở giữa, hai đầu vẫn kín",
+   "60 ms đầu, 40 ms sau vẫn kín",
+   "60 ms cuối, 40 ms đầu vẫn kín",
+   "Toàn bộ 100 ms"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Patch bên trái chồng 60 ms đầu, patch bên phải chồng 60 ms cuối. Hợp hai đoạn $[0,60]\\cup[40{,}100]$ phủ kín 100 ms.\n\nCon số \"lộ 60 ms\" chỉ tính một phía. Vì lộ sạch, che từng patch khi patch chồng nhau là một câu đố có sẵn đáp án. Re-JEPA che theo vùng vật lý để tránh điều này [[re:5]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-02",
+  "type": "numeric",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Patch 200 mẫu, bước 80 mẫu. Một vùng che phủ mẫu 500 đến 799 (300 mẫu) trên **3 kênh**. Theo quy tắc của Re-JEPA, bao nhiêu token bị che?",
+  "answer": [
+   18
+  ],
+  "tolerance": 0,
+  "explanation": "Patch $t$ phủ $[80t, 80t+200)$. Giao với vùng che khi $80t<800$ và $80t+200>500$, tức $t\\le9$ và $t\\ge4$ (vì $t>3.75$).\n\nCó 6 vị trí, nhân 3 kênh: 18 token. Ước lượng nhanh: $(300+200)/80 = 6.25$, nên là 6 hoặc 7. Đừng lấy $300/80$: patch chạm biên cũng bị che [[re:12]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-03",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "EMG-JEPA chọn khối quan sát gồm 45% số kênh và 60% số mốc thời gian. Vùng dành cho đích loại **cross-channel** (kênh chưa thấy, lúc đã thấy) chiếm bao nhiêu phần trăm tổng số token?",
+  "options": [
+   "22%",
+   "18%",
+   "33%",
+   "27%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Kênh chưa thấy: 55%. Lúc đã thấy: 60%. Tích: 33%.\n\nBốn vùng cộng lại đủ 100%: quan sát 27%, cross-channel 33%, cross-time $45\\%\\times40\\% = 18\\%$, double-cross $55\\%\\times40\\% = 22\\%$ [[emg:5]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-04",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trên 110 kênh, che token ngẫu nhiên cho sai số $8.38^\\circ$, còn mô hình có giám sát từ đầu là $8.37^\\circ$. Cách đọc nào hợp lý nhất?",
+  "options": [
+   "Câu đố quá dễ, nội suy từ token kề là đủ",
+   "Che ngẫu nhiên làm biểu diễn sụp hẳn nên phải học lại từ đầu",
+   "Mô hình có giám sát đã chạm giới hạn dưới của sai số",
+   "Tiền huấn luyện JEPA luôn vô ích với sEMG, bất kể cách che nào"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Paper giải thích: với che token ngẫu nhiên, mô hình chủ yếu học nội suy cục bộ [[emg:10]]. Cùng mô hình với che khối chéo đạt $7.94^\\circ$, nên lỗi nằm ở câu đố, không nằm ở JEPA hay ở giới hạn dữ liệu.\n\n\"Sụp hoàn toàn\" là suy diễn quá xa: số liệu này không đo sự sụp.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-05",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đoạn code tiền huấn luyện sau dùng patch không chồng:\n\n```python\nx = featurizer(signal)          # Conv1d kernel 9 trên cả chuỗi mẫu, rồi gộp theo patch\nvisible = x[:, visible_idx]\ntarget  = ema_encoder(featurizer(signal))[:, target_idx].detach()\npred    = predictor(encoder(visible), target_idx)\nloss    = F.l1_loss(pred, target)\n```\n\nLỗi nằm ở đâu?",
+  "options": [
+   "Token nhìn thấy đã trộn mẫu của vùng che",
+   "Đích được tính từ toàn bộ tín hiệu nên làm lộ đáp án cho predictor",
+   "`detach()` chặn gradient nên encoder online không học được gì",
+   "`predictor` nhận `target_idx` nên biết trước nội dung cần đoán"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Mỗi giá trị sau tích chập kernel 9 dùng 4 mẫu mỗi phía. Ở ranh giới, token nhìn thấy đã chứa mẫu của token bị che. Cách sửa: nhúng từng patch độc lập (MLP), hoặc đặt vùng che về 0 rồi mới tích chập [[emg:5]].\n\nBa ý còn lại mô tả thiết kế đúng: đích được phép nhìn toàn bộ, `detach()` chỉ chặn nhánh đích, và vị trí cần đoán không phải là nội dung.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-06",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Re-JEPA đặt giá trị của các patch đích về 0 **trước** lớp tích chập và chuẩn hoá, rồi sau đó mới thay embedding bằng mask token. Nếu chỉ thay embedding mà bỏ bước đặt về 0 thì rủi ro là gì?",
+  "options": [
+   "Gradient của phần tái tạo không chảy ngược về encoder online",
+   "Mask token sẽ có giá trị 0 nên attention bỏ qua mọi vị trí cần đoán",
+   "Encoder EMA nhận cùng đầu vào với encoder online nên loss bằng 0",
+   "Thống kê chuẩn hoá có thể mang nội dung vùng che ra ngoài"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Embedding của patch đích sau cùng bị thay hết, nên nhìn qua thì tưởng an toàn. Nhưng nếu lớp chuẩn hoá lấy trung bình và phương sai trên nhiều patch, thống kê đó đã \"nhìn\" thấy vùng che, và mọi token nhìn thấy đều được chia cho nó. Đặt về 0 trước thì cắt đường này [[re:12]].\n\nNói \"có thể\" vì còn tuỳ lớp chuẩn hoá có gộp nhiều patch hay không.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-07",
+  "type": "multi",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Tình huống nào là **rò rỉ thông tin** theo nghĩa làm hỏng câu đố che?",
+  "options": [
+   "Patch chồng 50% và chỉ che những patch được bốc thăm",
+   "Predictor được cho biết kênh và thời điểm của token cần đoán",
+   "Chuẩn hoá mỗi cửa sổ bằng trung bình và phương sai của cả cửa sổ, tính trước khi che",
+   "Target encoder đọc toàn bộ cửa sổ, kể cả phần nhìn thấy"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Rò rỉ là khi nội dung vùng che lọt vào **đầu vào của predictor**. Thống kê cả cửa sổ và mẫu dùng chung giữa các patch đều làm vậy.\n\nTarget encoder đứng ở phía đáp án, được phép biết hết; Re-JEPA cố ý để nó dùng ngữ cảnh cả cửa sổ [[re:5]]. Vị trí cần đoán là đề bài, không phải đáp án.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-08",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Patch 100 ms. Bạn vẫn muốn che từng patch lẻ (hai patch kề đều nhìn thấy). Bước trượt nào sau đây còn giấu được một phần của patch, và giấu được bao nhiêu?",
+  "options": [
+   "25 ms, giấu 50 ms ở giữa",
+   "50 ms, giấu 10 ms ở giữa",
+   "40 ms, giấu 20 ms ở giữa",
+   "60 ms, giấu 20 ms ở giữa"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Mỗi phía lộ $P-S$. Phần còn kín là $P-2(P-S) = 2S-P$, chỉ dương khi $S>P/2 = 50$ ms.\n\n$S=60$: $120-100 = 20$ ms. Với $S = 50$, hai phía lộ vừa khít 100 ms. $S=40$ của Re-JEPA còn chồng thừa 20 ms [[re:4]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-09",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Cửa sổ 1800 mẫu × 16 kênh, patch 200, bước 80 (336 token). Một hình chữ nhật che 4 kênh × 400 mẫu trúng 7 vị trí thời gian. Diện tích mẫu bị che là 5.6%. Tỉ lệ **token** bị che là bao nhiêu?",
+  "options": [
+   "5.6%",
+   "8.3%",
+   "33.3%",
+   "2.1%"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$4\\times7 = 28$ token trên 336 là 8.3%.\n\nTỉ lệ token luôn lớn hơn tỉ lệ diện tích vì patch chạm biên bị che trọn. Khi báo \"tỉ lệ che\" phải nói rõ đang đếm cái gì; paper nhấn mạnh diện tích thô, tỉ lệ token và tỉ lệ biên là ba đại lượng khác nhau [[re:12]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-10",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Cả hai paper sEMG cho vùng che vòng qua chiều kênh (kênh cuối nối với kênh đầu) nhưng Re-JEPA không cho vòng qua thời gian. Lý do nào đúng?",
+  "options": [
+   "Embedding thời gian hình sin đã tuần hoàn sẵn nên không cần vòng",
+   "Vòng qua thời gian làm số token bị che vượt quá tỉ lệ cho phép",
+   "Điện cực xếp thành vòng, còn hai đầu cửa sổ không kề nhau",
+   "Kênh có thứ tự ngẫu nhiên nên vòng hay không đều cho kết quả như nhau"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Vòng kênh phản ánh hình học thật: điện cực 16 nằm sát điện cực 1 [[emg:6]]. Mẫu đầu và mẫu cuối cửa sổ cách nhau 900 ms; nối chúng là tạo ra một khối \"liền mạch\" không có thật [[re:12]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-t1",
+  "type": "open",
+  "topic": "d2",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Patch dài $P$, bước $S$ với $S<P$. Vùng che là đoạn $[a, a+R)$ trên một kênh, nằm sâu bên trong cửa sổ.\n\na) Chứng minh rằng nếu che mọi patch giao với vùng che thì không token nhìn thấy nào chứa mẫu trong vùng che.\n\nb) Chứng minh số patch bị che là $\\lfloor (R+P-1)/S\\rfloor$ hoặc $\\lceil (R+P-1)/S\\rceil$ (mọi đại lượng là số nguyên mẫu).\n\nc) Với $P=200$, $S=80$, $R=400$: trung bình bao nhiêu patch bị che nếu $a$ phân bố đều? Phần tín hiệu **ngoài** vùng che nhưng vẫn bị giấu tối đa là bao nhiêu mẫu mỗi phía?",
+  "points": 2.0,
+  "reference": "**a)** Giả sử token $t$ nhìn thấy và chứa mẫu $n\\in[a,a+R)$. Khi đó $n$ thuộc cả đoạn phủ của patch $t$ lẫn vùng che, nên patch $t$ giao vùng che và đã bị che. Mâu thuẫn. Đây là điều Re-JEPA phát biểu [[re:5]].\n\n**b)** Patch $t$ gồm các mẫu $tS,\\dots,tS+P-1$. Giao khác rỗng khi $tS\\le a+R-1$ và $tS+P-1\\ge a$, tức\n\n$$a-P+1\\ \\le\\ tS\\ \\le\\ a+R-1.$$\n\nĐoạn này chứa đúng $R+P-1$ số nguyên liên tiếp. Số bội của $S$ trong $M$ số nguyên liên tiếp là $\\lfloor M/S\\rfloor$ hoặc $\\lceil M/S\\rceil$. Thay $M = R+P-1$.\n\n**c)** Trung bình trên $a$ đều: mỗi số nguyên là bội của $S$ với xác suất $1/S$, nên kỳ vọng là $(R+P-1)/S = 599/80 \\approx 7.49$ patch. Vậy khoảng một nửa số lần là 7, một nửa là 8.\n\nPatch bị che xa nhất bên trái vẫn phải chạm mẫu $a$, nên thò ra ngoài tối đa $P-1 = 199$ mẫu. Nhưng phần thò ra đó vẫn có thể lộ qua patch nhìn thấy bên cạnh: patch nhìn thấy gần nhất kết thúc trước $a$ và cách patch bị che đầu tiên đúng $S$ mẫu. Patch nhìn thấy đó kết thúc ở mẫu $e$ với $a-S\\le e\\le a-1$, nên phần ngoài vùng che thật sự bị giấu tối đa là $S-1 = 79$ mẫu mỗi phía.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Câu a: lập luận phản chứng hoặc trực tiếp, dùng đúng định nghĩa \"mọi patch giao vùng che đều bị che\""
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: đưa về đếm bội của $S$ trong $R+P-1$ số nguyên liên tiếp"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu c: kỳ vọng khoảng 7.49 patch, tức 7 hoặc 8"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu c: phân biệt phần thò ra của patch (199) với phần thật sự bị giấu (79)"
+   }
+  ],
+  "numeric": {
+   "mean": 7.49,
+   "hidden": 79
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-t2",
+  "type": "open",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bạn nhận một code tiền huấn luyện sEMG của người khác. Hãy viết **một bài kiểm tra tự động** (code giả hoặc PyTorch) để phát hiện rò rỉ từ vùng che sang đầu vào của predictor, không cần đọc hiểu kiến trúc bên trong. Giải thích vì sao bài kiểm tra bắt được cả ba kiểu rò rỉ: tích chập, patch chồng, thống kê chuẩn hoá.",
+  "points": 2.0,
+  "reference": "Ý tưởng: thay mẫu trong vùng che bằng giá trị khác; mọi thứ predictor nhận được phải **giữ nguyên từng bit**.\n\n```python\n@torch.no_grad()\ndef test_no_leak(model, C=16, L=1800):\n    model.eval()                                  # tắt dropout\n    x = torch.randn(2, C, L)\n    mask = model.sample_mask(x)                   # vùng che, dạng [B, C, L], True = che\n    x2 = torch.where(mask, 100 * torch.randn_like(x), x)\n    v1 = model.visible_context(x,  mask)          # đúng tensor predictor sẽ nhận\n    v2 = model.visible_context(x2, mask)\n    assert torch.allclose(v1, v2, atol=1e-5)\n\n    # chiều ngược: đổi phần nhìn thấy thì đầu vào PHẢI đổi, kẻo test đạt vì hàm hằng\n    x3 = torch.where(mask, x, 100 * torch.randn_like(x))\n    assert not torch.allclose(v1, model.visible_context(x3, mask), atol=1e-5)\n```\n\nVì sao bắt được cả ba:\n\n- **Tích chập:** token nhìn thấy sát biên dùng mẫu bị che, nên `v2` khác `v1`.\n- **Patch chồng:** patch nhìn thấy chứa mẫu chung, nên khác.\n- **Thống kê:** nhân 100 làm trung bình và phương sai nhảy mạnh, kéo theo mọi token.\n\nBa chi tiết quyết định: cùng một `mask` cho hai lần chạy; tắt dropout; và phải so **đầu vào của predictor**, không so loss (loss đổi vì đáp án đổi, điều đó là bình thường). Có thể thay bằng kiểm gradient: đạo hàm của tổng `v1` theo mẫu bị che phải bằng 0.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Đổi mẫu trong vùng che, giữ nguyên mask, rồi so đầu vào của predictor"
+   },
+   {
+    "points": 0.5,
+    "text": "Kiểm đúng chỗ: ngữ cảnh nhìn thấy, không phải loss hay đầu ra của target encoder"
+   },
+   {
+    "points": 0.5,
+    "text": "Có kiểm chiều ngược hoặc nêu nguy cơ test đạt vì hàm hằng; có tắt ngẫu nhiên"
+   },
+   {
+    "points": 0.5,
+    "text": "Giải thích được vì sao mỗi kiểu trong ba kiểu rò rỉ đều làm test trượt"
+   }
+  ],
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ }
+]

@@ -1,0 +1,386 @@
+[
+ {
+  "id": "semg-d3-01",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Sau 2000 bước tiền huấn luyện một JEPA có đích EMA, log cho thấy: loss dự đoán giảm từ 0.6 xuống 0.001, và $\\mathcal L_{var} = 0.99$ (công thức Re-JEPA, $\\gamma=1$). Chuyện gì đang xảy ra?",
+  "options": [
+   "Biểu diễn đã sụp: mọi mẫu cho gần như cùng một vector",
+   "Tốc độ học quá nhỏ nên biểu diễn chưa kịp thay đổi",
+   "Mô hình hội tụ rất tốt, nên chuyển sang tinh chỉnh ngay",
+   "Encoder EMA cập nhật quá nhanh nên đích bị trễ so với online"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$\\mathcal L_{var} = \\max(0, 1-\\sqrt{\\mathrm{Var}+10^{-4}})$. Giá trị 0.99 đạt được đúng khi phương sai bằng 0: $1-\\sqrt{10^{-4}} = 0.99$ [[re:11]].\n\nLoss dự đoán về gần 0 vì đoán một hằng số thì dễ. Đây là dấu hiệu kinh điển: loss đẹp, biểu diễn rỗng.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-02",
+  "type": "numeric",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Target encoder cập nhật bằng EMA với $m = 0.996$. Sau bao nhiêu bước thì ảnh hưởng của tham số online tại một thời điểm giảm còn **một nửa**? (Làm tròn đến số nguyên.)",
+  "answer": [
+   173
+  ],
+  "tolerance": 1,
+  "explanation": "Trọng số của $\\theta$ cách đây $k$ bước tỉ lệ $m^k$. Giải $0.996^k = 0.5$: $k = \\ln0.5/\\ln0.996 = 172.9$.\n\nMẹo: chu kỳ nửa $\\approx 0.693/(1-m) = 173$. Tầm nhớ $1/(1-m) = 250$ là mốc còn $1/e$, không phải còn một nửa. EMG-JEPA dùng 0.996 [[emg:16]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 16
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-03",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Ở lần kiểm định cuối, Re-JEPA có $\\mathcal L_{pre} = 0.720783$, $\\mathcal L_{var} = 0.579275$ (trọng số $10^{-3}$), $\\mathcal L_{cov} = 1.382278$ (trọng số $10^{-4}$). Nếu **chỉ** tăng trọng số phương sai lên 100 lần mà giả sử các giá trị loss thô không đổi, phần VICReg chiếm bao nhiêu trong tổng mới?",
+  "options": [
+   "0.0995%",
+   "9.95%",
+   "44.6%",
+   "7.5%"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "VICReg cũ: $0.000579+0.000138 = 0.000718$, tức 0.0995% [[re:18]].\n\nMới: $0.0579275+0.0001382 = 0.0580657$. Tổng mới: $0.720783-0.000718+0.058066 = 0.778131$. Tỉ lệ $0.0580657/0.778131 = 7.46\\%$.\n\n9.95% là nhân thẳng tỉ lệ cũ với 100: sai hai chỗ, vì hiệp phương sai không tăng và mẫu số cũng đổi. Nhớ thêm: tỉ lệ giá trị loss không phải tỉ lệ đóng góp gradient.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 18
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-04",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đích log biên độ $a$ nhận giá trị 0 hoặc 6 với xác suất bằng nhau, độc lập với vị trí và mask. Smooth L1 có ngưỡng 1. Mô hình đạt rủi ro khôi phục $R_A = 1.1$, decoder chỉ nhận nội dung mẫu qua $Z$. Cận $B_A$ bằng bao nhiêu và kết luận gì về $Z$?",
+  "options": [
+   "1.25, chưa kết luận được",
+   "2.50, không sụp hoàn toàn",
+   "0.75, chưa kết luận được",
+   "1.25, không sụp hoàn toàn"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$a-a'$ bằng 0 (xác suất 1/2) hoặc $\\pm6$ (xác suất 1/2). Nửa hiệu là 3, $\\rho(3) = 3-0.5 = 2.5$. $B_A = \\frac12\\times2.5 = 1.25$.\n\n$R_A = 1.1<1.25$, nên điều kiện đủ được thoả: $Z$ không sụp hoàn toàn có điều kiện [[re:16]]. 2.50 là quên nhân xác suất hai mẫu trùng nhau.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 16
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-05",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bạn đo được $R_A = 0.40$ và $B_A = 0.35$ trên tập giữ riêng. Kết luận nào đúng?",
+  "options": [
+   "Biểu diễn chắc chắn tốt, chỉ có decoder yếu",
+   "Biểu diễn không sụp vì hai số rất gần nhau",
+   "Chưa nói được gì về việc sụp hay không",
+   "Biểu diễn đã sụp vì rủi ro cao hơn cận"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Định lý chỉ đi một chiều: $R_A<B_A$ ⇒ không sụp. Khi $R_A\\ge B_A$, có thể biểu diễn sụp, cũng có thể decoder yếu, hoặc cận quá bảo thủ [[re:17]].\n\nMuốn biết thêm: đo phương sai của $Z$ qua các mẫu tại **cùng vị trí**, hoặc ước lượng chặt hơn rủi ro tốt nhất khi chỉ biết vị trí.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-06",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Định lý chống sụp của Re-JEPA cần giả thiết \"không có đường tắt\". Một bạn sửa kiến trúc: decoder biên độ nhận thêm đặc trưng sạch $h_i$ của các vị trí **nhìn thấy**, nối thẳng từ encoder. Điều gì xảy ra với lập luận?",
+  "options": [
+   "Hỏng: $Z$ có thể sụp mà rủi ro vẫn thấp",
+   "Vẫn đúng, chỉ cần thay $B_A$ bằng $2B_A$ vì decoder có hai nguồn vào",
+   "Hỏng: cận $B_A$ chỉ tính được khi decoder là hàm tuyến tính",
+   "Vẫn đúng: vị trí nhìn thấy không chứa mẫu nào của vùng cần khôi phục"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Chứng minh dựa vào bước: $Z$ sụp ⇒ decoder chỉ còn biết $U$ ⇒ rủi ro không thể dưới mức \"nhắm mắt\". Có đường tắt thì decoder vẫn biết nội dung mẫu dù $Z = h(U)$, nên suy luận gãy [[re:15]].\n\nPhương án thứ hai đánh lạc hướng: phần nhìn thấy tuy không chứa mẫu bị che nhưng **tương quan** với nó, đủ để hạ rủi ro. Vì thế paper giữ lưới chỉ gồm đầu ra của predictor [[re:5]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 15
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-07",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Một bản cài DOLA viết loss như sau:\n\n```python\ns_hat = fdm(s[:, :1], z)            # dự đoán tự hồi quy\nloss_dyn = F.mse_loss(s_hat.detach(), s[:, 1:])\n```\n\nHậu quả là gì?",
+  "options": [
+   "Encoder không nhận gradient, chỉ FDM được cập nhật như thiết kế",
+   "Gradient chảy về cả hai nhánh nên biểu diễn học nhanh gấp đôi",
+   "Không có gì đổi: MSE đối xứng nên `detach` ở vế nào cũng như nhau",
+   "FDM và IDM mất gradient, encoder kéo đích về phía dự đoán"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Giá trị MSE đối xứng nhưng đường đi của gradient thì không. `detach` đặt nhầm vào dự đoán: FDM và IDM mất tín hiệu học, còn encoder được phép sửa **đích** để khớp dự đoán, đúng con đường dẫn tới sụp.\n\nBản đúng: `F.mse_loss(s_hat, s[:, 1:].detach())`, tương ứng $\\mathrm{MSE}(\\hat s,\\mathrm{sg}[s])$ [[dola:3]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-08",
+  "type": "multi",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Với những đích nào sau đây, nghiệm \"encoder trả về hằng số\" **không còn** cho loss bằng 0?",
+  "options": [
+   "Đặc trưng của DINO đóng băng",
+   "Log biên độ Fourier của chính tín hiệu",
+   "Đầu ra của encoder online, có stop-gradient",
+   "Đầu ra của encoder EMA"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "Hai đích đầu cố định theo dữ liệu: mỗi mẫu một giá trị khác nhau, đoán hằng số thì chắc chắn sai ở phần lớn mẫu.\n\nHai đích sau do mạng sinh ra. Nếu mạng trả về hằng số thì đích cũng là hằng số và loss vẫn về 0. EMA và stop-gradient chỉ khiến quá trình tối ưu **khó rơi** vào đó; nghiệm sụp vẫn tồn tại. Re-JEPA nhấn mạnh đích khôi phục không đổi theo tham số mạng [[re:15]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 15
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-09",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một biểu diễn 4 chiều có cả bốn chiều là **bản sao của nhau**, mỗi chiều có phương sai 1.44. Theo công thức VICReg trong Re-JEPA (một tầng, $\\gamma=1$), $\\mathcal L_{var}$ và $\\mathcal L_{cov}$ xấp xỉ bao nhiêu?",
+  "options": [
+   "0 và 0",
+   "0 và 24.88",
+   "0 và 6.22",
+   "0.99 và 6.22"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Độ lệch chuẩn 1.2 > 1 nên $\\mathcal L_{var} = 0$. Hiệp phương sai giữa hai chiều bất kỳ là 1.44. Có $4\\times3 = 12$ cặp $(j,k)$ với $j\\ne k$:\n\n$\\mathcal L_{cov} = \\frac14\\times12\\times1.44^2 = 3\\times2.0736 = 6.22$.\n\nĐây là sụp chiều: phương sai không hề báo động, chỉ hiệp phương sai mới thấy. 24.88 là quên chia cho số chiều [[re:11]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-10",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Re-JEPA đưa ra bài toán $\\hat y = w\\theta V$ với đích $Y=V\\in\\{-1,1\\}$, trong đó $w=\\theta=0$ là điểm dừng có rủi ro 1/2 còn $w=\\theta=1$ có rủi ro 0. Ví dụ này dùng để nói điều gì?",
+  "options": [
+   "Tái tạo tín hiệu luôn dẫn tới sụp nếu khởi tạo quá nhỏ",
+   "Smooth L1 không lồi nên không dùng được để chống sụp",
+   "Nghiệm sụp vẫn có thể là điểm dừng của gradient",
+   "Cận $B_A$ không còn đúng khi đích chỉ nhận hai giá trị"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Ở $w=\\theta=0$, đạo hàm theo mỗi biến có thừa số là biến kia nên đều bằng 0. Định lý so sánh **giá trị** mục tiêu của các nghiệm, không bảo đảm quá trình tối ưu sẽ rời điểm xấu [[re:17]].\n\n\"Luôn dẫn tới sụp\" là quá mạnh: điểm này là yên ngựa, lệch đi một chút theo hướng $w=\\theta$ là thoát.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-t1",
+  "type": "open",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Cho $\\rho$ là Smooth L1 với ngưỡng 1. Biến ngẫu nhiên $a$ (log biên độ của một bin) độc lập với thông tin vị trí và mask.\n\na) Chứng minh $\\min_b \\mathbb E\\,\\rho(a-b)\\ \\ge\\ \\mathbb E\\,\\rho\\!\\left(\\frac{a-a'}2\\right)$ với $a,a'$ độc lập cùng phân bố. Nêu rõ hai tính chất của $\\rho$ mà bạn dùng.\n\nb) Lấy $a\\in\\{-4,0,4\\}$ đều nhau. Tính hai vế.\n\nc) Một mô hình đạt $R_A = 1.6$. Dùng cận $B_A$ thì kết luận được gì? Dùng giá trị chính xác ở vế trái thì kết luận được gì?",
+  "points": 2.0,
+  "reference": "**a)** Dùng $\\rho$ **lồi** và **chẵn**. Với mọi $b$:\n\n$$\\rho\\!\\left(\\frac{a-a'}2\\right) = \\rho\\!\\left(\\frac{(a-b)+(b-a')}2\\right)\\le\\frac{\\rho(a-b)+\\rho(b-a')}2 = \\frac{\\rho(a-b)+\\rho(a'-b)}2.$$\n\nBước giữa là tính lồi, bước cuối là tính chẵn. Lấy kỳ vọng; $a$ và $a'$ cùng phân bố nên vế phải là $\\mathbb E\\,\\rho(a-b)$. Đúng với mọi $b$ nên đúng với $b$ tốt nhất [[re:16]].\n\n**b)** Vế phải: 9 cặp $(a,a')$. Hiệu 0: 3 cặp. Hiệu $\\pm4$: 4 cặp, nửa hiệu 2, $\\rho = 1.5$. Hiệu $\\pm8$: 2 cặp, nửa hiệu 4, $\\rho = 3.5$. Vậy $B_A = (4\\times1.5+2\\times3.5)/9 = 13/9 \\approx 1.444$.\n\nVế trái: theo đối xứng và tính lồi, $b=0$ tối ưu: $\\frac13(3.5+0+3.5) = 7/3\\approx 2.333$.\n\n**c)** $1.6>1.444$: cận $B_A$ không cho kết luận. Nhưng $1.6<2.333$, tức thấp hơn mức tốt nhất của mọi bộ đoán không nhìn nội dung, nên $Z$ **không** sụp hoàn toàn.\n\nNhận xét: cận tính từ dữ liệu dễ ước lượng nhưng lỏng; ở đây chỉ bằng 62% giá trị chính xác.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Câu a: dùng đúng tính lồi tại trung điểm và tính chẵn, rồi lấy kỳ vọng với mọi $b$"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: $B_A = 13/9\\approx1.444$"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: vế trái $7/3\\approx2.333$, có lý do chọn $b=0$"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu c: phân biệt \"cận không kết luận được\" với \"giá trị chính xác thì kết luận được\""
+   }
+  ],
+  "numeric": {
+   "bound": 1.444,
+   "floor": 2.333
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-t2",
+  "type": "open",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Xét bài toán đồ chơi trong Re-JEPA: $V=Y\\in\\{-1,1\\}$ đều nhau, $z=\\theta V$, $\\hat y = wz$, loss $L(w,\\theta) = \\mathbb E\\,\\rho(w\\theta V-Y)$ với $\\rho$ là Smooth L1.\n\na) Viết $L$ theo $u = w\\theta$ khi $0\\le u\\le 1$. Tính gradient theo $w$ và $\\theta$.\n\nb) Xác định loại điểm dừng của $(0,0)$ (cực tiểu, cực đại hay yên ngựa) bằng ma trận Hesse.\n\nc) Chạy gradient flow từ $(\\varepsilon,\\varepsilon)$ và từ $(\\varepsilon,-\\varepsilon)$ với $\\varepsilon>0$ nhỏ. Mỗi trường hợp đi về đâu? Rút ra bài học gì về khởi tạo?",
+  "points": 2.0,
+  "reference": "**a)** $w\\theta V-Y = V(u-1)$, trị tuyệt đối là $1-u\\le1$, nên $L = \\frac12(1-u)^2$.\n\n$$\\frac{\\partial L}{\\partial w} = -(1-u)\\theta,\\qquad \\frac{\\partial L}{\\partial\\theta} = -(1-u)w.$$\n\nTại $(0,0)$ cả hai bằng 0 và $L = 1/2$, khớp paper [[re:17]].\n\n**b)** Gần gốc, cho cả $u<0$ (khi đó $L = \\frac12-u$), khai triển là $L = \\frac12-w\\theta+O(\\|(w,\\theta)\\|^4)$. Ma trận Hesse:\n\n$$\\begin{pmatrix}0&-1\\\\-1&0\\end{pmatrix},$$\n\ntrị riêng $-1$ và $+1$. Một âm một dương: **yên ngựa**. Hướng giảm là $(1,1)$, hướng tăng là $(1,-1)$.\n\n**c)** Gradient flow gần gốc: $\\dot w = \\theta$, $\\dot\\theta = w$.\n\n- Từ $(\\varepsilon,\\varepsilon)$: $w=\\theta = \\varepsilon e^t$ tăng theo hàm mũ rồi tiến tới $u=1$, rủi ro 0. Thoát khỏi điểm sụp.\n- Từ $(\\varepsilon,-\\varepsilon)$: $w = \\varepsilon e^{-t}$, $\\theta = -\\varepsilon e^{-t}$, đi **vào** gốc và kẹt ở nghiệm sụp.\n\nBài học: hướng dẫn vào yên ngựa có độ đo 0, nên khởi tạo ngẫu nhiên hầu như chắc chắn thoát được; nhưng thời gian thoát tỉ lệ $\\ln(1/\\varepsilon)$, nên khởi tạo quá nhỏ khiến mô hình **trông như** đã sụp rất lâu. Vì vậy có số hạng tái tạo không đồng nghĩa với bảo đảm hội tụ từ mọi khởi tạo.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Viết đúng $L=\\frac12(1-u)^2$ và hai đạo hàm có thừa số chéo"
+   },
+   {
+    "points": 0.5,
+    "text": "Hesse có trị riêng $\\pm1$, kết luận yên ngựa"
+   },
+   {
+    "points": 0.5,
+    "text": "Phân tích đúng hai quỹ đạo: $(\\varepsilon,\\varepsilon)$ thoát, $(\\varepsilon,-\\varepsilon)$ kẹt"
+   },
+   {
+    "points": 0.5,
+    "text": "Nêu bài học: rủi ro thấp hơn không bảo đảm tối ưu đến đó; khởi tạo nhỏ thì thoát chậm"
+   }
+  ],
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-t3",
+  "type": "open",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bạn đang tiền huấn luyện một JEPA cho sEMG, lưới 16 kênh × 21 mốc, biểu diễn 200 chiều. Hãy thiết kế bộ theo dõi sụp chạy mỗi 500 bước.\n\na) Vì sao tính độ lệch chuẩn trên **mọi token trộn lẫn** là sai? Cho ví dụ một mô hình đã sụp mà chỉ số này vẫn đẹp.\n\nb) Viết công thức hoặc code cho hai chỉ số đúng: một bắt sụp hoàn toàn, một bắt sụp chiều.\n\nc) Đặt ngưỡng báo động thế nào khi không biết trước giá trị \"bình thường\"?",
+  "points": 2.0,
+  "reference": "**a)** Nếu $Z_{c,t} = h(c,t)$ chỉ phụ thuộc kênh và thời gian, mọi mẫu cho cùng một lưới. Trộn 336 vị trí lại thì độ lệch chuẩn vẫn lớn, vì các vị trí khác nhau. Mô hình đã sụp hoàn toàn có điều kiện mà chỉ số vẫn đẹp. Paper nói thẳng: độ lệch chuẩn trộn vị trí không loại trừ được kiểu sụp này [[re:19]].\n\n**b)** Lấy một lô kiểm định cố định $B$ cửa sổ, $Z\\in\\mathbb R^{B\\times336\\times200}$, trừ trung bình **theo mẫu, tại từng vị trí**:\n\n```python\nZ0 = Z - Z.mean(0, keepdim=True)          # [B, 336, 200], cố định vị trí\nnu = Z0.pow(2).mean(0).sum(-1).mean()     # phương sai theo mẫu, trung bình qua vị trí\n\nflat = Z0.reshape(-1, Z0.shape[-1])       # đã khử vị trí nên gộp được\nlam = torch.linalg.svdvals(flat).pow(2)\np = lam / lam.sum()\neff_rank = torch.exp(-(p * p.clamp_min(1e-12).log()).sum())\n```\n\n- $\\nu\\to0$: sụp hoàn toàn.\n- $\\nu$ ổn nhưng hạng hiệu dụng rất nhỏ (vài chiều trên 200): sụp chiều.\n\n**c)** Dùng mốc tương đối thay cho số tuyệt đối:\n\n- So với chính mô hình lúc khởi tạo ngẫu nhiên trên cùng lô; báo động khi $\\nu$ giảm quá 10 lần.\n- So phương sai theo mẫu với phương sai theo vị trí: tỉ lệ này tụt về 0 là biểu diễn chỉ còn mang vị trí.\n- Kết hợp với loss: loss giảm nhanh **đồng thời** $\\nu$ giảm là dấu hiệu mạnh nhất.\n- Kèm một phép thử chức năng rẻ: linear probe nhỏ trên góc khớp mỗi vài nghìn bước.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Câu a: nêu ví dụ biểu diễn chỉ phụ thuộc vị trí và giải thích vì sao trộn vị trí che mất"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: trừ trung bình theo mẫu tại từng vị trí để đo sụp hoàn toàn"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: có chỉ số phổ hoặc hạng hiệu dụng cho sụp chiều"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu c: ngưỡng tương đối so với khởi tạo hoặc so với phương sai vị trí, kết hợp với xu hướng loss"
+   }
+  ],
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 19
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 15
+   }
+  ],
+  "confidence": "high"
+ }
+]

@@ -26,6 +26,8 @@ def main():
         if not path.is_file() or path.name.startswith("."):
             continue
         rel = path.relative_to(ROOT).as_posix()
+        if rel.startswith("materials/fr/"):  # generated clips and work files, never cited
+            continue
         pages = pdf_pages(path) if path.suffix == ".pdf" else 1
         manifest[rel] = {"pages": pages, "bytes": path.stat().st_size}
     OUT.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")

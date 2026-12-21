@@ -115,6 +115,18 @@
   "url": "https://drive.google.com/file/d/1I7zA3zCbWDxSZPLksBmzUsR59c0sg0ZS/view",
   "public": true
  },
+ "materials/semg/papers/DOLA.pdf": {
+  "url": "https://arxiv.org/pdf/2612.06391v1",
+  "public": true
+ },
+ "materials/semg/papers/EgoLAM.pdf": {
+  "url": "https://arxiv.org/pdf/2611.27290v1",
+  "public": true
+ },
+ "materials/semg/papers/Re-JEPA.pdf": {
+  "url": "https://arxiv.org/pdf/2611.27299v2",
+  "public": true
+ },
  "materials/tthcm/De_cuong_TTHCM_20261.pdf": {
   "url": "https://drive.google.com/file/d/1L52ryGd8p5yzjp_HS0pDMMMPNZt332hZ/view",
   "public": true

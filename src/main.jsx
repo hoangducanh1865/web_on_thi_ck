@@ -15,6 +15,7 @@ const Learn = lazy(() => import('./views/Learn.jsx'));
 function App() {
   const [section, subject, page, arg] = useRoute();
   let view = <Home />;
+  if (section === 'g' && subject) view = <Home key={subject} group={subject} />;
   if (section === 's' && subject) {
     if (page === 'quiz') view = <Quiz key={subject} subject={subject} />;
     else if (page === 'review') view = <Review key={arg} subject={subject} attemptId={arg} />;
@@ -24,7 +25,7 @@ function App() {
   }
   return (
     <>
-      <Header subject={subject} />
+      <Header subject={section === 's' && subject} />
       <main>
         <Suspense fallback={<p class="muted loading">Đang tải…</p>}>{view}</Suspense>
       </main>

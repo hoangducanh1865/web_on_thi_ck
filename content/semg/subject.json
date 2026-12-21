@@ -1,0 +1,183 @@
+{
+  "id": "semg",
+  "name": "sEMG",
+  "code": "4 paper · 8 dạng",
+  "group": "physical-ai",
+  "description": "Học biểu diễn chuyển động khi gần như không có nhãn: lý thuyết theo dạng, trắc nghiệm, tự luận tự chấm và bài thực hành, dựa trên EMG-JEPA, Re-JEPA, EgoLAM và DOLA.",
+  "spaced": [
+    1,
+    3,
+    7,
+    21
+  ],
+  "outlineTitle": "Lý thuyết",
+  "outlineHint": "Đọc xong một dạng thì bấm Luyện để làm ngay các câu của dạng đó.",
+  "papers": {
+    "emg": {
+      "file": "materials/semg/papers/EMG-JEPA.pdf",
+      "title": "EMG-JEPA"
+    },
+    "re": {
+      "file": "materials/semg/papers/Re-JEPA.pdf",
+      "title": "Re-JEPA"
+    },
+    "ego": {
+      "file": "materials/semg/papers/EgoLAM.pdf",
+      "title": "EgoLAM"
+    },
+    "dola": {
+      "file": "materials/semg/papers/DOLA.pdf",
+      "title": "DOLA"
+    }
+  },
+  "docs": [
+    {
+      "file": "materials/semg/papers/EMG-JEPA.pdf",
+      "title": "EMG-JEPA"
+    },
+    {
+      "file": "materials/semg/papers/Re-JEPA.pdf",
+      "title": "Re-JEPA"
+    },
+    {
+      "file": "materials/semg/papers/EgoLAM.pdf",
+      "title": "EgoLAM"
+    },
+    {
+      "file": "materials/semg/papers/DOLA.pdf",
+      "title": "DOLA"
+    }
+  ],
+  "outline": [
+    {
+      "id": "mo-dau",
+      "label": "Cách học và quy ước",
+      "part": "Bắt đầu"
+    },
+    {
+      "id": "d1",
+      "label": "Dạng 1: Tín hiệu và token hoá",
+      "part": "Lý thuyết theo dạng",
+      "topic": "d1"
+    },
+    {
+      "id": "d2",
+      "label": "Dạng 2: Che và rò rỉ thông tin",
+      "part": "Lý thuyết theo dạng",
+      "topic": "d2"
+    },
+    {
+      "id": "d3",
+      "label": "Dạng 3: Chống sụp biểu diễn",
+      "part": "Lý thuyết theo dạng",
+      "topic": "d3"
+    },
+    {
+      "id": "d4",
+      "label": "Dạng 4: Latent action và hiệu theo thời gian",
+      "part": "Lý thuyết theo dạng",
+      "topic": "d4"
+    },
+    {
+      "id": "d5",
+      "label": "Dạng 5: Tách chuyển động đầu",
+      "part": "Lý thuyết theo dạng",
+      "topic": "d5"
+    },
+    {
+      "id": "d6",
+      "label": "Dạng 6: Giải mã có trạng thái",
+      "part": "Lý thuyết theo dạng",
+      "topic": "d6"
+    },
+    {
+      "id": "d7",
+      "label": "Dạng 7: Grounding, probe và policy",
+      "part": "Lý thuyết theo dạng",
+      "topic": "d7"
+    },
+    {
+      "id": "d8",
+      "label": "Dạng 8: Đọc ablation và thiết kế thí nghiệm",
+      "part": "Lý thuyết theo dạng",
+      "topic": "d8"
+    },
+    {
+      "id": "p-emg-jepa",
+      "label": "EMG-JEPA: khi nào nhiều kênh mới có ích",
+      "part": "Tóm tắt từng paper"
+    },
+    {
+      "id": "p-re-jepa",
+      "label": "Re-JEPA: dự đoán biểu diễn trước, tín hiệu sau",
+      "part": "Tóm tắt từng paper"
+    },
+    {
+      "id": "p-egolam",
+      "label": "EgoLAM: tách tay khỏi đầu",
+      "part": "Tóm tắt từng paper"
+    },
+    {
+      "id": "p-dola",
+      "label": "DOLA: hành động là hiệu của hai quan sát",
+      "part": "Tóm tắt từng paper"
+    },
+    {
+      "id": "tra-cuu",
+      "label": "Bảng công thức và mẹo giải nhanh",
+      "part": "Tra cứu"
+    }
+  ],
+  "labs": [
+    {
+      "title": "Bài 1: JEPA nhỏ cho sEMG",
+      "url": "https://colab.research.google.com/github/hoangducanh1865/web_on_thi_ck/blob/web-app/notebooks/semg_1_jepa.ipynb",
+      "description": "Tự cài patch, che khối, kiểm tra rò rỉ, EMA và thước đo sụp. Mỗi bài có ô kiểm tra."
+    },
+    {
+      "title": "Bài 2: Latent action từ hai khung hình",
+      "url": "https://colab.research.google.com/github/hoangducanh1865/web_on_thi_ck/blob/web-app/notebooks/semg_2_latent_action.ipynb",
+      "description": "Tự cài IDM, FDM, lấy hiệu, grounding bằng ít nhãn và đảo gradient; cuối bài kiểm tra xem đối kháng xoá hay chỉ giấu thông tin."
+    }
+  ],
+  "topics": [
+    {
+      "id": "d1",
+      "label": "1. Tín hiệu và token hoá"
+    },
+    {
+      "id": "d2",
+      "label": "2. Che và rò rỉ thông tin"
+    },
+    {
+      "id": "d3",
+      "label": "3. Chống sụp biểu diễn"
+    },
+    {
+      "id": "d4",
+      "label": "4. Latent action và hiệu theo thời gian"
+    },
+    {
+      "id": "d5",
+      "label": "5. Tách chuyển động đầu"
+    },
+    {
+      "id": "d6",
+      "label": "6. Giải mã có trạng thái"
+    },
+    {
+      "id": "d7",
+      "label": "7. Grounding, probe và policy"
+    },
+    {
+      "id": "d8",
+      "label": "8. Đọc ablation và thiết kế thí nghiệm"
+    }
+  ],
+  "exams": [
+    "semg-de-1",
+    "semg-de-2",
+    "semg-de-3",
+    "semg-de-4"
+  ]
+}

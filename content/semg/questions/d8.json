@@ -1,0 +1,369 @@
+[
+ {
+  "id": "semg-d8-01",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Re-JEPA + GPM tốt hơn Re-JEPA + LSTM 5.4–6.0%. Hai cấu hình khác nhau ở: cách đọc token (giữ 96 token hay lấy trung bình), có cổng hay không, có đóng băng 4 epoch đầu hay không, và phần cứng. Kết luận nào được phép?",
+  "options": [
+   "Đóng băng 4 epoch đầu là yếu tố quyết định",
+   "Không kết luận được gì vì phần cứng khác nhau",
+   "Cơ chế cổng giúp giảm sai số khoảng 5.4–6.0%",
+   "Trọn gói GPM tốt hơn trọn gói LSTM"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Bốn thứ thay đổi cùng lúc nên chỉ so được trọn gói. Paper tự ghi đây không phải ablation một yếu tố của cổng hay trạng thái [[re:21]].\n\nPhần cứng khác không làm so sánh vô nghĩa, chỉ thêm một nguồn sai khác. Muốn quy công cho cổng, phải thay cổng bằng cập nhật trực tiếp $S_k=\\mathrm{LN}(\\tilde S_k)$ và giữ nguyên mọi thứ khác.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-02",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bảng ablation của EgoLAM ghi: bỏ loss chuyển động tay, AD còn 0.3502. Chú thích nói dòng này dùng mốc riêng là bản \"đầu gốc\" có AD 0.5592, các dòng khác dùng mô hình chính AD 0.5343. Mức giảm AD đúng của ablation này là bao nhiêu?",
+  "options": [
+   "0.2090",
+   "0.3502",
+   "0.0249",
+   "0.1841"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "So với đúng mốc của nó: $0.5592-0.3502 = 0.2090$.\n\n0.1841 là trừ nhầm mốc 0.5343. Sai khác 0.025 giữa hai mốc đến từ kiểu đầu ra khác nhau, không liên quan tới loss đang xét [[ego:8]] [[ego:11]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-03",
+  "type": "numeric",
+  "topic": "d8",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Probe MSE của DOLA bản đầy đủ là 0.01, 0.10, 0.17, 0.39 trên bốn môi trường. Bản dùng ResNet-34 ImageNet đóng băng là 0.42, 0.42, 0.48, 0.58. Tính mức tăng trung bình. (Làm tròn 2 chữ số thập phân.)",
+  "answer": [
+   0.31
+  ],
+  "tolerance": 0.005,
+  "explanation": "$(0.41+0.32+0.31+0.19)/4 = 1.23/4 = 0.3075\\approx0.31$, khớp cột Avg. Δ [[dola:9]].\n\nĐây là ablation tệ nhất trong bảng, tệ hơn cả bỏ phép lấy hiệu (+0.25). Đọc ra: hiệu của đặc trưng học cho phân loại ảnh không tự động là hiệu hữu ích cho hành động.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-04",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Re-JEPA báo MAE chéo người $6.91\\pm0.83$, LaBraM + GPM $7.27\\pm0.87$, với ± là độ lệch chuẩn **giữa 20 người dùng**. Một bạn nói: \"0.36 nhỏ hơn 0.83 nên không có khác biệt.\" Nhận xét nào đúng?",
+  "options": [
+   "Sai: 0.83 là sai số chuẩn nên khác biệt chắc chắn có ý nghĩa",
+   "Sai cách so: phải xét hiệu trên từng người",
+   "Đúng: chênh lệch phải lớn hơn một độ lệch chuẩn mới đáng kể",
+   "Đúng: cần ít nhất 30 người dùng thì mới so sánh trung bình được"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "0.83 phản ánh người khó và người dễ, thứ ảnh hưởng tới cả hai mô hình như nhau. Trong hiệu theo cặp, phần chung này bị khử: $\\mathrm{Var}(X-Y) = \\mathrm{Var}X+\\mathrm{Var}Y-2\\mathrm{Cov}$. Phải có số liệu từng người mới kết luận được.\n\nCả \"không khác\" lẫn \"chắc chắn khác\" đều chưa có cơ sở từ hai con số trung bình. Paper cũng ghi chữ đậm không phải là ý nghĩa thống kê [[re:7]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-05",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Re-JEPA: thêm tái tạo sau dự đoán (J+R so với J) giảm sai số 4.6%, 8.4%, 7.0%, cùng bộ gộp, cùng GPM, cùng cách đánh giá. Chi tiết nào trong phụ lục khiến bạn vẫn phải dè dặt?",
+  "options": [
+   "Bản J không dùng encoder EMA nên không cùng họ mô hình",
+   "Hai bản được đánh giá trên hai nhóm người dùng khác nhau",
+   "Chưa kiểm toán xong ngân sách tiền huấn luyện của hai bản",
+   "Mức giảm chỉ có ở phần chéo người, không có ở hai phần còn lại"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Phụ lục nói danh tính, số người và số cửa sổ kiểm thử khớp nhau, nhưng việc kiểm toán đầy đủ tiền huấn luyện, số hạng phụ và ngân sách còn đang chờ [[re:20]].\n\nNói cách khác: phía đánh giá sạch, phía huấn luyện chưa chắc sạch. Kết quả vẫn đáng tin hơn so sánh GPM với LSTM, nhưng chưa phải bằng chứng nhân quả hoàn chỉnh.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 20
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-06",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Thử nghiệm robot thật của DOLA: sinh 327 video, nhận 25 kế hoạch, chạy thành công 21. Tỉ lệ kế hoạch được **nhận** trên số video sinh ra là bao nhiêu?",
+  "options": [
+   "7.6%",
+   "13.1%",
+   "6.4%",
+   "84.0%"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$25/327 = 7.6\\%$. Còn 84% là $21/25$: tỉ lệ thực thi **khi đã có** kế hoạch tốt. $21/327 = 6.4\\%$ là tỉ lệ từ video sinh ra đến thành công.\n\nCả ba số đều đúng, nhưng trả lời ba câu hỏi khác nhau. Muốn nói \"robot làm được tác vụ mới từ video sinh ra\", phải nhắc tới khâu lọc [[dola:23]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-07",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "EMG-JEPA kết luận có \"ngưỡng khoảng 16 kênh\" để JEPA có ích. Yếu tố gây nhiễu nào khiến so sánh **giữa** ba cấu hình chưa chặt?",
+  "options": [
+   "Bản 8 kênh không dùng cùng thước đo JA-MAE với hai bản kia",
+   "Thiết bị, số buổi thu và cách gán nhãn cũng khác nhau",
+   "Người kiểm thử có mặt trong tập huấn luyện của bản 110 kênh",
+   "Bản có giám sát dùng kiến trúc khác với bản tiền huấn luyện"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Số buổi huấn luyện là 181, 684, 305; nhãn 8 và 16 kênh từ UmeTrack, nhãn 110 kênh từ hệ bắt chuyển động; ba thiết bị khác nhau [[emg:8]].\n\nTrong mỗi cấu hình thì so sánh lại sạch: cùng kiến trúc, chia theo người, cùng thước đo. Kết luận chắc là \"JEPA giúp ở bộ 16 và bộ 110, không giúp ở bộ 8\"; quy cho **số kênh** là bước suy luận thêm.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-08",
+  "type": "multi",
+  "topic": "d8",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Điều nào sau đây được chính tác giả ghi là **chưa đo**?",
+  "options": [
+   "Rủi ro $R_A$ và cận $B_A$ trên checkpoint Re-JEPA",
+   "Ảnh hưởng của ràng buộc hiệp phương sai trong DOLA",
+   "Ảnh hưởng của chuẩn hoá theo người dùng trong EMG-JEPA",
+   "Đóng góp riêng của loss tương đồng patch trong giai đoạn slot của EgoLAM"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Re-JEPA: các phép đo này \"chưa được điền\" [[re:19]]. EgoLAM: đóng góp riêng của mục tiêu thời gian này không được đo [[ego:3]].\n\nHai mục còn lại có số liệu: bỏ hiệp phương sai trong DOLA không đổi sai số trung bình [[dola:9]]; bỏ chuẩn hoá trong EMG-JEPA làm sai số từ $7.94^\\circ$ lên $9.42^\\circ$ [[emg:9]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 19
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-09",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Khi nhiễu loạn token lân cận, tầng 12 của Re-JEPA phản ứng mạnh hơn tầng 9. Nhưng khi đóng băng encoder, tầng 9 cho sai số theo dõi thấp hơn. Rút ra điều gì?",
+  "options": [
+   "Tầng 12 bị sụp nên phải bỏ khi gộp đặc trưng các tầng",
+   "Tầng càng sâu càng tốt nếu huấn luyện GPM đủ lâu",
+   "Phép nhiễu loạn sai, vì hai kết quả phải cùng chiều",
+   "Nhạy với ngữ cảnh chưa chắc dễ đọc ra chuyển động"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Độ nhạy ngữ cảnh nói biểu diễn phụ thuộc vào xung quanh đến đâu; theo dõi cần thông tin đó **đọc ra được** thành chuyển động. Hai tính chất khác nhau [[re:8]].\n\nThực dụng: đừng mặc định lấy tầng cuối. Quét các tầng bằng đầu đọc rẻ trước khi quyết định.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-10",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Bỏ hai số hạng VICReg, sai số Re-JEPA đổi $+0.03^\\circ$, $-0.02^\\circ$, $+0.11^\\circ$. Câu nào **vượt quá** bằng chứng?",
+  "options": [
+   "Bản không VICReg vẫn tiền huấn luyện và tinh chỉnh được",
+   "Sai số theo dõi sau tinh chỉnh gần như giữ nguyên",
+   "Hai số hạng này không bắt buộc trong cấu hình đã thử",
+   "Tái tạo biên độ và pha là thứ đã ngăn biểu diễn sụp"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Bản không VICReg vẫn còn đích EMA, stop-gradient, loss nhất quán ngữ cảnh và tái tạo. Không biết thứ nào trong đó giữ cho biểu diễn khỏi sụp; paper cũng nói thí nghiệm này không cô lập được vai trò của tái tạo [[re:19]].\n\nBa câu còn lại chỉ mô tả lại điều đã quan sát.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 19
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-t1",
+  "type": "open",
+  "topic": "d8",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Thiết kế thí nghiệm kiểm chặt chẽ giả thuyết: *\"JEPA chỉ có ích cho sEMG khi số kênh đủ lớn, vì cần tương quan giữa các kênh.\"* Bạn có bộ dữ liệu 110 kênh với nhãn từ hệ bắt chuyển động.\n\na) Tách giả thuyết thành hai mệnh đề kiểm được riêng.\n\nb) Mô tả các điều kiện, biến cố định, thước đo, số lần lặp.\n\nc) Vẽ (bằng lời) đồ thị kỳ vọng nếu giả thuyết đúng, và hai dạng đồ thị khác sẽ bác bỏ nó.\n\nd) Thí nghiệm giả lập 8 kênh trong paper khác thí nghiệm của bạn ở điểm nào?",
+  "points": 2.0,
+  "reference": "**a)** (1) Mức cải thiện của JEPA so với học có giám sát **tăng theo số kênh**. (2) Nguyên nhân là **tương quan giữa kênh**, không phải lượng dữ liệu hay cỡ mô hình.\n\n**b)** Cho mệnh đề 1:\n\n- Từ **cùng** bản ghi 110 kênh, lấy mẫu thưa đều quanh cổ tay còn 8, 16, 32, 64, 110 kênh. Người dùng, buổi thu, nhãn giống hệt nhau, nên khử được mọi yếu tố nhiễu của so sánh giữa ba thiết bị [[emg:8]].\n- Mỗi số kênh: huấn luyện có giám sát từ đầu và JEPA + tinh chỉnh, cùng kiến trúc, cùng ngân sách.\n- Ít nhất 3 seed; nhiều cách chọn tập con kênh ở mức 8 và 16, vì vị trí chọn cũng ảnh hưởng.\n- Thước đo: hiệu JA-MAE (giám sát − JEPA) **theo cặp trên từng người kiểm thử**, kèm khoảng tin cậy bootstrap theo người.\n\nCho mệnh đề 2, giữ 110 kênh và phá tương quan không gian:\n\n- Hoán vị thời gian khác nhau cho từng kênh ở khâu tiền huấn luyện (giữ phổ từng kênh, mất quan hệ giữa kênh).\n- Chỉ dùng đích cross-time, bỏ cross-channel và double-cross.\n- Nếu tương quan kênh là nguyên nhân thì lợi ích của JEPA phải giảm về gần mức 8 kênh.\n\nThước canh cửa: bản có giám sát **không** đổi nhiều khi chỉ thay đổi khâu tiền huấn luyện, vì nó không dùng khâu đó.\n\n**c)** Trục hoành: số kênh. Trục tung: mức cải thiện nhờ JEPA.\n\n- Ủng hộ: gần 0 ở 8, tăng dần, rồi có thể bão hoà.\n- Bác bỏ dạng 1: đường nằm ngang khác 0: JEPA có ích như nhau, kết quả 8 kênh trong paper do dữ liệu hoặc thiết bị.\n- Bác bỏ dạng 2: tăng theo số kênh nhưng phá tương quan không làm mất lợi ích: mệnh đề 1 đúng, mệnh đề 2 sai.\n\n**d)** Paper chiếu 8 điện cực lên lưới 110 kênh rồi dùng tín hiệu giả lập để **thêm dữ liệu** cho bài toán 8 kênh thật, đánh giá trên thiết bị 8 kênh [[emg:10]]. Kết quả nói rằng thêm dữ liệu giả lập không cứu được. Nó không cho đường cong theo số kênh trên cùng người và cùng nhãn.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Câu a: tách \"tăng theo số kênh\" khỏi \"do tương quan kênh\""
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: lấy mẫu thưa từ cùng bản ghi, so theo cặp trên người, nhiều seed"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: có can thiệp phá tương quan kênh mà giữ số kênh"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu c, d: nêu được kết quả bác bỏ và chỗ khác với giả lập trong paper"
+   }
+  ],
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-t2",
+  "type": "open",
+  "topic": "d8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Sáu câu tóm tắt về bốn paper dưới đây đều nghe hợp lý. Với mỗi câu: đúng hay sai? Nếu sai, sửa lại và chỉ ra trang chứng minh.\n\n1. Re-JEPA che một patch thì patch bên cạnh chỉ làm lộ 60 ms, nên 40 ms còn lại vẫn là câu đố.\n2. Loss tương đồng của EgoLAM so các **slot** của khung trước với slot của khung sau.\n3. JEPA không tái tạo tín hiệu, nên Re-JEPA cũng không có đích nào trong không gian tín hiệu.\n4. EMG-JEPA dùng tích chập để nhúng patch vì tích chập gom được mẫu cục bộ.\n5. DOLA có linear probe tốt nhất trên cả bốn môi trường.\n6. Sau khi huấn luyện, EgoLAM vẫn cần tư thế đầu để loại chuyển động camera.",
+  "points": 2.0,
+  "reference": "Cả sáu câu đều **sai**.\n\n1. Patch trái lộ 60 ms đầu, patch phải lộ 60 ms cuối; hợp lại là trọn 100 ms. Vì thế Re-JEPA che mọi patch chạm vùng vật lý, không che từng patch [[re:5]].\n2. Loss tính giữa **các patch**: với mỗi patch nguồn, đoán phân bố trên các patch của khung sau có đặc trưng DINO giống nó; loss là cross-entropy [[ego:3]]. Slot chỉ là biểu diễn trung gian.\n3. Re-JEPA dự đoán biểu diễn trước, rồi từ biểu diễn dự đoán khôi phục log biên độ và pha Fourier [[re:5]]. Đích đó nằm trong không gian tín hiệu, dù không phải dạng sóng gốc.\n4. EMG-JEPA dùng **MLP từng patch**, và tránh tích chập vì thông tin token bị che lọt sang token kề [[emg:5]]. Tích chập chỉ xuất hiện trong ablation: $8.10^\\circ$ so với $7.94^\\circ$ [[emg:9]].\n5. Tốt nhất ở **ba** trên bốn; trên VizDoom, DiLA đạt 0.31 còn DOLA 0.39 [[dola:6]].\n6. Chuyển động đầu chỉ dùng khi huấn luyện, cho FDM và đầu đối kháng. Lúc lấy mã chỉ cần hai ảnh RGB [[ego:3]].\n\nCách soi chung: với mỗi mũi tên trên hình vẽ, hỏi \"đại lượng này tính trên cái gì, ở giai đoạn nào?\". Phần lớn lỗi trình bày là lẫn đơn vị (slot với patch), lẫn giai đoạn (huấn luyện với suy luận) hoặc lấy tính chất của cả họ phương pháp gán cho một thành viên.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Bác đúng câu 1 và 3 về Re-JEPA, có lý do"
+   },
+   {
+    "points": 0.5,
+    "text": "Bác đúng câu 2 và 6 về EgoLAM: patch thay cho slot; tư thế đầu chỉ dùng lúc huấn luyện"
+   },
+   {
+    "points": 0.5,
+    "text": "Bác đúng câu 4 về EMG-JEPA và nêu lý do rò rỉ"
+   },
+   {
+    "points": 0.5,
+    "text": "Bác đúng câu 5 về DOLA kèm số của VizDoom"
+   }
+  ],
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ }
+]

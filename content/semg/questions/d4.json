@@ -1,0 +1,395 @@
+[
+ {
+  "id": "semg-d4-01",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trên Push-T, khi huấn luyện **không có nhãn hành động**, linear probe từ $z$ sang hành động thật của gần như mọi phương pháp chỉ nhỉnh hơn đoán trung bình. Giải thích nào đúng bản chất?",
+  "options": [
+   "Mọi phép đổi biến khả nghịch của $z$ đều cho cùng loss",
+   "Linear probe luôn thất bại khi $z$ có nhiều chiều hơn hành động",
+   "Mô hình chưa hội tụ, huấn luyện lâu hơn thì linear probe sẽ tự tốt lên",
+   "Push-T quá khó nên thông tin hành động không có trong video"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Nếu $(q,p)$ là nghiệm thì $(\\varphi\\circ q,\\ p(\\cdot,\\varphi^{-1}(\\cdot)))$ cũng là nghiệm với cùng loss. Mục tiêu chỉ nhìn quan sát không phân biệt được chúng [[dola:5]].\n\nThông tin hành động **có** trong video: thêm 5% nhãn, sai số của DOLA từ 0.84 xuống 0.01.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-02",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Giả sử trong DOLA $z$ có **cùng số chiều** với $s$ và IDM học được hàm đồng nhất $z_t = \\Delta s_t$. Xét riêng loss động học $\\mathcal L_{dyn}$. Điều gì đúng?",
+  "options": [
+   "Loss về 0 chỉ khi encoder đã sụp thành hằng số",
+   "Loss về 0 chứng tỏ $z$ đã khớp hành động thật",
+   "Loss về đúng 0 dù $z$ chưa chắc là hành động",
+   "Loss không thể về 0 vì FDM là nhân quả, không thấy $s_{t+1}$"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Cộng dồn: $\\hat s_{t+k} = s_t+\\sum\\Delta s = s_{t+k}$. FDM chỉ việc cộng, không cần học động học nào.\n\nVậy lấy hiệu không tự nó tạo ra \"hành động\". Trong DOLA, cổ chai 128 chiều, 5% nhãn đi qua đầu tuyến tính và encoder học chung mới định hình $z$ [[dola:4]]. Nghiệm này cũng không cần encoder sụp, nên theo dõi sụp thôi chưa đủ.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-03",
+  "type": "numeric",
+  "topic": "d4",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "DOLA so đầu vào thô và đầu vào hiệu ở cửa sổ ngắn nhất ($h=2$), đo bằng điểm policy:\n\n| | Push-T | LIBERO | MimicGen | VizDoom |\n|---|---|---|---|---|\n| Thô | 0.09 | 0.38 | 0.20 | 1.00 |\n| Hiệu | 0.59 | 0.82 | 0.85 | 0.99 |\n\nMức tăng trung bình qua bốn môi trường khi đổi từ thô sang hiệu là bao nhiêu? (Điểm tuyệt đối, làm tròn 3 chữ số.)",
+  "answer": [
+   0.395
+  ],
+  "tolerance": 0.001,
+  "explanation": "$(0.50+0.44+0.65-0.01)/4 = 1.58/4 = 0.395$.\n\nVì chỉ có một cặp khung nên không còn ngữ cảnh thời gian hay dự đoán tự hồi quy; mức tăng này tách riêng được đóng góp của phép lấy hiệu [[dola:24]]. Trung bình cũng che mất việc VizDoom không hề tăng.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-04",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "DOLA và EgoLAM đều dùng hiệu theo thời gian. Khác nhau cơ bản ở đâu?",
+  "options": [
+   "DOLA dùng hiệu khi suy luận, EgoLAM chỉ dùng hiệu khi huấn luyện",
+   "DOLA trừ trước IDM, EgoLAM trừ sau khi IDM đã xem cả hai khung",
+   "DOLA lấy hiệu của mã $z$, EgoLAM lấy hiệu của đặc trưng khung hình",
+   "DOLA lấy hiệu trên điểm ảnh, EgoLAM lấy hiệu trên đặc trưng của encoder"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "DOLA: $z = q(\\Delta s)$, IDM không bao giờ thấy trạng thái tuyệt đối [[dola:3]]. EgoLAM: IDM xử lý chung hai bộ slot, truy vấn tay gom đặc trưng từng khung, rồi $z = f(q_{t+\\Delta}-q_t)$ [[ego:3]].\n\nCách của EgoLAM cho phép dùng bối cảnh để biết **nên nhìn vào đâu**, còn đường ra $z$ vẫn là một hiệu.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-05",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bạn đưa **cùng một ảnh hai lần** vào EgoLAM và thấy mã $z$ khác vector 0. Cách hiểu nào đúng?",
+  "options": [
+   "Bình thường: đó là \"điểm 0\" của mã, phải trừ đi khi đo độ nhạy",
+   "Bộ slot không ổn định nên cần huấn luyện lại phần slot",
+   "Mã đang chứa chuyển động đầu còn sót lại sau huấn luyện đối kháng",
+   "Mô hình lỗi: không có chuyển động thì $z$ phải bằng 0"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Phép chiếu cuối có bias, nên hiệu bằng 0 vẫn cho một vector khác 0. EgoLAM định nghĩa mọi khoảng cách so với mã của cặp khung giống nhau, đúng vì lý do này [[ego:5]].\n\nHai khung giống hệt thì cũng không có chuyển động đầu để mà sót.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-06",
+  "type": "multi",
+  "topic": "d4",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trong trường hợp lý tưởng $s_t = c+g(x_t)$, phép lấy hiệu $\\Delta s$ khử được những gì?",
+  "options": [
+   "Chuyển động của một người khác trong khung hình",
+   "Danh tính của vật (hình dạng, chất liệu) khi vật chỉ dịch chuyển, nếu nó nằm trong $c$",
+   "Màu nền và vật đứng yên suốt cửa sổ",
+   "Dịch chuyển ảnh do camera xoay"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Hiệu khử mọi thứ nằm trong $c$, tức không đổi giữa hai khung. Camera xoay và người khác di chuyển làm $g(x_t)$ đổi nên vẫn ở lại trong $\\Delta s$.\n\nDOLA cũng nêu rõ: thay đổi hình ảnh còn phản ánh tác tử khác, động lực của vật và chuyển động camera, nên cần thêm ít nhãn hành động [[dola:2]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 2
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-07",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "DOLA giữ IDM **hai chiều** dù biết nó có thể tạo đường tắt. Đường tắt đó là gì?",
+  "options": [
+   "$z_t$ mang nhãn hành động của mẫu có nhãn sang mẫu không nhãn",
+   "FDM nhìn được $s_{t+1}$ thật qua attention nên không cần $z_t$",
+   "IDM chép nguyên ảnh $o_t$ vào $z_t$ nên FDM không cần encoder",
+   "$z_t$ giấu thông tin các bước sau $t$ cho FDM"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "FDM bị che nhân quả, nhưng nó nhận $z_t$ do một IDM nhìn được cả $\\Delta s_{t+1},\\dots$ sinh ra. Thông tin tương lai có thể đi vòng qua $z$ [[dola:24]].\n\nIDM nhân quả chặn được đường này nhưng probe kém đi (LIBERO 0.10 → 0.20), nên tác giả chọn giữ hai chiều và coi đó là một sự đánh đổi.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 24
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-08",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vì sao bắt FDM **tự hồi quy** qua $h$ bước lại có thể cho $z$ tốt hơn so với đoán từng bước từ trạng thái thật?",
+  "options": [
+   "Bỏ được stop-gradient nên encoder nhận gradient mạnh hơn",
+   "FDM thấy trạng thái thật nhiều lần hơn nên học nhanh hơn",
+   "Sai sót trong $z$ dồn lại qua các bước và bị phạt",
+   "Đoán từng bước thì không tính được loss khi thiếu nhãn"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Với trạng thái thật ở mỗi bước, $s_{t+1}$ gần bằng $s_t$ nên FDM đoán khá đúng dù $z$ nghèo nàn. Khi chỉ có $s_t$ đầu tiên, muốn đúng ở bước thứ $h$ thì chuỗi $z$ phải mang đủ thay đổi.\n\nSố liệu: bỏ tự hồi quy làm VizDoom tệ đi từ 0.39 lên 0.56, ba môi trường kia gần như không đổi [[dola:9]]. Lợi ích phụ thuộc môi trường.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-09",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hồi quy tuyến tính từ latent action $z$ sang **trạng thái** (không phải hành động) cho $R^2$ giảm từ 0.59 xuống 0.22 khi DOLA chuyển sang dùng hiệu. Đây là tin tốt hay xấu?",
+  "options": [
+   "Xấu: biểu diễn mất hơn một nửa thông tin hữu ích",
+   "Xấu: policy cần trạng thái, mà giờ không đọc được từ $z$",
+   "Trung tính: $R^2$ không so được giữa hai mô hình",
+   "Tốt: $z$ bớt chứa trạng thái tuyệt đối"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Latent action nên trả lời \"điều gì vừa thay đổi\", không phải \"đang ở đâu\". $R^2$ trạng thái thấp cho thấy $z$ ít lẫn bối cảnh hơn [[dola:24]].\n\nPolicy vẫn có trạng thái: nó nhìn thẳng vào quan sát. $z$ chỉ là đích để policy bắt chước.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-10",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong EgoLAM, một bạn thay $z = f(q_{t+\\Delta}-q_t)$ bằng $z = f([q_t;\\,q_{t+\\Delta}])$ (ghép thay vì trừ) để \"giữ nhiều thông tin hơn\". Rủi ro chính là gì?",
+  "options": [
+   "FDM không nhận được gradient vì phép ghép không khả vi",
+   "Số chiều của $z$ tăng gấp đôi nên không so được với mô hình khác",
+   "$z$ có thể chép bối cảnh của khung sau thay vì chuyển động",
+   "$z$ không thể mang chuyển động vì mạng $f$ không biết làm phép trừ"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Phép trừ là một ràng buộc: mọi thứ chung cho hai khung bị triệt tiêu trước khi tới $z$. Ghép thì mở lại đường cho $q_{t+\\Delta}$ tuyệt đối, và loss dự đoán rất thích đường đó [[ego:3]].\n\nMạng $f$ thừa sức học phép trừ; vấn đề là nó **không bị buộc** phải làm vậy. Số chiều ra của $f$ vẫn 128.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-t1",
+  "type": "open",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Xét LAM tuyến tính: $z = Dx$ với $x=\\Delta s$, và $\\hat s_{t+1} = s_t+Bz$. Đầu hành động $\\hat a = Ez+c$, chỉ khớp trên mẫu có nhãn; $z$ có 128 chiều.\n\na) Chứng minh loss động học không phân biệt được $(D,B)$ với $(MD, BM^{-1})$ khi $M$ khả nghịch.\n\nb) Thêm $\\mathcal L_{act}$. Loss tổng có xác định được duy nhất $z$ không? Vậy grounding thật ra mang lại điều gì?\n\nc) Cần ít nhất bao nhiêu mẫu có nhãn độc lập để $E, c$ xác định duy nhất cho mỗi chiều hành động? Push-T có 206 tập phim, 5% là khoảng bao nhiêu tập? Theo bạn, vì sao từng ấy vẫn đủ?",
+  "points": 2.0,
+  "reference": "**a)** $BM^{-1}\\cdot MDx = BDx$ với mọi $x$, nên $\\hat s_{t+1}$ và loss giống hệt. Tập nghiệm có ít nhất cả một họ $GL(128)$ [[dola:5]].\n\n**b)** Vẫn **không** duy nhất: chọn $E' = EM^{-1}$ thì $E'z' = Ez$. Điều grounding mang lại là ràng buộc *tồn tại* một hàm tuyến tính đọc được $a$ từ $z$. Trong lớp tuyến tính, $BD$ và $ED$ là những thứ được xác định, còn từng ma trận thì không. Với mạng phi tuyến, grounding loại các mã $z' = \\varphi(z)$ mà hành động bị cuộn lại, không đọc được bằng hàm tuyến tính. Đó đúng là thứ linear probe đo.\n\n**c)** Mỗi chiều hành động có 128 hệ số và một hằng số: 129 ẩn, nên cần ít nhất 129 mẫu độc lập tuyến tính.\n\n$5\\%\\times206 \\approx 10.3$ tập phim. Mỗi tập gồm rất nhiều bước chuyển nên số mẫu vượt xa 129, dù các bước liền nhau tương quan mạnh. Ngoài ra $z$ không tự do hoàn toàn: phần không nhãn (90% dữ liệu) đã ép nó mô tả thay đổi, nên nhãn chỉ còn việc xoay trục cho đúng.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Câu a: chỉ ra $BM^{-1}MD = BD$ nên loss bất biến"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: vẫn còn tự do $M$; grounding chỉ ép hành động đọc được tuyến tính từ $z$"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu c: 129 ẩn cho mỗi chiều hành động; khoảng 10 tập phim"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu c: giải thích nhờ nhiều bước mỗi tập và nhờ dữ liệu không nhãn đã định hình $z$"
+   }
+  ],
+  "numeric": {
+   "unknowns": 129,
+   "episodes": 10.3
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-t2",
+  "type": "open",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một LAM kiểu DOLA đạt $\\mathcal L_{dyn}\\approx0$ rất nhanh và biểu diễn khung hình **không** sụp. Bạn nghi mô hình đang gian lận.\n\na) Liệt kê ba cách $z$ có thể cho loss thấp mà không phải là hành động, kèm cơ chế trong kiến trúc cho phép mỗi cách.\n\nb) Với mỗi cách, đề xuất một phép đo trên mô hình đã đóng băng để phát hiện.\n\nc) Nêu một thay đổi thiết kế chặn mỗi cách và cái giá phải trả.",
+  "points": 2.0,
+  "reference": "| Cách gian lận | Cơ chế cho phép | Phép đo | Cách chặn | Cái giá |\n|---|---|---|---|---|\n| Chép nguyên hiệu đặc trưng: $z\\approx\\Delta s$ | Cổ chai quá rộng, FDM chỉ việc cộng | Hồi quy $\\Delta s$ từ $z$: $R^2$ gần 1; hạng hiệu dụng của $z$ gần bằng của $\\Delta s$ | Thu hẹp $z$ hoặc lượng tử hoá | Mất chuyển động nhỏ. EgoLAM ở 16 chiều kém rõ [[ego:11]] |\n| Chép bối cảnh | IDM nhìn đặc trưng tuyệt đối | $R^2$ từ $z$ sang trạng thái; so mã của hai cảnh khác nhau nhưng cùng chuyển động | Đưa hiệu vào IDM [[dola:24]] | IDM khó biết nên chú ý vào đâu |\n| Chép tương lai | IDM hai chiều | Giữ nguyên đoạn đầu, đổi các khung sau $t+1$, xem $z_t$ đổi bao nhiêu | IDM nhân quả | Probe kém: LIBERO 0.10 → 0.20 [[dola:9]] |\n\nCách kiểm chung, độc lập với cơ chế: linear probe sang hành động trên dữ liệu giữ riêng, và **hoán vị** $z$ giữa các mẫu. Nếu hoán vị $z$ mà loss của FDM hầu như không đổi thì FDM không hề dùng $z$.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Nêu đủ ba đường: cổ chai rộng, bối cảnh, tương lai"
+   },
+   {
+    "points": 0.5,
+    "text": "Gắn đúng mỗi đường với một chi tiết kiến trúc"
+   },
+   {
+    "points": 0.5,
+    "text": "Mỗi đường có một phép đo cụ thể chạy được trên mô hình đóng băng"
+   },
+   {
+    "points": 0.5,
+    "text": "Mỗi cách chặn có kèm cái giá, tốt nhất là có số liệu từ paper"
+   }
+  ],
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 24
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-t3",
+  "type": "open",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Viết code PyTorch (hoặc code giả đủ chi tiết) cho **một bước huấn luyện** kiểu DOLA.\n\nĐầu vào: ảnh `o` dạng `[B, h, C, H, W]`, hành động `a` dạng `[B, h-1, A]`, cờ `has_label` dạng `[B]`. Có sẵn các module `enc`, `idm`, `fdm_step(s_hist, z_hist)` (trả về trạng thái kế tiếp), `head`.\n\nYêu cầu: hiệu đặc trưng, FDM tự hồi quy, stop-gradient, loss hành động chỉ trên mẫu có nhãn, ràng buộc hiệp phương sai 0.01. Chú thích shape ở mỗi dòng quan trọng.",
+  "points": 2.0,
+  "reference": "```python\ndef train_step(o, a, has_label):\n    B, h = o.shape[:2]\n    s  = enc(o.flatten(0, 1)).view(B, h, -1)      # [B, h, D]\n    ds = s[:, 1:] - s[:, :-1]                     # [B, h-1, D]\n    z  = idm(ds)                                  # [B, h-1, 128], hai chiều\n\n    # tự hồi quy: chỉ s[:, 0] là thật\n    hist = [s[:, 0]]\n    for k in range(h - 1):\n        hist.append(fdm_step(torch.stack(hist, 1), z[:, :k + 1]))   # [B, D]\n    s_hat = torch.stack(hist[1:], 1)              # [B, h-1, D]\n    loss_dyn = F.mse_loss(s_hat, s[:, 1:].detach())\n\n    err = (head(z) - a).pow(2).mean((1, 2))       # [B]\n    w = has_label.float()\n    loss_act = (err * w).sum() / w.sum().clamp_min(1)   # lô không nhãn cho 0\n\n    f = s.flatten(0, 1)                           # [B*h, D]\n    f = f - f.mean(0)\n    cov = f.T @ f / (f.shape[0] - 1)              # [D, D]\n    off = cov - torch.diag(torch.diag(cov))\n    loss_cov = off.pow(2).sum() / f.shape[1]\n\n    return loss_dyn + loss_act + 0.01 * loss_cov\n```\n\nNhững chỗ hay sai:\n\n- `detach` phải nằm ở **đích**, không phải ở `s_hat` [[dola:3]].\n- Chia `loss_act` cho số mẫu có nhãn, không phải cho $B$; nếu không, lô ít nhãn sẽ bị hạ trọng số. `clamp_min(1)` tránh chia cho 0.\n- FDM lúc lặp nhận dự đoán của chính nó, không nhận `s[:, k]`.\n- Ràng buộc hiệp phương sai đặt trên đặc trưng của encoder, theo đúng paper [[dola:4]], không phải trên $z$.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Tính hiệu đặc trưng rồi mới đưa vào IDM, đúng shape `[B, h-1, D]`"
+   },
+   {
+    "points": 0.5,
+    "text": "Vòng lặp tự hồi quy chỉ dùng trạng thái thật đầu tiên; stop-gradient đặt ở đích"
+   },
+   {
+    "points": 0.5,
+    "text": "Loss hành động có mặt nạ, chia đúng mẫu số, không chia cho 0"
+   },
+   {
+    "points": 0.5,
+    "text": "Hiệp phương sai trên đặc trưng encoder, bỏ đường chéo, hệ số 0.01"
+   }
+  ],
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ }
+]

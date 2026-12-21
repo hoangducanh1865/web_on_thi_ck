@@ -1,5 +1,6 @@
 {
-  "subjects": ["dl", "xstk", "lsd", "tthcm", "ktct", "hgy", "fr"],
+  "subjects": ["dl", "xstk", "lsd", "tthcm", "ktct", "hgy", "fr", "semg"],
+  "groups": [{ "id": "physical-ai", "name": "Physical AI", "description": "Học từ paper như học một môn: lý thuyết theo dạng, bài tập và thực hành. Hiện có nhánh sEMG." }],
   "exams": {
     "term": "Học kỳ 1 năm học 2026–2027 (kỳ 20261)",
     "items": [

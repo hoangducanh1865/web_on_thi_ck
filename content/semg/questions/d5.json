@@ -1,0 +1,392 @@
+[
+ {
+  "id": "semg-d5-01",
+  "type": "numeric",
+  "topic": "d5",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Cổ tay đứng yên cách tâm quay của đầu 60 cm. Đầu quay $15^\\circ$, không tịnh tiến. Nếu quên đưa về cùng hệ toạ độ, nhãn chuyển động tay sẽ có dịch chuyển giả dài bao nhiêu **cm**? (Làm tròn 1 chữ số thập phân.)",
+  "answer": [
+   15.7
+  ],
+  "tolerance": 0.1,
+  "explanation": "Trong hệ gắn với đầu, tay chạy trên cung tròn bán kính 60 cm, góc $15^\\circ$. Độ dài dây cung: $2\\times60\\times\\sin7.5^\\circ = 15.7$ cm.\n\nNhẩm: $r\\theta = 60\\times0.262 = 15.7$. EgoLAM tránh lỗi này bằng cách đưa tư thế tay lúc sau về hệ đầu lúc trước [[ego:3]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-02",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hệ đầu lúc sau $H_2$ có tư thế trong hệ đầu lúc trước $H_1$ là $R = \\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}$, $t = (0.1, 0, 0)$. Cổ tay đo được $p_1^{H_1} = (0.2, 0, 0.4)$ và $p_2^{H_2} = (0, -0.2, 0.4)$ (mét). Dịch chuyển thật của cổ tay trong hệ $H_1$ là:",
+  "options": [
+   "(0, 0, 0)",
+   "(0.1, 0, 0)",
+   "(−0.2, −0.2, 0)",
+   "(−0.1, 0, 0)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$Rp_2 = (0.2, 0, 0.4)$. Cộng $t$: $(0.3, 0, 0.4)$. Trừ $p_1$: $(0.1, 0, 0)$, tức tay đi 10 cm theo trục $x$.\n\n$(−0.2,−0.2,0)$ là trừ thẳng hai số đo khác hệ. $(0,0,0)$ là quên cộng $t$: khi đó ta tưởng tay đứng yên, trong khi thật ra tay đã đi **cùng** với đầu.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-03",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Lớp đảo gradient có $\\gamma = 0.5$, trọng số loss đối kháng $\\lambda_{adv} = 0.2$. Ở một mẫu, $\\partial\\mathcal L_{adv}/\\partial z = 0.4$ (tính như không có GRL). Phần gradient mà **encoder** nhận được từ số hạng này là bao nhiêu?",
+  "options": [
+   "$-0.20$",
+   "$0.04$",
+   "$-0.04$",
+   "$-0.08$"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Encoder nhận $-\\gamma\\lambda_{adv}\\,\\partial\\mathcal L_{adv}/\\partial z = -0.5\\times0.2\\times0.4 = -0.04$ [[ego:4]].\n\nĐầu đoán camera thì nhận gradient bình thường, chỉ nhân $\\lambda_{adv}$: nó học đoán giỏi hơn, còn encoder học giấu kỹ hơn.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-04",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hai phép quay cổ tay (dự đoán và thật) thoả $\\mathrm{tr}(\\hat R^\\top R) = 2.6$. Sai số trắc địa giữa chúng xấp xỉ bao nhiêu độ?",
+  "options": [
+   "25.8°",
+   "53.1°",
+   "36.9°",
+   "18.4°"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$\\cos\\theta = (2.6-1)/2 = 0.8$, $\\theta = 36.9^\\circ$.\n\nMốc để nhẩm: trace 3 là $0^\\circ$, trace 1 là $90^\\circ$, trace $-1$ là $180^\\circ$. EgoLAM báo sai số quay bằng đại lượng này [[ego:12]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-05",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đo độ nhạy trên 3 mẫu. Khoảng cách mã khi bóp méo ảnh: 1, 2, 9. Khoảng cách mã ở bước chuyển thật: 2, 4, 6. Theo định nghĩa của EgoLAM, IC-camera bằng bao nhiêu?",
+  "options": [
+   "1.00",
+   "0.50",
+   "2.00",
+   "0.92"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "IC là tỉ số của hai **trung vị**: $2/4 = 0.5$ [[ego:5]].\n\nDùng trung bình sẽ ra $4/4 = 1$, vì mẫu ngoại lai 9 kéo lên. Lấy trung bình của từng tỉ số ra $(0.5+0.5+1.5)/3 = 0.83$, cũng khác. Định nghĩa bằng trung vị nên ít bị vài cảnh lạ chi phối.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-06",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "LAPA-DINOv2 có AD $R^2 = -0.1118$, IC-camera $1.0018$, IC-ánh sáng $1.0014$. Chẩn đoán nào hợp lý nhất?",
+  "options": [
+   "Mã là hằng số nên mọi khoảng cách đều bằng 0",
+   "Không đọc được tay, lại nhạy với mọi can thiệp",
+   "Mã chứa tay rất tốt nhưng lẫn thêm chuyển động camera",
+   "Mã rất bền vì hai chỉ số IC gần như bằng nhau"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$R^2$ âm: đọc chuyển động tay còn tệ hơn đoán trung bình. IC $\\approx 1$: đổi ánh sáng hay bóp méo ảnh làm mã lệch ngang với một hành động thật [[ego:7]].\n\nNếu mã là hằng số thì mẫu số của IC bằng 0 và tỉ số không xác định [[ego:5]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-07",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "EgoLAM bỏ đầu vào camera của FDM (thay bằng token \"thiếu điều kiện\"), vẫn giữ nhãn tay đã đưa về cùng hệ và vẫn giữ loss đối kháng. AD rơi từ 0.5343 xuống **0.2242**, nặng hơn cả bỏ hẳn đối kháng (0.4660). Giải thích nào hợp lý nhất?",
+  "options": [
+   "FDM đòi $z$ chở chuyển động đầu, còn đối kháng lại cấm",
+   "Nhãn chuyển động tay bị tính sai hệ toạ độ khi thiếu camera",
+   "Đầu đối kháng mất nhãn chuyển động đầu nên không còn tác dụng",
+   "FDM hỏng nên IDM không còn nhận được gradient nào để học"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "FDM phải giải thích ảnh khung sau. Không ai cho nó biết đầu quay thế nào thì nguồn duy nhất là $z$, trong khi loss đối kháng phạt $z$ vì để lộ camera. Hai lực kéo ngược nhau làm hỏng cả phần tay.\n\nĐề đã nói nhãn tay và đối kháng được giữ nguyên, nên hai phương án về nhãn bị loại. IDM còn nhận gradient từ loss chuyển động tay và loss vùng tay. Paper chỉ báo số liệu [[ego:11]]; cơ chế giằng co là cách giải thích hợp lý, chưa được đo riêng.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-08",
+  "type": "multi",
+  "topic": "d5",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Khi đã huấn luyện xong và chỉ cần lấy $z$ từ hai ảnh RGB, những phần nào của EgoLAM **không** còn cần đến?",
+  "options": [
+   "Bộ mã hoá slot đóng băng",
+   "Đầu đoán camera cùng lớp đảo gradient",
+   "Mô hình động học thuận (FDM)",
+   "Chuyển động đầu đo được $n_t$"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Lúc suy luận chỉ cần DINO đóng băng, bộ mã hoá slot và IDM với truy vấn tay. Không cần nhãn tư thế, không cần dự đoán tương lai [[ego:3]].\n\nNhờ vậy, camera chỉ là chi phí lúc **huấn luyện**: video không có tư thế đầu vẫn dùng được khi gán mã.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-09",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Một bạn cài đối kháng nhưng **quên lớp GRL**: tổng loss vẫn có $+\\lambda_{adv}\\mathcal L_{adv}$, đầu $g_{cam}$ đọc thẳng $z$. Kết quả là gì?",
+  "options": [
+   "Không có gì khác, vì đầu $g_{cam}$ vẫn được huấn luyện bình thường",
+   "Encoder bỏ qua số hạng này vì gradient qua $g_{cam}$ bằng 0",
+   "Encoder học làm cho chuyển động đầu **dễ** đọc hơn từ $z$",
+   "Loss phân kỳ vì hai mạng cùng tối thiểu hoá một đại lượng"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Không đảo dấu thì encoder và đầu dò **cùng phe**: cả hai cùng giảm $\\mathcal L_{adv}$, tức cùng làm $z$ chứa nhiều thông tin camera hơn. Ngược hẳn mục đích [[ego:4]].\n\nDấu hiệu khi nhìn log: $\\mathcal L_{adv}$ giảm đều về gần 0. Bản đúng thì $\\mathcal L_{adv}$ dừng gần phương sai của $n$ (khoảng 1 nếu đã chuẩn hoá).",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-10",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "So sánh khi đầu quay nhiều: sai số tịnh tiến cổ tay EgoLAM 5.47 cm, LAPA 9.63 cm. Khoảng tin cậy 95% của chênh lệch mức tăng là $[+2.08, +6.11]$ cm cho tịnh tiến và $[-3.77, +1.15]$ độ cho góc quay. Kết luận nào được phép?",
+  "options": [
+   "EgoLAM có lợi thế về tịnh tiến, còn góc quay thì chưa rõ",
+   "LAPA tốt hơn về góc quay vì chênh lệch mang dấu âm",
+   "Quay đầu là nguyên nhân gây ra 4.06 cm chênh lệch giữa hai mô hình",
+   "EgoLAM bền hơn LAPA khi quay đầu, cả tịnh tiến lẫn góc quay cổ tay"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Khoảng của góc quay chứa 0 nên không kết luận được hướng nào. Khoảng của tịnh tiến nằm trọn phía dương.\n\n\"Quay đầu là nguyên nhân\" cũng không được phép: ở nhóm quay nhiều, đầu cũng **tịnh tiến** nhiều hơn (trung vị 1.28 → 6.39 cm). Paper viết rõ so sánh này không tách riêng được tác động của phép quay [[ego:12]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-t1",
+  "type": "open",
+  "topic": "d5",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Cổ tay có vị trí $w_1, w_2$ trong hệ thế giới ở hai thời điểm. Đầu có tư thế $(A_1,b_1)$ và $(A_2,b_2)$ trong hệ thế giới: điểm $p$ trong hệ đầu ứng với $A_ip+b_i$ trong hệ thế giới.\n\na) Viết vị trí cổ tay đo được trong từng hệ đầu, và tư thế tương đối $(R,t)$ của hệ đầu lúc sau trong hệ đầu lúc trước.\n\nb) Chứng minh nhãn $a = (Rp_2+t)-p_1$ bằng $A_1^\\top(w_2-w_1)$. Suy ra: tay đứng yên trong thế giới thì $a=0$ dù đầu chuyển động thế nào.\n\nc) Nhãn này có còn phụ thuộc chuyển động đầu ở điểm nào không? Khi nào điều đó gây rắc rối cho policy?\n\nd) Tính số: $A_1 = I$, $b_1 = 0$; đầu lúc sau quay $30^\\circ$ quanh trục $z$ và dời $b_2 = (0.05, 0, 0)$; $w_1 = (0.4, 0, 0)$, $w_2 = (0.4, 0.1, 0)$. Tính độ dài của nhãn đúng và của nhãn sai $p_2-p_1$.",
+  "points": 2.0,
+  "reference": "**a)** $p_i = A_i^\\top(w_i-b_i)$. Điểm $p$ trong $H_2$ ra thế giới là $A_2p+b_2$, rồi vào $H_1$: $A_1^\\top(A_2p+b_2-b_1)$. Vậy $R = A_1^\\top A_2$, $t = A_1^\\top(b_2-b_1)$.\n\n**b)** $Rp_2+t = A_1^\\top\\big(A_2A_2^\\top(w_2-b_2)+b_2-b_1\\big) = A_1^\\top(w_2-b_1)$. Trừ $p_1 = A_1^\\top(w_1-b_1)$ được $a = A_1^\\top(w_2-w_1)$. Nếu $w_2=w_1$ thì $a=0$, bất kể $A_2,b_2$.\n\n**c)** Nhãn không phụ thuộc chuyển động đầu **giữa hai khung**, nhưng vẫn phụ thuộc **hướng nhìn ban đầu** $A_1$: cùng một động tác trong thế giới, người nhìn sang trái và người nhìn thẳng cho hai vector khác nhau. Với policy nhìn cùng góc camera đó thì hợp lý, vì ảnh và hành động cùng hệ. Rắc rối khi chuyển sang robot có camera đặt chỗ khác, hoặc khi ghép nhãn từ nhiều hệ khác nhau.\n\n**d)** Nhãn đúng: $a = (0, 0.1, 0)$, dài 0.1 m.\n\n$p_1 = (0.4, 0, 0)$. $w_2-b_2 = (0.35, 0.1, 0)$; quay $-30^\\circ$: $x = 0.35\\cos30^\\circ+0.1\\sin30^\\circ = 0.3531$, $y = -0.35\\sin30^\\circ+0.1\\cos30^\\circ = -0.0884$. Hiệu $p_2-p_1 = (-0.0469,-0.0884,0)$, dài $0.1001$ m.\n\nĐộ dài gần như bằng nhau, nhưng **hướng gần như ngược hẳn**: nhãn đúng có $y=+0.1$, nhãn sai có $y=-0.088$. Kiểm tra bằng độ lớn thôi thì không phát hiện được lỗi hệ toạ độ.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Câu a: $R = A_1^\\top A_2$, $t = A_1^\\top(b_2-b_1)$"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: rút gọn được $a = A_1^\\top(w_2-w_1)$ và kết luận tay đứng yên cho nhãn 0"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu c: còn phụ thuộc hướng nhìn ban đầu $A_1$, nêu được tình huống gây rắc rối"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu d: đúng hai độ dài (0.1 và khoảng 0.1001) và nhận ra hướng bị sai"
+   }
+  ],
+  "numeric": {
+   "true": 0.1,
+   "wrong": 0.1001
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-t2",
+  "type": "open",
+  "topic": "d5",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Chuyển động tay $a$ và chuyển động đầu $n$ (đều một chiều, trung bình 0, phương sai 1) có tương quan $r = 0.6$: người ta hay quay đầu theo tay. Mã $z$ một chiều, đầu dò tối ưu đoán $n$ từ $z$ bằng hàm tuyến tính.\n\na) Tính $\\mathcal L_{adv}$ (MSE) của đầu dò tối ưu theo tương quan giữa $z$ và $n$. Giá trị lớn nhất là bao nhiêu và đạt khi nào?\n\nb) Giả sử đối kháng thắng tuyệt đối: $z$ không tương quan với $n$. Trong các tổ hợp tuyến tính của $a$ và $n$, mã tốt nhất để đọc $a$ là gì? $R^2$ khi đọc $a$ từ mã đó bằng bao nhiêu?\n\nc) Vì sao cách của EgoLAM (đưa $n$ cho FDM, giám sát $a$ trực tiếp, đối kháng có trọng số) hợp lý hơn là chỉ dùng đối kháng thật mạnh?",
+  "points": 2.0,
+  "reference": "**a)** Hồi quy tuyến tính một biến: $\\mathcal L_{adv}^* = \\mathrm{Var}(n)(1-\\mathrm{corr}(z,n)^2) = 1-\\mathrm{corr}^2$. Lớn nhất bằng 1, đạt khi $z$ không tương quan với $n$: đầu dò chỉ còn cách đoán trung bình.\n\n**b)** Bỏ khỏi $a$ phần tuyến tính theo $n$: $z^* = a-0.6\\,n$. Kiểm: $\\mathrm{Cov}(z^*,n) = 0.6-0.6 = 0$. Mọi tổ hợp $\\alpha a+\\beta n$ không tương quan với $n$ đều tỉ lệ với $z^*$.\n\n$\\mathrm{Var}(z^*) = 1-0.36 = 0.64$, $\\mathrm{Cov}(a,z^*) = 1-0.36 = 0.64$, nên\n\n$$R^2 = \\frac{0.64^2}{1\\times0.64} = 0.64.$$\n\nTức là xoá sạch dấu vết của đầu làm mất **36%** phương sai của chính chuyển động tay.\n\n**c)** Khi $a$ và $n$ tương quan trong dữ liệu, \"không chứa $n$\" và \"chứa đủ $a$\" mâu thuẫn nhau. EgoLAM không đòi độc lập tuyệt đối:\n\n- Đưa $n$ cho FDM làm mất **động cơ** để $z$ chở $n$, mà không cấm phần chung giữa $a$ và $n$ [[ego:3]].\n- $\\mathcal L_{action}$ kéo $z$ giữ trọn $a$, kể cả phần tương quan với $n$ [[ego:4]].\n- Đối kháng có trọng số hữu hạn chỉ gọt phần thừa.\n\nĐọc bảng: bỏ đầu vào camera của FDM hại AD nhiều hơn hẳn bỏ đối kháng (0.2242 so với 0.4660) [[ego:11]].",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Câu a: $1-\\mathrm{corr}^2$, cực đại 1 khi không tương quan"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: tìm được $z^* = a-0.6n$"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: $R^2 = 0.64$, tức mất 36% phương sai của $a$"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu c: phân biệt \"không cần chở\" (FDM) với \"cấm chở\" (đối kháng), dẫn số liệu ablation"
+   }
+  ],
+  "numeric": {
+   "r2": 0.64
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-t3",
+  "type": "open",
+  "topic": "d5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Chỉ số IC của EgoLAM đo \"mã lệch bao nhiêu khi đổi cách quan sát mà hành động giữ nguyên\". Hãy chuyển ý tưởng này sang encoder sEMG 16 kênh kiểu Re-JEPA để đo độ nhạy với việc **vòng đeo bị xoay** quanh cổ tay.\n\na) Định nghĩa phép can thiệp, mẫu số và mốc 0. Nêu một điểm khác bản chất so với trường hợp hai khung hình.\n\nb) Viết công thức chỉ số và nói cách đọc giá trị 0, 1 và lớn hơn 1.\n\nc) Vì sao phải báo kèm một chỉ số khác? Chọn chỉ số nào?\n\nd) Phép xoay kênh số học khác gì với xoay vòng đeo thật?",
+  "points": 2.0,
+  "reference": "**a)** Can thiệp: dịch vòng chỉ số kênh $T_k(X)_{c} = X_{(c+k)\\bmod16}$ với $k=\\pm1$. Hành động (tư thế tay) không đổi.\n\nKhác bản chất: LAM mã hoá một **cặp** khung nên mốc 0 là mã của cặp giống nhau. Encoder sEMG mã hoá **một** cửa sổ, nên khoảng cách đo trực tiếp giữa hai mã: $d^{xoay} = \\|E(T_k X)-E(X)\\|_s$. Mẫu số cần một \"thay đổi thật\": hai cửa sổ của cùng người, cách nhau một khoảng thời gian cố định có tay chuyển động, $d^{thật} = \\|E(X_{t+\\delta})-E(X_t)\\|_s$. Chuẩn $\\|\\cdot\\|_s$ chia từng chiều cho độ lệch chuẩn, như EgoLAM [[ego:5]].\n\n**b)**\n\n$$\\mathrm{IC}_{xoay} = \\frac{\\mathrm{median}_i\\,d_i^{xoay}}{\\mathrm{median}_i\\,d_i^{thật}}.$$\n\n- Gần 0: xoay vòng hầu như không làm mã đổi.\n- Bằng 1: xoay một kênh làm mã lệch ngang một chuyển động tay thật.\n- Lớn hơn 1: mã nói về vị trí vòng đeo nhiều hơn về tay.\n\n**c)** Mã hằng hoặc mã bỏ hết thông tin kênh cũng cho IC thấp. Phải kèm chỉ số \"còn đọc được tay không\": sai số góc khi đóng băng encoder, hoặc $R^2$ của linear probe sang góc khớp. Giống cặp AD và IC.\n\n**d)** Dịch vòng kênh giả định 16 điện cực cách đều và xoay đúng bội của $22.5^\\circ$. Xoay thật là góc lẻ, làm điện cực nằm giữa hai cơ, thay đổi cả trở kháng tiếp xúc; vòng còn trượt dọc cẳng tay. Re-JEPA dùng dịch vòng ngẫu nhiên khi huấn luyện [[re:6]] với bước −1, 0, +1 [[re:14]], nên IC đo bằng đúng phép đó sẽ **lạc quan**: đây là phép mô hình đã thấy.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Câu a: định nghĩa đúng can thiệp, mẫu số từ thay đổi thật, và nêu được khác biệt cặp khung với một cửa sổ"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: công thức tỉ số hai trung vị và cách đọc ba mức"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu c: chỉ ra mã hằng cho IC thấp, nên cần chỉ số đọc được tay"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu d: nêu ít nhất hai khác biệt với xoay thật, trong đó có việc trùng phép tăng cường lúc huấn luyện"
+   }
+  ],
+  "numeric": {
+   "step": 22.5
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high"
+ }
+]

@@ -1,0 +1,366 @@
+[
+ {
+  "id": "semg-d7-01",
+  "type": "numeric",
+  "topic": "d7",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trên VizDoom, linear probe của DOLA có MSE 0.39, còn đoán trung bình có MSE 0.99. $R^2$ của probe xấp xỉ bao nhiêu? (Làm tròn 2 chữ số thập phân.)",
+  "answer": [
+   0.61
+  ],
+  "tolerance": 0.01,
+  "explanation": "$R^2 = 1-0.39/0.99 = 0.606$.\n\nMSE của đoán trung bình chính là phương sai của tập kiểm định, đúng như paper chú thích [[dola:5]]. So Push-T: $1-0.01/1.10 = 0.99$. Cùng phương pháp, độ khó rất khác nhau.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-02",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Một mô hình có $R^2 = -0.11$ khi đọc chuyển động cổ tay trên tập chưa thấy. Điều này có nghĩa gì?",
+  "options": [
+   "Trên tập đó, dự đoán tệ hơn cả luôn đoán trung bình",
+   "Dự đoán ngược dấu so với chuyển động thật",
+   "Mô hình giải thích được 11% phương sai theo chiều nghịch",
+   "Phép tính sai, vì $R^2$ nằm trong khoảng từ 0 đến 1"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$R^2 = 1-\\mathrm{MSE}/\\mathrm{Var}$. Âm khi MSE lớn hơn phương sai. Trên tập huấn luyện của hồi quy tuyến tính thì $R^2\\ge0$, nhưng trên dữ liệu mới không có gì bảo đảm.\n\nEgoLAM cố ý giữ lại các giá trị âm khi lấy trung bình [[ego:5]]; cắt về 0 sẽ làm mô hình kém trông đẹp hơn thật.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-03",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "DOLA có probe MSE 0.10 trên LIBERO (mốc trung bình 0.91) và 0.17 trên MimicGen (mốc 1.21). Xét theo phần phương sai giải thích được, môi trường nào được đọc tốt hơn?",
+  "options": [
+   "MimicGen, 0.89 so với 0.86",
+   "Bằng nhau, vì đều dưới 0.2",
+   "LIBERO, 0.89 so với 0.86",
+   "LIBERO, 0.90 so với 0.83"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$1-0.10/0.91 = 0.890$; $1-0.17/1.21 = 0.860$. LIBERO nhỉnh hơn, nhưng khoảng cách hẹp hơn nhiều so với cảm giác khi nhìn 0.10 và 0.17.\n\n0.90 và 0.83 là lấy $1-\\mathrm{MSE}$, chỉ đúng khi mốc bằng đúng 1 [[dola:6]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-04",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trên Push-T, policy oracle (học từ hành động thật) đạt 0.64, policy từ latent của DOLA đạt 0.56. DOLA đạt bao nhiêu phần trăm hiệu năng của oracle?",
+  "options": [
+   "8.0%",
+   "92.0%",
+   "87.5%",
+   "56.0%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$0.56/0.64 = 87.5\\%$. Chênh lệch tuyệt đối là 0.08.\n\nOracle chỉ có 0.64 nên phần lớn khó khăn nằm ở policy và tác vụ, không ở latent. Vì vậy luôn phải có oracle cùng cấu hình; thiếu nó, 0.56 trông rất tệ [[dola:6]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-05",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trên LIBERO-Spatial, mỗi mô hình chạy 10 tác vụ × 3 seed × 50 trạng thái đầu = 1500 lần. EgoLAM thành công 81.40%, GeoLAM 74.33%. Nếu coi các lần chạy là độc lập, sai số chuẩn của **hiệu** hai tỉ lệ xấp xỉ bao nhiêu?",
+  "options": [
+   "7.1 pp",
+   "1.0 pp",
+   "0.04 pp",
+   "1.5 pp"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$SE = \\sqrt{\\frac{0.814\\times0.186}{1500}+\\frac{0.7433\\times0.2567}{1500}} = 0.0151$, tức 1.5 pp. Hiệu 7.07 pp lớn gấp gần 5 lần.\n\nNhưng giả định độc lập là lạc quan: chỉ có 3 seed huấn luyện và 10 tác vụ, các lần chạy cùng seed cùng tác vụ tương quan với nhau. Sai số thật lớn hơn 1.5 pp [[ego:7]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-06",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "LAOM phân loại đúng 70.56% hành động người nhưng $R^2$ đọc chuyển động cổ tay chỉ 0.0564, trên cùng checkpoint. Bài học đúng là gì?",
+  "options": [
+   "LAOM bị sụp một phần nên cần thêm ràng buộc phương sai",
+   "Đầu đọc chuyển động bị lỗi, vì độ chính xác 70% thì $R^2$ phải trên 0.5",
+   "Mã rời rạc phân loại tốt, mã liên tục mới đọc được chuyển động",
+   "Nhận ra loại hành động không bảo đảm mã chứa tay đi đâu, quay thế nào"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "\"Cốc rời khỏi bàn\" đủ để gọi tên động tác nhấc, mà không cần biết tay nào nhấc và xoay bao nhiêu [[ego:4]]. Muốn dạy robot bắt chước thì cần phần sau.\n\nChọn thước đo theo mục đích dùng, không theo thước đo sẵn có.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-07",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trên VizDoom, Linear LAM có probe MSE 0.57, kém hơn DOLA (0.39) và DiLA (0.31), nhưng policy của nó đạt 0.99, cao hơn cả hai (0.98 và 0.96). Cách hiểu nào thận trọng nhất?",
+  "options": [
+   "Tác vụ gần bão hoà nên điểm policy khó phân biệt các mã",
+   "Mã càng nghèo thông tin thì policy càng dễ học và càng ổn định",
+   "Probe MSE là thước đo sai và nên bỏ khi đánh giá latent action",
+   "Linear LAM là lựa chọn tốt nhất cho mọi bài toán điều hướng"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Sáu trong tám phương pháp nền đạt từ 0.96 trở lên, oracle là 1.00. Chênh 0.01–0.03 nằm trong khoảng dao động giữa các seed [[dola:6]].\n\nỞ Push-T, nơi tác vụ khó, cùng Linear LAM chỉ đạt 0.09 so với 0.56. Probe và policy trả lời hai câu hỏi khác nhau, nên báo cả hai.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-08",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Lúc triển khai robot, vì sao không lấy $z$ trực tiếp từ IDM mà phải học một policy $\\pi(o_{\\le t})\\to z$?",
+  "options": [
+   "IDM chỉ hoạt động với video người, không hoạt động với ảnh robot",
+   "IDM cần khung hình tương lai, lúc đó chưa có",
+   "Policy cho $z$ chính xác hơn IDM vì được học có nhãn",
+   "IDM quá chậm để chạy ở tần số điều khiển của robot"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$z_t = q(o_t, o_{t+\\Delta})$ mô tả điều **đã** xảy ra. Khi điều khiển, robot phải quyết định trước khi $o_{t+\\Delta}$ có mặt. IDM đóng vai người gán nhãn ngoại tuyến, policy học bắt chước nhãn đó từ quá khứ [[ego:4]].\n\nTốc độ không phải vấn đề: EgoLAM mã hoá một cặp mất 0.85 ms với đặc trưng có sẵn [[ego:8]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-09",
+  "type": "multi",
+  "topic": "d7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Phát biểu nào **đúng** về nhãn hành động trong DOLA?",
+  "options": [
+   "Sau grounding, $z$ trùng với vector hành động thật",
+   "Khi mẫu không có nhãn, loss hành động bằng 0 và các loss khác vẫn tính",
+   "5% nhãn nghĩa là chọn ngẫu nhiên 5% số khung hình trong mọi tập phim",
+   "Với LIBERO 90/10, LAM được dùng hành động thật của cả 90 tác vụ huấn luyện"
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Hai ý đầu lấy từ phần phương pháp và thiết lập thí nghiệm [[dola:4]]. Ý thứ hai rất dễ bỏ sót: cột LIBERO **không** phải kịch bản 5% nhãn.\n\nNgoài LIBERO, phần chia tính theo tập phim: 5% kiểm định, 90% chỉ quan sát, 5% có hành động. $z$ có 128 chiều; hành động chỉ là một hàm tuyến tính của nó.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-10",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Bạn khớp linear probe bằng bình phương tối thiểu từ $z$ 128 chiều sang một chiều hành động, chỉ có **50 mẫu** có nhãn. MSE trên 50 mẫu đó bằng 0. Kết luận nào đúng?",
+  "options": [
+   "Cần thêm số chiều cho $z$ để probe tổng quát hơn",
+   "Không nói lên gì, vì số ẩn nhiều hơn số mẫu",
+   "Phép nghịch đảo $Z^\\top Z$ cho nghiệm duy nhất nên probe đáng tin",
+   "Hành động nằm hoàn toàn trong một không gian con tuyến tính của $z$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Với 50 phương trình và 129 ẩn, hệ có vô số nghiệm khớp hoàn hảo, kể cả khi $z$ là nhiễu ngẫu nhiên. $Z^\\top Z$ có hạng tối đa 50 nên không khả nghịch.\n\nCách làm đúng: đo trên quỹ đạo giữ riêng như DOLA [[dola:4]], thêm phạt ridge, hoặc giảm chiều trước. Phép thử nhanh: xáo trộn nhãn rồi khớp lại, nếu MSE vẫn 0 thì probe vô nghĩa.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-t1",
+  "type": "open",
+  "topic": "d7",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Bốn mẫu có latent một chiều $z = 1,2,3,4$ và hành động thật $a = 1.1, 1.9, 3.2, 3.8$.\n\na) Khớp $\\hat a = wz+c$ bằng bình phương tối thiểu.\n\nb) Tính MSE, phương sai của $a$ (chia cho $n$), $R^2$ và tương quan $r$. Kiểm tra $R^2=r^2$.\n\nc) Thay $z$ bằng $z' = z^3$. Không cần tính, $R^2$ của probe **tuyến tính** sẽ thế nào, lượng thông tin về $a$ trong mã có đổi không? Điều này nói gì về giới hạn của linear probe?",
+  "points": 2.0,
+  "reference": "**a)** $\\bar z = 2.5$, $\\bar a = 2.5$. $S_{za} = (-1.5)(-1.4)+(-0.5)(-0.6)+(0.5)(0.7)+(1.5)(1.3) = 2.1+0.3+0.35+1.95 = 4.7$. $S_{zz} = 5$. Vậy $w = 0.94$, $c = 2.5-0.94\\times2.5 = 0.15$.\n\n**b)** Dự đoán: 1.09, 2.03, 2.97, 3.91. Sai số: 0.01, −0.13, 0.23, −0.11. Tổng bình phương $= 0.082$, MSE $= 0.0205$.\n\n$S_{aa} = 1.96+0.36+0.49+1.69 = 4.5$, phương sai $= 1.125$. $R^2 = 1-0.0205/1.125 = 0.9818$.\n\n$r = 4.7/\\sqrt{5\\times4.5} = 0.9908$, $r^2 = 0.9818$. Khớp. Vì vậy với đích một chiều, tương quan chính tắc mà DOLA báo ($r$ từ 0.87 đến 0.97) cho biết ngay phần phương sai giải thích được [[dola:8]].\n\n**c)** $z^3$ là hàm tăng ngặt nên khả nghịch: thông tin về $a$ **không đổi**. Nhưng quan hệ giữa $a$ và $z'$ cong, nên $R^2$ tuyến tính giảm. Linear probe đo thông tin **ở dạng dễ đọc**, không đo tổng thông tin. Đây cũng là minh hoạ một chiều cho tính mơ hồ do đổi biến khi không có nhãn [[dola:5]].",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Câu a: $w = 0.94$, $c = 0.15$"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: MSE 0.0205, $R^2\\approx0.982$"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: tính $r$ và kiểm được $R^2 = r^2$"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu c: thông tin giữ nguyên nhưng probe tuyến tính kém đi, và nêu ý nghĩa"
+   }
+  ],
+  "numeric": {
+   "w": 0.94,
+   "c": 0.15,
+   "mse": 0.0205,
+   "r2": 0.9818,
+   "r": 0.9908
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-t2",
+  "type": "open",
+  "topic": "d7",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Một bạn khoe: \"LAM của tôi giảm probe MSE từ 0.39 xuống 0.31 nên sẽ cho policy tốt hơn.\"\n\na) Nêu ba lý do câu này chưa đứng vững.\n\nb) Thiết kế quy trình đánh giá tối thiểu: các mốc so sánh, thứ giữ cố định, thước đo, cách lặp.\n\nc) Bạn kỳ vọng tỉ lệ thành công tăng từ khoảng 80% lên 85%. Cần bao nhiêu lần chạy cho mỗi phương pháp để phát hiện với độ tin cậy 95% và lực kiểm định 80%? Dùng $n\\approx\\dfrac{2p(1-p)(1.96+0.84)^2}{\\delta^2}$ với $p=0.8$. Vì sao con số thật cần nhiều hơn?",
+  "points": 2.0,
+  "reference": "**a)**\n\n- Probe tốt không kéo theo policy tốt: trên VizDoom, DiLA probe 0.31 nhưng policy 0.96, thấp hơn DOLA (0.39 và 0.98) [[dola:6]].\n- 0.39 → 0.31 trên môi trường nào, mốc trung bình bao nhiêu, dao động giữa các seed bao nhiêu? Thiếu ba thứ này thì chưa biết có phải cải thiện thật.\n- Probe có thể tốt lên nhờ thêm nhãn, thêm chiều hoặc thêm tham số, không phải nhờ ý tưởng mới.\n\n**b)**\n\n- **Mốc:** đoán trung bình; LAM cũ; BC trực tiếp trên cùng dữ liệu có nhãn; oracle học từ hành động thật; và bản \"chỉ giám sát hành động\", để biết phần không nhãn có đóng góp gì. DOLA có cả hai mốc cuối [[dola:6]] [[dola:9]].\n- **Cố định:** số chiều $z$ (DOLA cố định 128 cho mọi phương pháp [[dola:4]]), lượng nhãn, encoder của policy, siêu tham số policy, cách khớp lại đầu tuyến tính.\n- **Thước đo:** probe MSE kèm mốc trung bình; $R^2$ trạng thái để bắt gian lận bối cảnh; tỉ lệ thành công vòng kín.\n- **Lặp:** ít nhất 3 seed cho **LAM**, không chỉ cho policy; cùng bộ trạng thái đầu cho mọi phương pháp để so theo cặp; chọn checkpoint bằng tập kiểm định, không bằng kết quả cuối.\n\n**c)** $n = 2\\times0.16\\times7.84/0.0025 = 1003.5$, tức khoảng **1004** lần chạy mỗi phương pháp.\n\nCần nhiều hơn vì các lần chạy không độc lập: cùng seed huấn luyện, cùng tác vụ thì cùng dễ hoặc cùng khó. Đơn vị độc lập thật là seed × tác vụ. 1500 lần của EgoLAM chỉ đến từ 30 tổ hợp như vậy cho mỗi bộ [[ego:7]]. So theo cặp trên cùng trạng thái đầu giúp giảm phần nào.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Câu a: ba lý do, trong đó có phản ví dụ bằng số từ paper"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: đủ mốc đoán trung bình, BC và oracle; cố định số chiều và lượng nhãn"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu b: lặp trên seed của LAM và so theo cặp cùng trạng thái đầu"
+   },
+   {
+    "points": 0.5,
+    "text": "Câu c: khoảng 1004 lần và giải thích các lần chạy không độc lập"
+   }
+  ],
+  "numeric": {
+   "n": 1003.5
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ }
+]

@@ -1,0 +1,360 @@
+[
+ {
+  "id": "semg-d1-01",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Một mạch thu sEMG lấy mẫu ở 2 kHz nhưng **quên lọc chống gập** trước bộ chuyển đổi. Có nhiễu điện từ ở 1200 Hz. Sau lấy mẫu, nhiễu này nằm ở đâu, và bộ lọc số 20–850 Hz chạy sau đó có bỏ được nó không?",
+  "options": [
+   "200 Hz, không bỏ được",
+   "1200 Hz, bỏ được",
+   "800 Hz, bỏ được",
+   "800 Hz, không bỏ được"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Trên 1000 Hz (nửa tần số lấy mẫu) thì bị gập: $|1200-2000| = 800$ Hz. Con số này nằm trong dải 20–850 Hz, nên bộ lọc số coi nó như tín hiệu cơ thật.\n\nBài học: lọc chống gập phải làm ở phần tương tự, **trước** khi lấy mẫu. Dải 20–850 Hz mà các paper dùng nằm trọn dưới 1000 Hz [[emg:4]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-02",
+  "type": "numeric",
+  "topic": "d1",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Giữ nguyên cách chia patch của Re-JEPA (patch 100 ms, bước trượt 40 ms, 16 kênh) nhưng tăng cửa sổ lên **1.2 s**. Có tất cả bao nhiêu token?",
+  "answer": [
+   448
+  ],
+  "tolerance": 0,
+  "explanation": "$T = 1+\\lfloor(1200-100)/40\\rfloor = 1+\\lfloor 27.5\\rfloor = 28$. Nhân 16 kênh: $N = 448$.\n\nPhần lẻ 0.5 nghĩa là 20 ms cuối cửa sổ không thuộc patch nào. Cửa sổ 900 ms của paper được chọn khéo: $800/40 = 20$ chia hết, không thừa mẫu nào [[re:4]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-03",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Tín hiệu 2 kHz. Rút ngắn patch từ 100 ms xuống **50 ms**, vẫn chỉ giữ các bin nằm trong 20–850 Hz. Khoảng cách bin và số bin giữ lại là bao nhiêu?",
+  "options": [
+   "20 Hz, 42 bin",
+   "20 Hz, 84 bin",
+   "10 Hz, 42 bin",
+   "5 Hz, 167 bin"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$\\Delta f$ là nghịch đảo độ dài patch: $1/0.05 = 20$ Hz. Các bin nằm ở bội của 20 Hz: 20, 40, …, 840. Có $(840-20)/20+1 = 42$ bin. Bin 860 Hz đã vượt dải.\n\nPatch ngắn hơn thì định vị thời gian tốt hơn nhưng nhìn tần số thô hơn. Với patch 100 ms, paper có 84 bin cách nhau 10 Hz [[re:12]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-04",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Patch 100 ms, bước trượt 40 ms. **Bốn** token cuối của một kênh nhìn thấy bao nhiêu ms tín hiệu thô?",
+  "options": [
+   "280 ms",
+   "400 ms",
+   "220 ms",
+   "160 ms"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$P+(m-1)S = 100+3\\times40 = 220$ ms.\n\n400 ms là đếm phần chồng nhiều lần. 160 ms là quên rằng token đầu tiên phủ trọn 100 ms. Cùng công thức này cho 6 token của GPM: 300 ms [[re:5]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-05",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Pha thật của một bin là $1^\\circ$, mô hình đoán $359^\\circ$. Loss pha của Re-JEPA cho một bin, chưa nhân trọng số, là $1-\\hat u^\\top u$ với $u=(\\cos\\phi,\\sin\\phi)$. Giá trị loss xấp xỉ bao nhiêu?",
+  "options": [
+   "$0.0006$",
+   "$2.0000$",
+   "$0.9998$",
+   "$0.5000$"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$\\hat u^\\top u = \\cos(359^\\circ-1^\\circ) = \\cos 358^\\circ = \\cos 2^\\circ = 0.99939$, nên loss $\\approx 0.0006$: gần như đúng hoàn toàn.\n\nNếu dùng sai số bình phương trên góc, hiệu là $358$ và mô hình bị phạt nặng vì một dự đoán rất tốt. Đó là lý do paper dùng vector đơn vị thay cho góc bị bọc [[re:5]] [[re:13]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-06",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trong một patch có 10 bin tần số được giữ: 9 bin có biên độ 1, một bin có biên độ 91. Trọng số pha của Re-JEPA là $w = \\min(4,\\ A/\\bar A)$ với $\\bar A$ là biên độ trung bình của patch. Bin mạnh có trọng số gấp **bao nhiêu lần** bin yếu?",
+  "options": [
+   "4 lần",
+   "10 lần",
+   "40 lần",
+   "91 lần"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$\\bar A = (9\\times1+91)/10 = 10$. Bin yếu: $w = 1/10 = 0.1$. Bin mạnh: $91/10 = 9.1$, bị chặn ở 4. Tỉ số $4/0.1 = 40$.\n\nKhông chặn thì tỉ số là 91 và một đỉnh nhiễu hẹp có thể chiếm gần hết loss pha. Trọng số được đặt trong stop-gradient, nên mô hình không thể tác động vào nó [[re:13]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-07",
+  "type": "multi",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Phát biểu nào **đúng** về tiền xử lý của EMG-JEPA?",
+  "options": [
+   "Thống kê được tính lại trong từng cửa sổ 1 giây",
+   "Góc khớp lấy ở 60 Hz được lọc thông thấp 15 Hz để bớt rung",
+   "Trung vị và chuẩn L2 được tính riêng cho từng kênh và từng người dùng",
+   "Chuẩn L2 được tính chung mọi kênh để giữ tỉ lệ biên độ giữa các kênh"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Trung vị và L2 tính độc lập theo kênh và theo người dùng; góc khớp 60 Hz được làm mượt bằng lọc thông thấp 15 Hz [[emg:4]].\n\nHai ý sai đáng nhớ hệ quả: tính theo từng kênh nghĩa là **mất** thông tin kênh nào mạnh hơn kênh nào; tính theo từng người nghĩa là lúc triển khai cho người mới phải có một đoạn dữ liệu của họ để lấy thống kê.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-08",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Cùng một encoder kiểu EMG-JEPA với cùng số patch mỗi kênh. Chuyển từ vòng 16 kênh sang 110 kênh thì ma trận attention của một tầng lớn gấp khoảng bao nhiêu lần?",
+  "options": [
+   "13.8 lần",
+   "6.9 lần",
+   "94.5 lần",
+   "47.3 lần"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Số token $N = C\\cdot K$ tăng $110/16 = 6.875$ lần. Ma trận attention có $N^2$ phần tử, nên tăng $6.875^2\\approx 47.3$ lần.\n\nPaper cũng nêu kích thước mô hình là một hạn chế khi đưa lên thiết bị đeo [[emg:12]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-09",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Khi đổi hệ số Fourier thành biên độ, Re-JEPA nhân $\\kappa_f = 2$ cho mọi bin trừ bin 0 Hz và bin Nyquist. Vì sao?",
+  "options": [
+   "Hai bin đầu và cuối luôn bằng 0 sau khi trừ trung bình nên không cần nhân",
+   "Loss biên độ dùng Smooth L1 nên cần nhân 2 để vượt ngưỡng chuyển tiếp",
+   "Cửa sổ Hann làm giảm biên độ mỗi bin còn đúng một nửa nên phải bù lại",
+   "Sóng thực chia đều năng lượng cho $+f$ và $-f$, mà rFFT chỉ giữ một nửa"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Một sóng $\\cos$ thực là tổng của hai mũ phức ở $+f$ và $-f$, mỗi bên nửa biên độ. rFFT bỏ phía $-f$, nên phải nhân 2 để bù. Bin 0 Hz và bin Nyquist không có bản đối xứng nên giữ 1 [[re:12]].\n\nSuy giảm do cửa sổ Hann đã được bù riêng bằng mẫu số $\\sum_n w[n]$.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-10",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bạn muốn encoder của Re-JEPA ra thẳng **50 đặc trưng mỗi giây** thay vì nội suy từ 25 Hz, giữ patch 100 ms, cửa sổ 900 ms, 16 kênh. Bước trượt và số token mới là bao nhiêu?",
+  "options": [
+   "20 ms, 656 token",
+   "50 ms, 272 token",
+   "20 ms, 720 token",
+   "20 ms, 672 token"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Nhịp 50 Hz cần bước $1/50$ s $= 20$ ms. $T = 1+(900-100)/20 = 41$, $N = 16\\times41 = 656$.\n\n672 là lấy $2\\times336$: sai vì công thức có số 1 ở ngoài. Cái giá: attention tốn gấp $(656/336)^2\\approx3.8$ lần, đó là lý do hợp lý để chọn nội suy [[re:6]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-t1",
+  "type": "open",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Phòng thí nghiệm có vòng đeo mới: **8 kênh, 1 kHz**, băng thông phần cứng 20–450 Hz. Bạn muốn dùng lại kiến trúc Re-JEPA: patch 100 ms, bước 40 ms, cửa sổ 900 ms.\n\na) Tính số mẫu một patch, khoảng cách bin, số bin giữ lại trong 20–450 Hz, tổng số token.\n\nb) Đầu ra của decoder biên độ và pha phải đổi thành bao nhiêu chiều?\n\nc) Có nạp thẳng được trọng số đã tiền huấn luyện ở 2 kHz, 16 kênh không? Nêu cụ thể từng phần vướng.",
+  "points": 2.0,
+  "reference": "**a)** Patch: $0.1\\times1000 = 100$ mẫu. $\\Delta f = 1000/100 = 10$ Hz. Số bin: $(450-20)/10+1 = 44$. Thời gian: $T = 1+(900-100)/40 = 21$; tổng $8\\times21 = 168$ token.\n\n**b)** Biên độ: một số mỗi bin, nên 44 chiều. Pha: hai số ($\\cos$, $\\sin$) mỗi bin, nên 88 chiều. Đối chiếu bản gốc: 84 và 168 [[re:12]].\n\n**c)** Không nạp thẳng hết được:\n\n- Tích chập nhúng patch nhận 200 mẫu; giờ chỉ có 100. Phải lấy mẫu lại tín hiệu lên 2 kHz, hoặc học lại lớp nhúng. Lấy mẫu lại không tạo ra nội dung trên 500 Hz, nên vẫn lệch phân bố so với lúc tiền huấn luyện.\n- Embedding kênh học cho 16 vị trí; 8 kênh phải ánh xạ theo vị trí quanh cổ tay hoặc học lại.\n- Hai đầu ra tần số đổi số chiều, nhưng phần này **không cần** khi theo dõi tay: chỉ encoder, chuẩn hoá từng tầng và khối gộp được chuyển sang [[re:6]].\n- Các khối transformer không phụ thuộc số token nên nạp được.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Đúng cả bốn số: 100 mẫu, 10 Hz, 44 bin, 168 token"
+   },
+   {
+    "points": 0.5,
+    "text": "Biên độ 44 chiều và pha 88 chiều, giải thích được vì sao pha gấp đôi"
+   },
+   {
+    "points": 0.5,
+    "text": "Chỉ ra lớp nhúng patch vướng độ dài 200 mẫu và embedding kênh vướng 16 vị trí"
+   },
+   {
+    "points": 0.5,
+    "text": "Nhận ra decoder tần số không cần chuyển, còn các khối transformer thì nạp được"
+   }
+  ],
+  "numeric": {
+   "bins": 44,
+   "tokens": 168,
+   "phase": 88
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-t2",
+  "type": "open",
+  "topic": "d1",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Patch dài $P$ mẫu chứa một sóng thuần $x[n] = A\\cos(2\\pi f_0 n/P+\\varphi)$ với $f_0$ nguyên, $2\\le f_0\\le P/2-2$. Nhân với cửa sổ Hann tuần hoàn $w[n] = \\tfrac12-\\tfrac12\\cos(2\\pi n/P)$ rồi lấy DFT.\n\na) Tính $\\sum_n w[n]$.\n\nb) Chứng minh công thức của Re-JEPA, $A_f = \\dfrac{\\kappa_f|Z_f|}{\\sum_n w[n]}$ với $\\kappa_f=2$, trả về đúng $A$ tại bin $f_0$.\n\nc) Tại hai bin kề $f_0\\pm1$, công thức trả về bao nhiêu? Điều này có ý nghĩa gì với đích biên độ mà mô hình phải học?",
+  "points": 2.0,
+  "reference": "**a)** Tổng của $\\cos(2\\pi n/P)$ trên một chu kỳ bằng 0, nên $\\sum w = P/2$. Với $P=200$: $100$.\n\n**b)** Viết $x[n] = \\frac A2 e^{i\\varphi}e^{2\\pi i f_0n/P}+\\frac A2 e^{-i\\varphi}e^{-2\\pi i f_0n/P}$. DFT tại $f$:\n\n$$Z_f = \\tfrac A2 e^{i\\varphi}W(f-f_0)+\\tfrac A2 e^{-i\\varphi}W(f+f_0),\\qquad W(k)=\\sum_n w[n]e^{-2\\pi i kn/P}.$$\n\nTừ định nghĩa Hann, $W(0) = P/2$, $W(\\pm1) = -P/4$, các giá trị khác bằng 0 (theo modulo $P$). Tại $f=f_0$: số hạng thứ hai là $W(2f_0) = 0$ vì $4\\le 2f_0\\le P-4$. Vậy $|Z_{f_0}| = \\frac A2\\cdot\\frac P2$, và\n\n$$A_{f_0} = \\frac{2\\cdot AP/4}{P/2} = A.$$\n\n**c)** $|Z_{f_0\\pm1}| = \\frac A2\\cdot\\frac P4$, nên $A_{f_0\\pm1} = A/2$. Một sóng thuần hiện ra ở **ba** bin: $A/2, A, A/2$. Vì vậy các bin kề nhau trong đích không độc lập; phổ đích đã được làm mượt, và loss trung bình trên bin đếm cùng một thành phần nhiều lần. Đổi lại, năng lượng không rò xa sang các bin khác như khi cắt patch bằng cửa sổ chữ nhật với tần số lẻ.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Tính được $\\sum w = P/2$ (bằng 100 khi $P=200$)"
+   },
+   {
+    "points": 0.5,
+    "text": "Tách $\\cos$ thành hai mũ phức, mỗi bên $A/2$"
+   },
+   {
+    "points": 0.5,
+    "text": "Chỉ ra số hạng tần số âm bằng 0 tại bin $f_0$ và kết luận $A_{f_0}=A$"
+   },
+   {
+    "points": 0.5,
+    "text": "Tìm được $A/2$ ở hai bin kề và nêu hệ quả: các bin đích phụ thuộc nhau"
+   }
+  ],
+  "numeric": {
+   "sum": 100
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ }
+]

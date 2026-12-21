@@ -30,7 +30,7 @@ Exam-review web app for HUST courses. Subject 1: Deep Learning (multiple choice)
 
 ```
 content/
-  registry.json            # list of subjects
+  registry.json            # list of subjects, exam schedule, groups (e.g. "Physical AI")
   assets.json              # local file -> public Drive URL
   <subject>/
     subject.json           # name, topics, exam sets
@@ -39,6 +39,7 @@ content/
     private/               # essay reference solutions + rubrics (server-only, never bundled)
 scripts/
   verify/                  # numeric answer checks
+  check_notebooks.py       # runs notebooks/ (Colab exercises)
   validate                 # schema + refs + answer keys + verify scripts
 api/                       # serverless functions (essay grading only)
 ```
@@ -48,7 +49,7 @@ Question object (shared fields):
 ```json
 {
   "id": "dl-orig-06a",
-  "type": "mcq | multi | numeric | essay",
+  "type": "mcq | multi | numeric | essay | open",
   "topic": "rnn",
   "difficulty": 1,
   "source": "original | reconstructed | generated",
@@ -65,6 +66,17 @@ Question object (shared fields):
 - Question types are a registry: each `type` has one renderer and one grader. New type = new pair, no changes elsewhere.
 - New subject = new folder under `content/` + one entry in `registry.json`, no app code changes.
 - MCQ/multi/numeric are graded in the browser. Only `essay` calls the server.
+- `open` is a self-graded essay: `reference` + `rubric` are public and the student ticks the points. No server.
+
+### Physical AI group (`content/semg`)
+
+- A subject joins a group with `"group": "physical-ai"`; the home page lists the group, `#/g/<id>` lists its subjects. A new branch (humanoid, UAV, …) is a new subject with the same `group`.
+- The sources are papers, not slides. `papers` in `subject.json` names them; `[[re:12]]` in lessons, explanations and references cites page 12 and links to the paper's public URL. `scripts/validate` checks the pages exist. Keep cites outside `$…$`.
+- The site is public: only knowledge from the papers. No thesis ideas, reproduction results, internal or private notes.
+- Numbers use a decimal point, as in the papers; thousands are `3{,}614{,}740` inside math.
+- `spaced: [1, 3, 7, 21]` turns on spaced review of wrong answers (browser only). Only this subject has it.
+- Lessons follow one outline: nhận dạng → nền tảng → so sánh paper → ví dụ giải mẫu → mẹo giải nhanh → bẫy. In MCQ, the key must not be the longest option more often than chance.
+- `labs` link to `notebooks/*.ipynb` on Colab through the public GitHub branch, so push before deploying. Cells are tagged `todo` / `test` / `solution`. Every claim in a notebook is asserted after its experiment.
 
 ## Essay grading (Gemini)
 
@@ -108,7 +120,8 @@ Docusaurus was not used: its runtime conflicts with the latency goal. The app is
 - Validate: `python3 scripts/validate`
 - Test: `corepack pnpm test`
 - Build: `corepack pnpm build` (validate, content, Vite, leak check on `dist/`)
-- After changing `materials/`: `python3 scripts/make_manifest.py`
+- After changing `materials/`: `python3 scripts/make_manifest.py` (skips `materials/fr/`)
+- After changing `notebooks/`: `uv run scripts/check_notebooks.py [name]` (about 3 minutes; torch is an inline script dependency)
 - After changing the DL bank: `python3 scripts/coverage.py`
 - After changing an outline source (LaTeX in `materials/*/tex`, KTCT PDF): `python3 scripts/import_outlines.py --check`
 - French vocab (`content/fr`): `uv run scripts/french_vocab.py segment|frames|clips|pictures|build|sheets|upload`. Videos live in `data/` (gitignored); clips and pictures are on Cloudflare R2 (bucket `web-on-thi-ck-media`, public r2.dev URL in `vocab.json`; token `API_KEY_CLOUDFLARE`), not Drive, because Drive cannot stream ~2000 short clips. Slide text is read by two vision models; disagreements are settled by eye in `content/fr/fixes.json`.

@@ -1,7 +1,28 @@
 import { useEffect, useState } from 'preact/hooks';
 import { loadRegistry } from '../data.js';
 
-export function Home() {
+function Rows({ items }) {
+  return (
+    <ul class="rows">
+      {items.map((s) => (
+        <li key={s.href}>
+          <a class="row" href={s.href}>
+            <span class="grow">
+              <strong>{s.name}</strong>
+              <span class="muted small">{s.description}</span>
+            </span>
+            <span class="tag">{s.tag}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const subjectRow = (s) => ({ ...s, href: `#/s/${s.id}`, tag: s.code });
+
+// The home page, or the page of one group of subjects such as Physical AI.
+export function Home({ group: groupId }) {
   const [registry, setRegistry] = useState(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -11,24 +32,32 @@ export function Home() {
   }, []);
   if (failed) return <p class="notice bad">Không tải được dữ liệu. Hãy kiểm tra kết nối và tải lại trang.</p>;
   if (!registry) return <p class="muted loading">Đang tải…</p>;
-  const { subjects, exams } = registry;
+  const { subjects, groups = [], exams } = registry;
+  const members = (id) => subjects.filter((s) => s.group === id);
+  if (groupId) {
+    const group = groups.find((g) => g.id === groupId);
+    if (!group) return <p class="notice bad">Không tìm thấy nhóm môn này.</p>;
+    return (
+      <>
+        <h1>{group.name}</h1>
+        <p class="muted">{group.description}</p>
+        <Rows items={members(group.id).map(subjectRow)} />
+      </>
+    );
+  }
   return (
     <>
       {exams && <ExamSchedule exams={exams} subjects={subjects} />}
       <h1>Chọn môn ôn tập</h1>
-      <ul class="rows">
-        {subjects.map((s) => (
-          <li key={s.id}>
-            <a class="row" href={`#/s/${s.id}`}>
-              <span class="grow">
-                <strong>{s.name}</strong>
-                <span class="muted small">{s.description}</span>
-              </span>
-              <span class="tag">{s.code}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <Rows items={subjects.filter((s) => !s.group).map(subjectRow)} />
+      {groups.length > 0 && (
+        <>
+          <h2>Hướng nghiên cứu</h2>
+          <Rows
+            items={groups.map((g) => ({ ...g, href: `#/g/${g.id}`, tag: members(g.id).map((s) => s.code).join(', ') }))}
+          />
+        </>
+      )}
     </>
   );
 }

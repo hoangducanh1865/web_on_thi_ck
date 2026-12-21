@@ -127,6 +127,22 @@
   "pages": 1,
   "bytes": 75636
  },
+ "materials/semg/papers/DOLA.pdf": {
+  "pages": 28,
+  "bytes": 18618536
+ },
+ "materials/semg/papers/EMG-JEPA.pdf": {
+  "pages": 17,
+  "bytes": 791956
+ },
+ "materials/semg/papers/EgoLAM.pdf": {
+  "pages": 12,
+  "bytes": 4956428
+ },
+ "materials/semg/papers/Re-JEPA.pdf": {
+  "pages": 23,
+  "bytes": 2448158
+ },
  "materials/tthcm/De_cuong_TTHCM_20261.pdf": {
   "pages": 44,
   "bytes": 251340

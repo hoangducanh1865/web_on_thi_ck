@@ -116,4 +116,5 @@ export const essay = {
   answered: (value) => Boolean(value),
   instant: () => false,
   pick: (q, value) => value,
+  ownReveal: true, // Body has its own submit and result, so the quiz adds no check button
 };

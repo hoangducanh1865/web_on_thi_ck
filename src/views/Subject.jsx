@@ -1,9 +1,11 @@
+import { Fragment } from 'preact';
 import { lazy, Suspense } from 'preact/compat';
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { loadExam, loadSubject } from '../data.js';
+import { loadExam, loadRegistry, loadSubject } from '../data.js';
 import { go } from '../router.js';
 import { start } from '../session.js';
-import { getHistory, getSession, getWrong } from '../store.js';
+import { dayNumber, dueIds } from '../spaced.js';
+import { getHistory, getSchedule, getSession, getWrong } from '../store.js';
 
 const Vocab = lazy(() => import('./Vocab.jsx'));
 
@@ -12,6 +14,11 @@ const DIFFICULTIES = [
   [1, 'Dễ'],
   [2, 'Trung bình'],
   [3, 'Khó'],
+];
+
+const KINDS = [
+  ['quick', 'Trắc nghiệm'],
+  ['open', 'Tự luận'],
 ];
 
 const toggled = (set, value) => {
@@ -81,46 +88,54 @@ function Outline({ meta, subject }) {
   return (
     <>
       <ol class="toc">
-        {meta.outline.map((entry) => {
+        {meta.outline.map((entry, i) => {
           const ids = entry.topic && byTopic.get(entry.topic);
+          const heading = entry.part && entry.part !== meta.outline[i - 1]?.part && entry.part;
           return (
-            <li key={entry.id}>
-              {entry.read ? (
-                <a class="grow" href={`#/s/${subject}/read/${entry.id}`}>
-                  {entry.label}
-                </a>
-              ) : entry.pdf ? (
-                <a class="grow" href={entry.pdf} target="_blank" rel="noopener">
-                  {entry.label} <span class="muted small">· PDF tr. {entry.page}</span>
-                </a>
-              ) : (
-                <span class="grow missing">
-                  {entry.label}
-                  <span class="muted small"> · {entry.note}</span>
-                </span>
-              )}
-              {ids && (
-                <button
-                  type="button"
-                  class="chip"
-                  onClick={() => start({ subject, title: entry.label, mode: 'practice', ids, shuffled: true })}
-                >
-                  Luyện {ids.length}
-                </button>
-              )}
-            </li>
+            <Fragment key={entry.id}>
+              {heading && <li class="part">{heading}</li>}
+              <li>
+                {entry.read ? (
+                  <a class="grow" href={`#/s/${subject}/read/${entry.id}`}>
+                    {entry.label}
+                  </a>
+                ) : entry.pdf ? (
+                  <a class="grow" href={entry.pdf} target="_blank" rel="noopener">
+                    {entry.label} <span class="muted small">· PDF tr. {entry.page}</span>
+                  </a>
+                ) : (
+                  <span class="grow missing">
+                    {entry.label}
+                    <span class="muted small"> · {entry.note}</span>
+                  </span>
+                )}
+                {ids && (
+                  <button
+                    type="button"
+                    class="chip"
+                    onClick={() => start({ subject, title: entry.label, mode: 'practice', ids, shuffled: true })}
+                  >
+                    Luyện {ids.length}
+                  </button>
+                )}
+              </li>
+            </Fragment>
           );
         })}
       </ol>
       <p class="muted small">
         Bản PDF gốc:{' '}
         {meta.docs.map((doc, i) => (
-          <span key={doc.url}>
+          <span key={doc.title}>
             {i > 0 && ' · '}
-            <a href={doc.url} target="_blank" rel="noopener">
-              {doc.title}
-            </a>{' '}
-            ({doc.pages} trang)
+            {doc.url ? (
+              <a href={doc.url} target="_blank" rel="noopener">
+                {doc.title}
+              </a>
+            ) : (
+              doc.title
+            )}{' '}
+            ({doc.pages} trang{!doc.url && ', chưa có bản công khai'})
           </span>
         ))}
       </p>
@@ -131,12 +146,19 @@ function Outline({ meta, subject }) {
 function Filter({ meta, subject }) {
   const [topics, setTopics] = useState(() => new Set());
   const [levels, setLevels] = useState(() => new Set());
+  const [kinds, setKinds] = useState(() => new Set());
+  const mixed = meta.index.some(([, , , , type]) => type === 'open');
   const ids = useMemo(
     () =>
       meta.index
-        .filter(([, topic, level]) => (!topics.size || topics.has(topic)) && (!levels.size || levels.has(level)))
+        .filter(
+          ([, topic, level, , type]) =>
+            (!topics.size || topics.has(topic)) &&
+            (!levels.size || levels.has(level)) &&
+            (!kinds.size || kinds.has(type === 'open' ? 'open' : 'quick')),
+        )
         .map(([id]) => id),
-    [meta, topics, levels],
+    [meta, topics, levels, kinds],
   );
   return (
     <>
@@ -154,6 +176,15 @@ function Filter({ meta, subject }) {
           </button>
         ))}
       </div>
+      {mixed && (
+        <div class="chips" role="group" aria-label="Loại câu">
+          {KINDS.map(([value, label]) => (
+            <button type="button" key={value} class="chip" aria-pressed={kinds.has(value)} onClick={() => setKinds(toggled(kinds, value))}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       <button
         type="button"
         class="primary"
@@ -163,6 +194,55 @@ function Filter({ meta, subject }) {
         Luyện {ids.length} câu
       </button>
     </>
+  );
+}
+
+// Questions answered wrong, back on the days set by the subject's `spaced` gaps.
+function Spaced({ meta, subject }) {
+  const today = dayNumber(Date.now());
+  const known = new Set(meta.index.map(([id]) => id));
+  const schedule = Object.fromEntries(Object.entries(getSchedule(subject)).filter(([id]) => known.has(id)));
+  const due = dueIds(schedule, today);
+  const waiting = Object.values(schedule).filter((e) => e.day > today);
+  const nextDay = waiting.length ? Math.min(...waiting.map((e) => e.day)) - today : null;
+  return (
+    <>
+      <h2>Ôn giãn cách</h2>
+      <div class="row">
+        <span class="grow">
+          <strong>{due.length ? `${due.length} câu đến hạn hôm nay` : 'Hôm nay không có câu đến hạn'}</strong>
+          <span class="muted small">
+            {waiting.length
+              ? `${waiting.length} câu đang chờ, lượt gần nhất sau ${nextDay} ngày.`
+              : `Câu làm sai sẽ quay lại sau ${meta.spaced.join(', ')} ngày.`}
+          </span>
+        </span>
+        {due.length > 0 && (
+          <button
+            type="button"
+            class="primary"
+            onClick={() => start({ subject, title: `Ôn giãn cách ${due.length} câu`, mode: 'practice', ids: due, shuffled: true })}
+          >
+            Ôn {due.length} câu
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+
+// "Physical AI" above the title of a subject that belongs to that group.
+function GroupLink({ id }) {
+  const [group, setGroup] = useState(null);
+  useEffect(() => {
+    loadRegistry()
+      .then(({ groups }) => setGroup(groups?.find((g) => g.id === id)))
+      .catch(() => {});
+  }, [id]);
+  return (
+    <p class="muted small reader-top">
+      <a href={`#/g/${id}`}>{group?.name ?? '…'}</a>
+    </p>
   );
 }
 
@@ -194,6 +274,7 @@ export function Subject({ subject }) {
   const history = getHistory(subject);
   return (
     <>
+      {meta.group && <GroupLink id={meta.group} />}
       <h1>{meta.name}</h1>
       <p class="muted">{meta.description}</p>
 
@@ -208,11 +289,33 @@ export function Subject({ subject }) {
         </section>
       )}
 
+      {meta.spaced && <Spaced meta={meta} subject={subject} />}
+
       {meta.outline?.length > 0 && (
         <>
-          <h2>Đề cương</h2>
-          <p class="muted small">Bấm vào một câu để đọc ngay trên web; nút Luyện mở trắc nghiệm của câu đó.</p>
+          <h2>{meta.outlineTitle ?? 'Đề cương'}</h2>
+          <p class="muted small">
+            {meta.outlineHint ?? 'Bấm vào một câu để đọc ngay trên web; nút Luyện mở trắc nghiệm của câu đó.'}
+          </p>
           <Outline meta={meta} subject={subject} />
+        </>
+      )}
+
+      {meta.labs?.length > 0 && (
+        <>
+          <h2>Thực hành trên Colab</h2>
+          <ul class="rows">
+            {meta.labs.map((lab) => (
+              <li key={lab.url}>
+                <a class="row" href={lab.url} target="_blank" rel="noopener">
+                  <span class="grow">
+                    <strong>{lab.title}</strong>
+                    <span class="muted small">{lab.description}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </>
       )}
 

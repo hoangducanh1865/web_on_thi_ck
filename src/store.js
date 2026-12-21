@@ -42,6 +42,12 @@ export function addAttempt(attempt) {
   write(`history:${attempt.subject}`, history);
 }
 
+// Replaces one attempt, after its essays were self-graded on the review page.
+export function updateAttempt(attempt) {
+  const history = getHistory(attempt.subject).map((a) => (a.id === attempt.id ? attempt : a));
+  write(`history:${attempt.subject}`, history);
+}
+
 export const getWrong = (subject) => read(`wrong:${subject}`, []);
 
 // A question stays in the retry set until the student answers it correctly.
@@ -53,6 +59,10 @@ export function updateWrong(subject, items) {
   }
   write(`wrong:${subject}`, [...wrong]);
 }
+
+// Spaced review by question id: { step, day }. Rules in spaced.js.
+export const getSchedule = (subject) => read(`due:${subject}`, {});
+export const setSchedule = (subject, schedule) => write(`due:${subject}`, schedule);
 
 // Vocabulary words picked for the learning loop, by subject.
 export const getPicked = (subject) => read(`picked:${subject}`, []);

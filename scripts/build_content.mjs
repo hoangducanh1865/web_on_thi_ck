@@ -37,40 +37,63 @@ function render(source, inline = false) {
   return html.replaceAll(new RegExp(`${HOLE}(\\d+)${HOLE}`, 'g'), (_, i) => math[Number(i)]);
 }
 
+// Drive's viewer opens a page with #p=N and ignores the usual #page=N; browsers' own PDF
+// viewers (arXiv links) are the other way round.
+function pageUrl(file, page, assets) {
+  const url = assets[file]?.url;
+  if (!url) return null;
+  return `${url}#${url.includes('drive.google.com') ? 'p' : 'page'}=${page}`;
+}
+
 function refLink(ref, assets) {
   const name = path.basename(ref.file).replace(/\.[^.]+$/, '').replaceAll('_', ' ');
-  const asset = assets[ref.file];
-  // Drive's viewer opens a page with #p=N; it ignores the usual #page=N.
-  return { label: `${name}, trang ${ref.page}`, url: asset ? `${asset.url}#p=${ref.page}` : null };
+  return { label: `${name}, trang ${ref.page}`, url: pageUrl(ref.file, ref.page, assets) };
+}
+
+// [[re:12]] in a subject with `papers` becomes a link to page 12 of that paper, or plain text
+// when the paper has no public copy.
+const CITE = /\[\[([a-z]+):(\d+)\]\]/g;
+function cite(source, papers, assets) {
+  return source.replace(CITE, (_, key, page) => {
+    const { file, title } = papers[key];
+    const label = `${title} tr. ${page}`;
+    const url = pageUrl(file, page, assets);
+    return url
+      ? `<a class="cite" href="${url}" target="_blank" rel="noopener">${label}</a>`
+      : `<span class="cite">${label}</span>`;
+  });
 }
 
 // Outlines (đề cương): full PDFs, and one entry per question that opens in the reader when
 // content/<subject>/outline/<id>.md exists, else in the Drive viewer at its page. An entry
 // with no file is a question that no source outline covers; it is listed with its note.
 async function buildOutline(id, subject, assets, manifest) {
-  const docs = (subject.docs ?? []).map(({ file, ...doc }) => ({ ...doc, url: assets[file].url, pages: manifest[file].pages }));
+  const docs = (subject.docs ?? []).map(({ file, ...doc }) => ({ ...doc, url: assets[file]?.url ?? null, pages: manifest[file].pages }));
   const outline = [];
   for (const { file, ...entry } of subject.outline ?? []) {
     const md = await readFile(path.join(CONTENT, id, 'outline', `${entry.id}.md`), 'utf8').catch(() => null);
     if (md !== null) {
-      const html = marked.parse(md);
+      const html = render(cite(md, subject.papers ?? {}, assets));
       const stray = html.replace(/<[^>]+>/g, '').match(/.{0,30}\*\*.{0,30}/);
       if (stray) throw new Error(`${id}/outline/${entry.id}.md: unrendered emphasis near "${stray[0]}"`);
       await emit(`${id}/outline/${entry.id}.json`, { html });
     }
-    const pdf = file ? `${assets[file].url}#p=${entry.page}` : null;
+    const pdf = file ? pageUrl(file, entry.page, assets) : null;
     outline.push({ ...entry, pdf, read: md !== null });
   }
   return { docs, outline };
 }
 
-function compile(q, assets) {
-  const { stem, options, explanation, refs, notes, verify, ...rest } = q;
+function compile(q, assets, papers = {}) {
+  const { stem, options, explanation, reference, rubric, numeric, refs, notes, verify, ...rest } = q;
+  const long = (text) => render(cite(text, papers, assets));
   return {
     ...rest,
     stem: render(stem),
     ...(options && { options: options.map((o) => render(o, true)) }),
-    ...(explanation && { explanation: render(explanation) }),
+    ...(explanation && { explanation: long(explanation) }),
+    ...(reference && { reference: long(reference) }),
+    ...(rubric && { rubric: rubric.map((r) => ({ points: r.points, text: render(r.text, true) })) }),
     ...(notes && { notes: render(notes, true) }),
     refs: refs.map((r) => refLink(r, assets)),
   };
@@ -91,7 +114,7 @@ async function buildSubject(id, assets, manifest) {
   const questions = new Map();
   for (const file of await readdir(path.join(dir, 'questions'))) {
     for (const q of await readJson(path.join(dir, 'questions', file))) {
-      questions.set(q.id, compile(q, assets));
+      questions.set(q.id, compile(q, assets, subject.papers));
     }
   }
 
@@ -102,11 +125,12 @@ async function buildSubject(id, assets, manifest) {
     const list = exam.questions.map((qid) => questions.get(qid));
     list.forEach((q) => owner.set(q.id, examId));
     await emit(`${id}/exams/${examId}.json`, { ...exam, questions: list });
-    const { questions: _, ...meta } = exam;
-    exams.push({ ...meta, count: list.length });
+    const { questions: _, ...info } = exam;
+    exams.push({ ...info, count: list.length });
   }
 
   const all = [...questions.values()];
+  const { papers: _papers, ...meta } = subject;
   const topics = [];
   for (const topic of subject.topics) {
     const list = all.filter((q) => q.topic === topic.id);
@@ -116,7 +140,7 @@ async function buildSubject(id, assets, manifest) {
   }
 
   await emit(`${id}/index.json`, {
-    ...subject,
+    ...meta,
     ...(await buildOutline(id, subject, assets, manifest)),
     exams,
     topics,
@@ -127,6 +151,7 @@ async function buildSubject(id, assets, manifest) {
     name: subject.name,
     code: subject.code,
     description: subject.description,
+    ...(subject.group && { group: subject.group }),
     examCount: exams.length,
     questionCount: all.length,
   };
@@ -136,10 +161,10 @@ async function main() {
   await rm(OUT, { recursive: true, force: true });
   const assets = await readJson(path.join(CONTENT, 'assets.json'));
   const manifest = await readJson(path.join(CONTENT, 'materials.manifest.json'));
-  const { subjects, exams } = await readJson(path.join(CONTENT, 'registry.json'));
+  const { subjects, groups, exams } = await readJson(path.join(CONTENT, 'registry.json'));
   const built = [];
   for (const id of subjects) built.push(await buildSubject(id, assets, manifest));
-  await emit('registry.json', { subjects: built, exams });
+  await emit('registry.json', { subjects: built, groups, exams });
   console.log(built.map((s) => `${s.id}: ${s.wordCount ?? s.questionCount} ${s.wordCount ? 'words' : 'questions'}`).join(', '));
 }
 

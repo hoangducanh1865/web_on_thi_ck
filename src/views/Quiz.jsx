@@ -121,7 +121,7 @@ export default function Quiz({ subject }) {
   const primary = useCallback(() => {
     if (!q) return;
     if (confirming) return submit();
-    if (practice && !checked && type.answered(value) && q.type !== 'essay') return check();
+    if (practice && !checked && type.answered(value) && !type.ownReveal) return check();
     if (last) return setConfirming(true);
     return move(index + 1);
   }, [q, confirming, practice, checked, value, type, last, index, submit, check, move]);
@@ -131,6 +131,7 @@ export default function Quiz({ subject }) {
     const onKey = (event) => {
       if (event.metaKey || event.ctrlKey || event.altKey || !q) return;
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName);
+      if (event.target.tagName === 'TEXTAREA') return;
       if (event.key === 'Enter') {
         event.preventDefault();
         primary();
@@ -161,7 +162,7 @@ export default function Quiz({ subject }) {
 
   const reveal = practice && checked;
   const Body = type.Body;
-  const showCheck = practice && !checked && !type.instant(q) && q.type !== 'essay';
+  const showCheck = practice && !checked && !type.instant(q) && !type.ownReveal;
   return (
     <section class="quiz">
       <div class="bar">
@@ -175,7 +176,7 @@ export default function Quiz({ subject }) {
       </div>
 
       <QuestionHead q={q} number={index + 1} total={questions.length} />
-      <Body key={q.id} q={q} value={value} onChange={answer} locked={reveal && q.type !== 'essay'} reveal={reveal} />
+      <Body key={q.id} q={q} value={value} onChange={answer} locked={reveal && !type.ownReveal} reveal={reveal} canReveal={practice} />
       {reveal && q.explanation && <Explanation q={q} value={value} />}
 
       {confirming ? (

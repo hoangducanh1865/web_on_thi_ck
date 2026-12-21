@@ -14,7 +14,8 @@ import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
-TYPES = {"mcq", "multi", "numeric", "essay"}
+TYPES = {"mcq", "multi", "numeric", "essay", "open"}
+CITE = re.compile(r"\[\[([^\]\n]*)\]\]")
 SOURCES = {"original", "reconstructed", "generated"}
 NUMBER = re.compile(r"-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?")
 DUPLICATE_THRESHOLD = 0.8
@@ -111,8 +112,12 @@ def check_shared(q, topics, manifest):
         warnings.append(f"{where}: confidence low")
     if q.get("source") in ("original", "reconstructed") and not q.get("notes"):
         fail(where, "recalled question without notes")
-    for field in [q.get("stem", ""), q.get("explanation", ""), *q.get("options", [])]:
-        plain = re.sub(r"\$\$.*?\$\$|\$[^$]*\$|`[^`]*`", "", field, flags=re.DOTALL)
+    fields = [q.get("stem", ""), q.get("explanation", ""), q.get("reference", "")]
+    fields += [*q.get("options", []), *(step["text"] for step in q.get("rubric", []))]
+    for field in fields:
+        plain = re.sub(
+            r"\$\$.*?\$\$|\$[^$]*\$|```.*?```|`[^`]*`", "", field, flags=re.DOTALL
+        )
         if re.search(r"<[a-zA-Z/]", plain):
             fail(where, f"raw HTML in {field[:40]!r}")
     if not q.get("refs"):
@@ -139,10 +144,16 @@ def check_outline(subject, subject_dir, topics, manifest, assets):
         if "topic" in entry and entry["topic"] not in topics:
             fail(where, f"outline {entry['id']}: unknown topic {entry['topic']}")
         if "file" not in entry:
+            written = (subject_dir / "outline" / f"{entry['id']}.md").exists()
+            if subject.get("papers"):
+                # a lesson written from several papers: its sources are the [[key:page]] cites
+                if not written or "page" in entry:
+                    fail(where, f"outline {entry['id']}: a lesson needs text and no page")
+                continue
             # a question no source outline covers: listed with a note, nothing to read
             if not entry.get("note") or "page" in entry:
                 fail(where, f"outline {entry['id']}: no file needs a note and no page")
-            if (subject_dir / "outline" / f"{entry['id']}.md").exists():
+            if written:
                 fail(where, f"outline {entry['id']}: has text but no source file")
             continue
         files.append(entry["file"])
@@ -154,11 +165,51 @@ def check_outline(subject, subject_dir, topics, manifest, assets):
     for file in files:
         if file not in manifest:
             fail(where, f"outline file not in materials.manifest.json: {file}")
-        if file not in assets:
+        # a paper may have no public copy; it is then cited by page without a link
+        if file not in assets and not subject.get("papers"):
             fail(where, f"outline file has no public URL in assets.json: {file}")
     for md in sorted((subject_dir / "outline").glob("*.md")):
         if md.stem not in ids:
             fail(f"{where}/outline/{md.name}", "no outline entry in subject.json")
+
+
+def check_cites(where, text, papers, manifest):
+    """Every [[key:page]] names a paper of the subject and a page it has."""
+    text = re.sub(r"```.*?```|`[^`]*`", "", text, flags=re.DOTALL)
+    for inside in CITE.findall(text):
+        key, _, page = inside.partition(":")
+        pages = manifest.get(papers.get(key, {}).get("file"), {}).get("pages", 0)
+        if not page.isdigit() or not 1 <= int(page) <= pages:
+            fail(where, f"bad cite [[{inside}]]")
+
+
+def check_numbers(q, numeric, table, seen):
+    """Values a solution relies on equal the verify script's, to the decimals written."""
+    for key, value in numeric.items():
+        case = f"{q['id']}:{key}"
+        if case not in table:
+            fail(q["id"], f"no verify case {case}")
+            continue
+        seen.add(case)
+        decimals = len(str(value).split(".")[1]) if "." in str(value) else 0
+        if abs(table[case] - value) > 0.5 * 10**-decimals + 1e-9:
+            fail(q["id"], f"{key}={value} differs from script value {table[case]}")
+
+
+def check_open(q, cases, seen):
+    """A self-graded essay: public model solution, plus points the student ticks."""
+    if "options" in q or "answer" in q or not q.get("reference"):
+        fail(q["id"], "open question needs a reference and no options or answer")
+    rubric = q.get("rubric", [])
+    if len(rubric) < 2 or any(not s.get("text") or s["points"] <= 0 for s in rubric):
+        fail(q["id"], "open question needs at least two rubric points")
+    if abs(sum(s["points"] for s in rubric) - q.get("points", 0)) > 1e-9:
+        fail(q["id"], "rubric does not add up to the question points")
+    numeric = q.get("numeric", {})
+    check_numbers(q, numeric, cases.get(q.get("verify"), {}), seen)
+    for key, value in numeric.items():
+        if not any(abs(n - value) < 1e-9 for n, _ in numbers_in(q["reference"])):
+            fail(q["id"], f"{key}={value} is not written in the reference")
 
 
 def check_choice(q):
@@ -201,16 +252,7 @@ def check_essay(q, subject_dir, cases, seen):
     for step in private["steps"]:
         if 0 not in step["levels"] or step["points"] not in step["levels"]:
             fail(q["id"], f"step {step['id']} levels must include 0 and full points")
-    table = cases["scripts/verify/xstk.py"]
-    for key, value in private.get("numeric", {}).items():
-        case = f"{q['id']}:{key}"
-        if case not in table:
-            fail(q["id"], f"no verify case {case}")
-            continue
-        seen.add(case)
-        decimals = len(str(value).split(".")[1]) if "." in str(value) else 0
-        if abs(table[case] - value) > 0.5 * 10**-decimals + 1e-9:
-            fail(q["id"], f"{key}={value} differs from script value {table[case]}")
+    check_numbers(q, private.get("numeric", {}), cases["scripts/verify/xstk.py"], seen)
     return None
 
 
@@ -314,14 +356,24 @@ def main():
     seen_cases = set()
     all_questions = []
     all_ids = {}
-    for subject_id in load_json(CONTENT / "registry.json")["subjects"]:
+    registry = load_json(CONTENT / "registry.json")
+    groups = {g["id"] for g in registry.get("groups", [])}
+    for subject_id in registry["subjects"]:
         subject_dir = CONTENT / subject_id
         subject = load_json(subject_dir / "subject.json")
         if subject.get("vocab"):
             check_vocab(subject, subject_dir)
             continue
         topics = {t["id"] for t in subject["topics"]}
+        papers = subject.get("papers", {})
+        if subject.get("group") and subject["group"] not in groups:
+            fail(subject_id, f"unknown group {subject['group']}")
         check_outline(subject, subject_dir, topics, manifest, assets)
+        for lab in subject.get("labs", []):
+            if not (ROOT / "notebooks" / lab["url"].rsplit("/", 1)[-1]).exists():
+                fail(subject_id, f"lab notebook not in notebooks/: {lab['url']}")
+        for md in sorted((subject_dir / "outline").glob("*.md")) if papers else []:
+            check_cites(f"{subject_id}/{md.name}", md.read_text("utf-8"), papers, manifest)
         by_id = {}
         for path in sorted((subject_dir / "questions").glob("*.json")):
             for q in load_json(path):
@@ -334,8 +386,13 @@ def main():
                     check_choice(q)
                 if q.get("type") == "essay":
                     check_essay(q, subject_dir, cases, seen_cases)
-                if q.get("verify"):
+                if q.get("type") == "open":
+                    check_open(q, cases, seen_cases)
+                elif q.get("verify"):
                     check_verify(q, cases, seen_cases)
+                if papers:
+                    text = q.get("explanation", "") + q.get("reference", "")
+                    check_cites(q["id"], text, papers, manifest)
                 all_questions.append(q)
         check_exams(subject, subject_dir, by_id)
     unused = {k for table in cases.values() for k in table} - seen_cases
