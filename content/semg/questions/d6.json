@@ -403,5 +403,350 @@
    }
   ],
   "confidence": "high"
+ },
+ {
+  "id": "semg-d6-11",
+  "type": "mcq",
+  "topic": "d6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đầu ra MLP của GPM được nhân $\\eta = 0.01$ (radian) thành gia số góc mỗi bước, 50 bước mỗi giây. Nếu MLP xuất đều giá trị 1, khớp quay với tốc độ bao nhiêu?",
+  "options": [
+   "28.6°/s",
+   "50.0°/s",
+   "0.57°/s",
+   "5.7°/s"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$0.01\\text{ rad}\\times50 = 0.5$ rad/s $= 28.6^\\circ$/s. Mỗi bước là $0.573^\\circ$.\n\n$\\eta$ nhỏ khiến mô hình mới khởi tạo gần như đứng yên, chuỗi cộng dồn không nổ. Đổi lại, động tác nhanh đòi đầu ra lớn hơn 1 nhiều lần. Gia số này tính theo bước cập nhật, không phải vận tốc theo giây [[re:13]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d6-12",
+  "type": "mcq",
+  "topic": "d6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Cổng của GPM khởi tạo với trọng số 0, bias $-1$. Bỏ qua LayerNorm và coi cổng là hằng số. Sau **5 bước**, trạng thái ban đầu còn chiếm khoảng bao nhiêu phần?",
+  "options": [
+   "27%",
+   "5%",
+   "73%",
+   "21%"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Mỗi bước giữ $1-\\sigma(-1) = 1-0.269 = 0.731$. Sau 5 bước: $0.731^5 = 0.209$.\n\n5 bước là 0.1 giây. Vậy lúc mới khởi tạo, \"bộ nhớ\" của GPM rất ngắn và phải **học** cách đóng cổng để nhớ lâu. LayerNorm sau đó khiến phép cập nhật thật không đơn thuần là giữ một tỉ lệ cố định [[re:13]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d6-13",
+  "type": "numeric",
+  "topic": "d6",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Góc khớp là bước ngẫu nhiên với phương sai mỗi bước $q=1$; phép đo từ sEMG có phương sai nhiễu $r=2$. Chạy bộ lọc Kalman một chiều đủ lâu. Hệ số Kalman $K$ hội tụ về bao nhiêu?",
+  "answer": [
+   0.5
+  ],
+  "tolerance": 0.005,
+  "explanation": "Gọi $P$ là phương sai dự báo lúc ổn định: $P = P-\\frac{P^2}{P+r}+q$, suy ra $P^2 = q(P+r)$, tức $P^2-P-2=0$, $P=2$. Vậy $K = P/(P+r) = 2/4 = 0.5$.\n\n$K$ đóng vai trò của cổng $G_k$: tin phép đo mới bao nhiêu so với trạng thái cũ [[re:5]]. Khác biệt là $K$ ở đây hội tụ về hằng số, còn cổng của GPM phụ thuộc nội dung từng bước.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d6-14",
+  "type": "mcq",
+  "topic": "d6",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Re-JEPA được đánh giá trên các đoạn 5 giây độc lập, mỗi đoạn được cấp tư thế thật lúc bắt đầu và đặt lại trạng thái. Con số $6.91^\\circ$ **không** cho biết điều gì?",
+  "options": [
+   "Sai số khi chạy liên tục vài phút không được hiệu chỉnh",
+   "Sai số trung bình trong 5 giây sau khi biết tư thế đầu",
+   "Sai số trên người dùng không có trong tập huấn luyện",
+   "Sai số khi mô hình dùng tư thế do chính nó dự đoán"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Cứ 5 giây mô hình lại được cấp tư thế thật [[re:6]], nên sai số trôi dài hạn chưa bao giờ xuất hiện trong phép đo. Ba điều còn lại đúng là những gì giao thức đo: trong 5 giây, chéo người, vòng kín.\n\nDùng thật mà không có camera thì phải thêm cơ chế hiệu chỉnh, hoặc đo riêng đường cong sai số theo thời gian.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d6-15",
+  "type": "mcq",
+  "topic": "d6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Mỗi bước có thiên lệch $0.02^\\circ$ và nhiễu độc lập độ lệch chuẩn $0.2^\\circ$, 50 bước mỗi giây. Sau bao lâu thì phần trôi do thiên lệch **đuổi kịp** độ lệch chuẩn do nhiễu?",
+  "options": [
+   "2 giây",
+   "0.4 giây",
+   "10 giây",
+   "5 giây"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Thiên lệch tích luỹ $0.02k$, nhiễu tích luỹ $0.2\\sqrt k$. Bằng nhau khi $\\sqrt k = 10$, $k = 100$ bước, tức 2 giây.\n\nTrước mốc đó nên giảm nhiễu; sau đó nên lo thiên lệch. Trên đoạn 5 giây (250 bước) thiên lệch đã trội: $5^\\circ$ so với $3.2^\\circ$. Hai con số đầu vào là giả định của đề.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d6-16",
+  "type": "mcq",
+  "topic": "d6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Một bạn báo cáo MAE $0.4^\\circ$ trên cùng dữ liệu, nhưng ở mỗi bước lại đưa **tư thế thật** của bước trước vào mô hình. Nhận xét nào đúng?",
+  "options": [
+   "Đó là sai số vòng kín, chỉ khác là đo ở tần số cao hơn",
+   "Đó là cải thiện lớn, tốt hơn Re-JEPA hơn mười lần",
+   "Đó là sai số một bước, không so được với vòng kín",
+   "Đó là lỗi đơn vị, phải đổi từ radian sang độ"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Có tư thế thật ở mỗi bước thì chỉ cần đoán gia số 20 ms, vốn rất nhỏ; bộ đoán \"đứng yên\" cũng đạt sai số thấp. Re-JEPA chạy bằng tư thế do chính nó dự đoán, không được thay bằng nhãn [[re:6]].\n\nHỏi ngay hai câu khi gặp số quá đẹp: \"đầu vào có nhãn không?\" và \"bộ đoán đứng yên đạt bao nhiêu?\".",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d6-17",
+  "type": "mcq",
+  "topic": "d6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Sau khi encoder đã tạo xong 96 token, ai đó **tráo thứ tự** các token trong bộ nhớ. Đầu vào của LSTM và của GPM thay đổi thế nào?",
+  "options": [
+   "LSTM thay đổi, GPM giữ nguyên",
+   "LSTM giữ nguyên, GPM thay đổi",
+   "Cả hai thay đổi",
+   "Cả hai giữ nguyên"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "LSTM nhận **trung bình** của 96 token, mà trung bình không phụ thuộc thứ tự [[re:21]]. GPM cộng thêm embedding kênh và thời gian học được theo vị trí ô nhớ [[re:13]], nên token đặt nhầm ô sẽ mang nhãn kênh sai.\n\nKhông phải LSTM mất hết thông tin kênh: encoder đã trộn mã vị trí vào token. Nhưng nó không thể hỏi riêng \"kênh 5 lúc này ra sao\".",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d6-18",
+  "type": "multi",
+  "topic": "d6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Sau khi tiền huấn luyện xong, những phần nào của Re-JEPA được **giữ lại** để giải mã tư thế?",
+  "options": [
+   "LayerNorm của các tầng 3, 6, 9, 12",
+   "Encoder online",
+   "Bộ trộn đặc trưng $F_{enc}$",
+   "Predictor và bộ trộn $F_{rec}$"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Giữ encoder online, các LayerNorm theo tầng và $F_{enc}$. Bỏ predictor, $F_{rec}$ và hai decoder phổ [[re:13]].\n\nVì vậy phần tái tạo tín hiệu chỉ giúp qua **gradient** lúc tiền huấn luyện, không tốn gì lúc chạy thật.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d6-19",
+  "type": "mcq",
+  "topic": "d6",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Khi chuyển hành động từ Panda sang UR5e, DOLA lệch 1.29 mm mỗi bước, và chạy vòng hở lệch trung bình 44 mm. Nếu mọi sai số mỗi bước **cùng hướng**, chỉ cần khoảng bao nhiêu bước để lệch 44 mm?",
+  "options": [
+   "34 bước",
+   "1163 bước",
+   "7 bước",
+   "57 bước"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$44/1.29 = 34$ bước. Nếu sai số hoàn toàn ngẫu nhiên và độc lập, độ lệch tăng theo $\\sqrt k$ và cần $(44/1.29)^2\\approx1163$ bước.\n\nHai kịch bản cách nhau hơn 30 lần, nên chỉ nhìn sai số mỗi bước thì không đoán được kết quả vòng hở. Paper ghi sai số tích luỹ dần và chỉ 4/50 lần thành công [[dola:19]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d6-20",
+  "type": "mcq",
+  "topic": "d6",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Bộ giải mã có lực kéo về: $e_k = (1-c)e_{k-1}+\\delta_k$ với $c = 0.05$. Sai sót $\\delta$ mắc ở 60 bước trước còn ảnh hưởng tới sai số hiện tại bao nhiêu phần?",
+  "options": [
+   "30%",
+   "100%",
+   "0.05%",
+   "4.6%"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Hệ số là $(1-c)^{60} = 0.95^{60} = 0.046$.\n\nVới cộng dồn thuần ($c=0$) thì ảnh hưởng luôn là 100%, dù sai sót cũ đến đâu. Khả năng đọc được tư thế tuyệt đối từ sEMG, dù yếu, cũng khiến mô hình quên dần lỗi cũ. Đây cũng là hệ số của gradient truyền ngược qua 60 bước [[re:13]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d6-t4",
+  "type": "open",
+  "topic": "d6",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trạng thái một chiều: $x_k = x_{k-1}+w_k$ với $\\mathrm{Var}(w)=q$; đo $y_k = x_k+v_k$ với $\\mathrm{Var}(v)=r$.\n\na) Viết bước cập nhật Kalman dưới dạng $\\hat x_k = \\hat x_{k-1}+K(y_k-\\hat x_{k-1})$ và so với phương trình cổng của GPM: $S_k = S_{k-1}+G_k\\odot(\\tilde S_k-S_{k-1})$.\n\nb) Tìm $K$ lúc ổn định theo $q, r$. Tính với $(q,r) = (1,2)$ và $(0.1,2)$.\n\nc) Tay đang giữ yên rồi búng nhanh. $K$ nên thay đổi thế nào? Bộ lọc Kalman với $q, r$ cố định có làm được không? Cổng của GPM thì sao?\n\nd) Nêu hai điểm mà phép so sánh này **không** còn đúng với GPM thật.",
+  "points": 2.0,
+  "reference": "**a)** Dự báo: $\\hat x_{k|k-1} = \\hat x_{k-1}$ (bước ngẫu nhiên). Cập nhật đúng dạng đề cho. Đối chiếu: $\\hat x\\leftrightarrow S$, $y\\leftrightarrow\\tilde S$ (ứng viên từ quan sát mới), $K\\leftrightarrow G$. Cả hai là nội suy giữa cái cũ và cái mới [[re:5]].\n\n**b)** $P^2 = q(P+r)$ nên $P = \\frac{q+\\sqrt{q^2+4qr}}2$, $K = \\frac P{P+r}$.\n- $(1,2)$: $P = 2$, $K = 0.5$.\n- $(0.1,2)$: $P = \\frac{0.1+\\sqrt{0.81}}2 = 0.5$, $K = 0.2$.\n\nTrạng thái đổi chậm hơn thì nên tin quá khứ nhiều hơn.\n\n**c)** Lúc giữ yên $K$ nên nhỏ để lọc nhiễu; lúc búng $K$ nên lớn để theo kịp. Với $q,r$ cố định, $K$ hội tụ về hằng số nên không làm được; phải cho $q$ thay đổi theo thời gian. Cổng $G_k = \\sigma(W_g[S_{k-1},\\tilde S_k]+b_g)$ phụ thuộc cả trạng thái lẫn quan sát mới, nên về nguyên tắc học được cách mở to khi có động tác.\n\n**d)** Ví dụ: (1) trạng thái GPM là 8 token × 256 chiều không có nghĩa vật lý định sẵn, và cổng hoạt động từng phần tử; (2) LayerNorm sau phép cộng khiến nó không còn là nội suy thuần [[re:13]]; (3) GPM không theo dõi phương sai, nên không biết mình chắc chắn tới đâu.",
+  "rubric": [
+   {
+    "points": 0.4,
+    "text": "Ghép đúng từng đại lượng"
+   },
+   {
+    "points": 0.6,
+    "text": "Công thức và hai giá trị K đúng"
+   },
+   {
+    "points": 0.6,
+    "text": "Phân tích được trường hợp búng nhanh"
+   },
+   {
+    "points": 0.4,
+    "text": "Hai điểm khác biệt đúng"
+   }
+  ],
+  "numeric": {
+   "fast": 0.5,
+   "slow": 0.2
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d6-t5",
+  "type": "open",
+  "topic": "d6",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "GPM hơn LSTM 5.4–6.0% trên Re-JEPA, nhưng hai cấu hình khác nhau ở bốn yếu tố: **(A)** giữ 96 token hay lấy trung bình, **(B)** trạng thái có cổng hay LSTM, **(C)** đóng băng 4 epoch đầu hay không, **(D)** phần cứng và cách tích luỹ gradient.\n\na) Một thí nghiệm giai thừa đầy đủ cho A, B, C với 3 seed cần bao nhiêu lần huấn luyện? Thiết kế \"bỏ từng yếu tố\" từ GPM đầy đủ cần bao nhiêu?\n\nb) Thiết kế bỏ từng yếu tố không trả lời được câu hỏi nào mà thiết kế giai thừa trả lời được?\n\nc) Bạn chỉ đủ tiền cho 12 lần huấn luyện. Chọn chạy những gì, và xử lý yếu tố D thế nào?\n\nd) Trước khi chạy, viết ra kết quả nào sẽ khiến bạn kết luận \"cổng không quan trọng\".",
+  "points": 2.0,
+  "reference": "**a)** Giai thừa: $2^3\\times3 = 24$ lần. Bỏ từng yếu tố: $(1+3)\\times3 = 12$ lần.\n\n**b)** **Tương tác.** Ví dụ cổng chỉ có ích khi giữ 96 token: bỏ từng yếu tố thấy cả hai đều \"quan trọng\" nhưng không biết chúng chỉ hoạt động cùng nhau. Nó cũng không cho biết LSTM cộng thêm một yếu tố sẽ ra sao.\n\n**c)** Một phương án hợp lý: vì đóng băng 4 epoch đầu là lịch huấn luyện, áp dụng nó cho **mọi** cấu hình (cố định C), rồi chạy giai thừa $2\\times2$ cho A và B với 3 seed: $4\\times3 = 12$ lần. Trả lời được cả tương tác A×B. Yếu tố D: chạy tất cả trên cùng loại GPU, cùng cỡ lô, không cần nghiên cứu nó. Paper cũng tự nhận đây chưa phải ablation một yếu tố [[re:21]].\n\nPhải chỉnh số tham số để hai loại bộ giải mã tương đương, và chọn checkpoint bằng cùng tiêu chí trên tập kiểm định.\n\n**d)** Ví dụ: hiệu giữa có cổng và không cổng, tính theo **từng người dùng** rồi lấy trung bình, có khoảng tin cậy 95% nằm gọn trong $\\pm0.1^\\circ$ ở cả hai mức của A. Ngưỡng $0.1^\\circ$ phải chọn trước. \"Không có ý nghĩa thống kê\" mà khoảng tin cậy rộng thì chỉ là **chưa biết**, không phải \"không quan trọng\".",
+  "rubric": [
+   {
+    "points": 0.4,
+    "text": "Hai số lần chạy đúng"
+   },
+   {
+    "points": 0.5,
+    "text": "Nêu được tương tác"
+   },
+   {
+    "points": 0.6,
+    "text": "Phương án 12 lần hợp lý, xử lý C và D"
+   },
+   {
+    "points": 0.5,
+    "text": "Tiêu chí bác bỏ có ngưỡng đặt trước"
+   }
+  ],
+  "numeric": {
+   "full": 24,
+   "single": 12
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
  }
 ]

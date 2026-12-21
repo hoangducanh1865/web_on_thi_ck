@@ -359,5 +359,392 @@
    }
   ],
   "confidence": "high"
+ },
+ {
+  "id": "semg-d2-11",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Re-JEPA lấy 6 hình chữ nhật, mỗi hình 4 kênh × 400 mẫu, trên cửa sổ 16 kênh × 1800 mẫu. Giả sử 6 hình không chồng nhau và mỗi hình trúng 7 mốc trong 21 mốc. Tỉ lệ mẫu thô và tỉ lệ token bị che lần lượt là bao nhiêu?",
+  "options": [
+   "33% và 33%",
+   "50% và 33%",
+   "33% và 50%",
+   "50% và 50%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mẫu: $6\\times4\\times400/(16\\times1800) = 33\\%$. Token: $6\\times4\\times7/336 = 50\\%$.\n\nToken bị che nhiều hơn vì patch chạm biên vùng cũng bị che [[re:12]]. Trên thực tế các hình hay chồng nhau nên cả hai tỉ lệ thấp hơn mức này.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-12",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Một hình chữ nhật của Re-JEPA che 4 kênh kề nhau, bắt đầu từ kênh 15 trên vòng 16 kênh (đánh số từ 1). Những kênh nào bị che?",
+  "options": [
+   "15, 16, 1, 2",
+   "15, 16",
+   "13, 14, 15, 16",
+   "14, 15, 16, 1"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Chỉ số kênh được vòng: sau 16 là 1 [[re:12]]. Trên cổ tay, kênh 16 và kênh 1 nằm cạnh nhau, nên đây vẫn là một vùng liền mạch.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-13",
+  "type": "numeric",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Patch 200 mẫu, bước 80, cửa sổ 1800 mẫu. Hình chữ nhật che 4 kênh, phủ đúng **400 mẫu cuối** (1400 đến 1799). Bao nhiêu token bị che?",
+  "answer": [
+   20
+  ],
+  "tolerance": 0,
+  "explanation": "Patch $t$ phủ $[80t, 80t+199]$. Chạm vùng khi $80t+199\\ge1400$, tức $t\\ge16$; mốc cuối là $t=20$. Có 5 mốc, nhân 4 kênh được 20.\n\nVùng cùng cỡ ở giữa cửa sổ trúng 7 hoặc 8 mốc. Vùng ở mép bị che ít token hơn vì chỉ còn patch từ một phía.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-14",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "EMG-JEPA bốc tỉ lệ kênh và tỉ lệ thời gian trong dải 0.4–0.6 cho khối quan sát, 0.2–0.4 cho mỗi khối đích. Giả sử mọi tỉ lệ rơi đúng giữa dải: quan sát 50% × 50%, ba khối đích mỗi khối 30% × 30%. Tỉ lệ token được quan sát và tỉ lệ token làm đích là bao nhiêu?",
+  "options": [
+   "25% và 9%",
+   "50% và 90%",
+   "50% và 30%",
+   "25% và 27%"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Quan sát: $0.5\\times0.5 = 25\\%$. Mỗi đích: $0.3\\times0.3 = 9\\%$. Ba đích nằm ở ba vùng rời nhau (cross-channel, cross-time, double-cross) nên cộng thẳng: 27% [[emg:6]].\n\nGần một nửa số token không được dùng cho cả hai vai.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-15",
+  "type": "numeric",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bộ nhúng gồm **ba** lớp `Conv1d` kernel 9, bước 1, chạy trên cả chuỗi mẫu trước khi chia patch. Một token nhìn thấy nằm sát vùng che bị trộn tối đa bao nhiêu mẫu của vùng che (ở phía sát đó)?",
+  "answer": [
+   12
+  ],
+  "tolerance": 0,
+  "explanation": "Mỗi lớp kernel 9 nhìn thêm 4 mẫu mỗi phía. Ba lớp cộng dồn: $3\\times4 = 12$ mẫu.\n\nVì vậy EMG-JEPA nhúng từng patch độc lập bằng MLP [[emg:5]]: trường nhìn không bao giờ vượt ra khỏi patch, dù mạng sâu bao nhiêu.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-16",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Context encoder của EMG-JEPA chỉ nhận token được quan sát, còn encoder online của Re-JEPA nhận cả lưới có mask token. Giả sử có 1100 token và khối quan sát rơi đúng 50% kênh × 50% thời gian, attention của context encoder bằng bao nhiêu phần so với khi đưa cả lưới?",
+  "options": [
+   "6.25%",
+   "25%",
+   "50%",
+   "12.5%"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Quan sát 25% số token, tức 275. Attention tỉ lệ bình phương: $0.25^2 = 6.25\\%$.\n\nRe-JEPA chấp nhận tốn hơn để encoder xử lý cả lưới vị trí [[re:5]]. Đổi lại, trường nhìn và số token lúc tiền huấn luyện giống hệt lúc giải mã.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-17",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bạn muốn biết đầu vào của predictor có bị rò từ vùng che không, **trước khi** huấn luyện. Phép kiểm nào trực tiếp nhất?",
+  "options": [
+   "Số token bị che phải nhiều hơn số token nhìn thấy",
+   "Loss phải tăng khi tắt cập nhật EMA của target",
+   "Đạo hàm của đầu vào đó theo mẫu bị che phải bằng 0",
+   "Loss ở bước đầu tiên phải lớn hơn loss của bộ đoán hằng"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Rò rỉ nghĩa là đầu vào của predictor phụ thuộc mẫu bị che. Đạo hàm (hoặc phép đổi mẫu rồi so đầu ra) đo đúng sự phụ thuộc đó, và nên thử ở vài đầu vào ngẫu nhiên. Ba cách kia phụ thuộc nhiều yếu tố khác và không chỉ ra được đường rò [[emg:5]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-18",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Patch 200 mẫu, bước 80. Vùng che $\\mathcal R$ là mẫu 640–1039. Patch đích đầu tiên phủ mẫu 480–679. Bao nhiêu mẫu của patch này **vẫn nhìn thấy** được qua các patch không bị che?",
+  "options": [
+   "40 mẫu",
+   "160 mẫu",
+   "120 mẫu",
+   "0 mẫu"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Patch cuối cùng không bị che ở phía trái bắt đầu ở mẫu 400 và kết thúc ở 599. Vậy mẫu 480–599 vẫn lộ: 120 mẫu. Mẫu 600–639 nằm ngoài $\\mathcal R$ nhưng không patch nhìn thấy nào chứa, nên cũng bị giấu.\n\nĐiều này không vi phạm gì: Re-JEPA chỉ hứa giấu mẫu **trong** $\\mathcal R$ [[re:5]]. Token biên vì thế dễ đoán hơn token ở giữa vùng.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-19",
+  "type": "multi",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Phát biểu nào **đúng** về cách che của Re-JEPA?",
+  "options": [
+   "Patch chỉ chạm một phần vùng che vẫn bị che trọn và vẫn có loss",
+   "Khoảng thời gian che được vòng từ cuối cửa sổ về đầu",
+   "Mỗi mẫu trong batch bốc bộ hình chữ nhật riêng",
+   "Các hình chồng nhau được lấy hợp, nên tỉ lệ che khác nhau giữa các mẫu"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Hình chồng nhau giữ nguyên hợp, không cắt cho đủ ngân sách; patch biên cũng bị che và giám sát; mỗi mẫu bốc riêng. Chỉ chỉ số **kênh** được vòng, thời gian thì không [[re:12]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-20",
+  "type": "mcq",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trên 110 kênh, sai số khi che token ngẫu nhiên, khối ngẫu nhiên và khối chéo là $8.38^\\circ$, $8.01^\\circ$, $7.94^\\circ$. Bao nhiêu phần của mức cải thiện toàn phần đã đạt được chỉ nhờ chuyển từ **token** sang **khối**?",
+  "options": [
+   "50%",
+   "84%",
+   "95%",
+   "16%"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$(8.38-8.01)/(8.38-7.94) = 0.37/0.44 = 84\\%$. Chia đích thành ba loại chéo chỉ thêm 0.07°, và bảng không kèm độ lệch chuẩn [[emg:10]].\n\nKhi kể lại paper, câu an toàn là \"che theo khối quan trọng hơn hẳn che token lẻ\", chưa nên nhấn mạnh phần chéo.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-t3",
+  "type": "open",
+  "topic": "d2",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Re-JEPA bốc 6 hình chữ nhật độc lập. Giả sử kênh bắt đầu phân bố đều trên 16 kênh (có vòng), mẫu bắt đầu $a$ phân bố đều trên $\\{0,\\dots,1400\\}$. Patch 200 mẫu, bước 80.\n\na) Tính xác suất một hình che trúng token ở **mốc đầu** ($t=0$) và ở **mốc giữa** ($t=10$) của một kênh.\n\nb) Tính xác suất token đó bị che bởi ít nhất một trong 6 hình.\n\nc) Hệ quả gì cho việc học, nhất là khi lúc giải mã GPM chỉ đọc 6 mốc cuối? Đề xuất một cách sửa.",
+  "points": 2.0,
+  "reference": "**a)** Kênh trúng với xác suất $4/16 = 1/4$.\n\nMốc $t=0$ phủ mẫu 0–199: hình chạm khi $a\\le199$, có 200 giá trị trên 1401. Xác suất $\\frac14\\cdot\\frac{200}{1401} = 0.0357$.\n\nMốc $t=10$ phủ 800–999: chạm khi $401\\le a\\le 999$, có 599 giá trị. Xác suất $\\frac14\\cdot\\frac{599}{1401} = 0.1069$.\n\n**b)** $1-(1-p)^6$: mốc đầu $0.196$, mốc giữa $0.493$.\n\n**c)** Token ở hai mép cửa sổ ít khi làm đích, nên predictor ít được luyện ở đó. Mốc cuối ($t=20$) đối xứng với mốc đầu, mà GPM lại đọc đúng 6 mốc cuối mỗi kênh [[re:5]]. Biểu diễn encoder vẫn có gradient từ token nhìn thấy, nên đây là mất cân bằng chứ không phải bỏ trống.\n\nCách sửa: cho $a$ chạy từ $-200$ đến $1600$ rồi cắt phần thừa, hoặc bốc mốc bắt đầu theo trọng số bù. Phải kiểm bằng thí nghiệm có đối chứng, vì đổi phân bố che cũng đổi tỉ lệ token bị che trung bình. Phân bố bắt đầu đều là giả thiết của đề; paper chỉ nêu cỡ hình và quy tắc vòng [[re:12]].",
+  "rubric": [
+   {
+    "points": 0.75,
+    "text": "Hai xác suất ở câu a đúng"
+   },
+   {
+    "points": 0.5,
+    "text": "Hai xác suất ở câu b đúng"
+   },
+   {
+    "points": 0.5,
+    "text": "Nhận ra mép bị luyện ít, gắn với 6 mốc cuối"
+   },
+   {
+    "points": 0.25,
+    "text": "Cách sửa có nêu biến phải kiểm soát"
+   }
+  ],
+  "numeric": {
+   "edge": 0.196,
+   "middle": 0.493
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-t4",
+  "type": "open",
+  "topic": "d2",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Hai điện cực cách nhau $k$ vị trí có tương quan $r^k$ với $r = 0.8$ (tín hiệu lan giữa các kênh). Bạn che một dải $w$ kênh liền nhau và đoán kênh **chính giữa** từ hai kênh nhìn thấy gần nhất ở hai bên, bằng hàm tuyến tính tối ưu. Bỏ qua việc vòng khép kín.\n\na) Gọi $m = (w+1)/2$ và $\\rho = r^m$. Chứng minh $R^2 = \\dfrac{2\\rho^2}{1+\\rho^2}$ (tương quan giữa hai kênh hai bên là $\\rho^2$).\n\nb) Tính $R^2$ với $w = 1, 3, 5$.\n\nc) Dùng kết quả để giải thích vì sao che kênh lẻ là câu đố dễ, và vì sao che quá rộng cũng không tốt.",
+  "points": 2.0,
+  "reference": "**a)** Chuẩn hoá phương sai 1. Hiệp phương sai của đích với hai kênh là $(\\rho,\\rho)$, ma trận của hai kênh là $\\begin{pmatrix}1&\\rho^2\\\\\\rho^2&1\\end{pmatrix}$. Do đối xứng, hai hệ số bằng nhau: $b(1+\\rho^2) = \\rho$, nên $b = \\rho/(1+\\rho^2)$. $R^2 = 2b\\rho = \\dfrac{2\\rho^2}{1+\\rho^2}$.\n\n**b)**\n\n| $w$ | $\\rho$ | $R^2$ |\n|---|---|---|\n| 1 | 0.8 | 0.78 |\n| 3 | 0.64 | 0.58 |\n| 5 | 0.512 | 0.42 |\n\n**c)** Che một kênh: chỉ cần trung bình có trọng số của hai kênh bên đã giải thích 78% phương sai. Mạng đạt loss thấp bằng nội suy, không cần hiểu cơ nào đang co; đúng hiện tượng paper mô tả với che token ngẫu nhiên [[emg:10]].\n\nChe quá rộng: dữ kiện còn lại gần như không liên quan tới đích, câu trả lời tốt nhất là trung bình, và gradient chủ yếu là nhiễu. EMG-JEPA phỏng đoán chính điều này khi giữ khối quan sát lớn cho 8 và 16 kênh [[emg:6]].\n\nMô hình $r^k$ là giả thiết đơn giản hoá, dùng để có trực giác về cỡ khối.",
+  "rubric": [
+   {
+    "points": 0.75,
+    "text": "Chứng minh đúng công thức"
+   },
+   {
+    "points": 0.5,
+    "text": "Ba giá trị đúng"
+   },
+   {
+    "points": 0.5,
+    "text": "Giải thích được che kênh lẻ là nội suy"
+   },
+   {
+    "points": 0.25,
+    "text": "Giải thích được che quá rộng"
+   }
+  ],
+  "numeric": {
+   "one": 0.78,
+   "three": 0.58,
+   "five": 0.42
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d2-t5",
+  "type": "open",
+  "topic": "d2",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Một bạn chuẩn hoá mỗi kênh bằng trung bình và độ lệch chuẩn của **cả cửa sổ** rồi mới che, và nói: \"chỉ lộ hai con số, không đáng kể\".\n\na) Chứng minh rằng từ hai con số đó và phần nhìn thấy, ta tính lại được chính xác trung bình và năng lượng của phần bị che.\n\nb) Cửa sổ 1800 mẫu, che 400. Cả cửa sổ có trung bình 0.1 và độ lệch chuẩn 1.2; phần nhìn thấy có trung bình 0 và độ lệch chuẩn 1.0. Tính trung bình và độ lệch chuẩn của phần bị che.\n\nc) Vì sao với sEMG, đây đúng là thông tin tệ nhất để lộ?",
+  "points": 2.0,
+  "reference": "**a)** Gọi $L$ mẫu cả cửa sổ, $R$ mẫu bị che. Tổng: $R\\,\\mu_c = L\\mu-\\sum_{\\text{thấy}}x$. Năng lượng: $R\\,\\overline{x_c^2} = L(\\sigma^2+\\mu^2)-\\sum_{\\text{thấy}}x^2$. Vế phải chỉ gồm hai thống kê và mẫu nhìn thấy.\n\nMạng nhận tín hiệu đã chuẩn hoá $(x-\\mu)/\\sigma$ chứ không nhận $\\mu,\\sigma$ trực tiếp, nhưng khi cả cửa sổ đã có trung bình 0 và phương sai 1 thì công thức trên áp dụng ngay với $\\mu=0,\\sigma=1$: năng lượng chuẩn hoá của phần bị che bằng $L$ trừ năng lượng phần thấy.\n\n**b)** $\\mu_c = 1800\\times0.1/400 = 0.45$. Năng lượng: $1800\\,(1.44+0.01)-1400\\times1 = 2610-1400 = 1210$, chia 400 được 3.025. Độ lệch chuẩn $\\sqrt{3.025-0.2025} = 1.68$.\n\n**c)** Với sEMG, mức co cơ thể hiện chủ yếu ở **biên độ**. Độ lệch chuẩn của phần bị che chính là biên độ trung bình của nó, tức phần có ích nhất của đáp án. Re-JEPA không chuẩn hoá biên độ theo cửa sổ, và đặt patch đích về 0 trước mọi phép chuẩn hoá [[re:12]].",
+  "rubric": [
+   {
+    "points": 0.75,
+    "text": "Chứng minh được cả hai công thức"
+   },
+   {
+    "points": 0.5,
+    "text": "Hai số ở câu b đúng"
+   },
+   {
+    "points": 0.5,
+    "text": "Gắn được độ lệch chuẩn với mức co cơ"
+   },
+   {
+    "points": 0.25,
+    "text": "Nêu cách chặn"
+   }
+  ],
+  "numeric": {
+   "mean": 0.45,
+   "sd": 1.68
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
  }
 ]

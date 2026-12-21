@@ -362,5 +362,394 @@
    }
   ],
   "confidence": "high"
+ },
+ {
+  "id": "semg-d7-11",
+  "type": "numeric",
+  "topic": "d7",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Trên Push-T, khi **không** có nhãn hành động, DOLA có probe MSE 0.84, còn bộ đoán trung bình có 1.10. $R^2$ của probe là bao nhiêu? (Làm tròn 2 chữ số thập phân.)",
+  "answer": [
+   0.24
+  ],
+  "tolerance": 0.005,
+  "explanation": "$1-0.84/1.10 = 0.24$. Với 5% nhãn, MSE còn 0.01, tức $R^2\\approx0.99$ [[dola:5]].\n\nĐừng lấy $1-0.84 = 0.16$: mốc trung bình trên tập này là 1.10, không phải 1.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-12",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trên Push-T, khi 0% nhãn, CoMo có probe thấp nhất (0.73), DOLA là 0.84. Khi 5% nhãn, CoMo là 0.50, DOLA là 0.01. Rút ra điều gì?",
+  "options": [
+   "Thứ hạng khi không nhãn không báo trước khi có ít nhãn",
+   "DOLA không học được gì từ phần dữ liệu không nhãn",
+   "5% nhãn là quá ít để so sánh hai phương pháp với nhau",
+   "CoMo dùng nhãn hiệu quả hơn vì có xuất phát điểm tốt hơn"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Không có nhãn thì mã chỉ xác định đến một phép đổi biến, nên probe tuyến tính lúc đó phần nhiều đo may rủi của phép đổi biến ấy [[dola:5]]. Thông tin có trong mã nhưng chưa nằm thẳng hàng.\n\nHệ quả: đừng chọn LAM bằng probe ở mức 0% nhãn nếu bạn sẽ dùng nó với 5% nhãn.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-13",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "MimicGen Stack có 1000 tập. DOLA giữ 5% để kiểm định, 90% chỉ có quan sát, 5% có nhãn hành động. Số tập có nhãn và số tập không nhãn dùng để huấn luyện là bao nhiêu?",
+  "options": [
+   "50 và 950",
+   "45 và 855",
+   "100 và 900",
+   "50 và 900"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "5% của 1000 là 50 tập có nhãn; 900 tập chỉ có video; 50 tập còn lại để kiểm định [[dola:4]]. LIBERO khác: nó dùng nhãn của toàn bộ LIBERO 90, nên không thể nói DOLA luôn chỉ cần 5% nhãn.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-14",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Khi thay đặc trưng ảnh của policy bằng WebSSL, trên MimicGen policy học từ **hành động thật** chỉ đạt $0.25\\pm0.03$, còn policy từ latent của DOLA đạt $0.27\\pm0.02$. Cách hiểu nào đúng?",
+  "options": [
+   "Đặc trưng ảnh là nút thắt, và chênh 0.02 nằm trong nhiễu",
+   "Oracle bị huấn luyện sai nên phải bỏ cột này",
+   "Latent của DOLA chứa nhiều thông tin hơn hành động thật",
+   "DOLA vượt oracle nên không cần nhãn hành động nữa"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Với đặc trưng DynaMo, oracle đạt 0.92 [[dola:6]]. Đổi sang WebSSL còn 0.25 [[dola:18]]: policy không nhìn thấy đủ, nên mọi loại nhãn đều kẹt ở mức thấp. Khi trần thấp như vậy, cột này không phân biệt được các LAM.\n\n\"Oracle\" ở đây là học bắt chước từ hành động thật, không phải giới hạn trên tuyệt đối.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 18
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-15",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Robot thật chạy theo kế hoạch video thành công 21/25. Khoảng tin cậy Wilson 95% cho tỉ lệ thật là khoảng nào?",
+  "options": [
+   "82% đến 86%",
+   "65% đến 94%",
+   "77% đến 91%",
+   "70% đến 98%"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$\\hat p=0.84$, $n=25$, $z=1.96$. Tâm: $\\frac{0.84+z^2/50}{1+z^2/25} = 0.795$. Nửa độ rộng: $\\frac{z\\sqrt{0.84\\cdot0.16/25+z^2/2500}}{1+z^2/25} = 0.141$. Khoảng $[0.65, 0.94]$.\n\n25 lần chạy cho khoảng rộng gần 30 điểm. Con số 84% [[dola:8]] cũng chỉ tính trên kế hoạch **đã được chọn lọc**, không phải mọi video sinh ra.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-16",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Huấn luyện chung hai robot, DOLA đạt 72/100 và DreamDojo đạt 64/100 trên UR5e Stack. Coi các lần chạy là độc lập, chênh lệch 8 điểm bằng khoảng mấy lần sai số chuẩn của nó?",
+  "options": [
+   "1.2 lần",
+   "3.3 lần",
+   "0.6 lần",
+   "2.4 lần"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Sai số chuẩn của hiệu: $\\sqrt{(0.72\\cdot0.28+0.64\\cdot0.36)/100} = 0.0657$. Tỉ số $0.08/0.0657 = 1.2$: chưa đủ để nói DOLA tốt hơn trong thử nghiệm này.\n\nNgược lại, mức tăng từ 0.50 lên 0.72 nhờ dữ liệu Panda là 3.3 lần sai số chuẩn, vững hơn nhiều [[dola:7]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-17",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trước khi đánh giá policy, DOLA đóng băng mọi LAM rồi khớp lại đầu tuyến tính bằng bình phương tối thiểu trên cùng tập nhãn. Mục đích chính là gì?",
+  "options": [
+   "Để mỗi LAM học thêm từ dữ liệu của policy",
+   "Để bước policy không cần nhãn hành động",
+   "Để chênh lệch điểm phản ánh mã $z$",
+   "Để số chiều của $z$ bằng số chiều hành động"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Mỗi LAM nền có đầu đọc hành động riêng, huấn luyện theo cách riêng. Nếu giữ nguyên, điểm policy trộn chất lượng mã với chất lượng đầu đọc. Khớp lại bằng cùng một công thức, cùng nhãn thì biến gây nhiễu này được giữ cố định [[dola:6]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-18",
+  "type": "numeric",
+  "topic": "d7",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Nhãn chuyển động của EgoLAM gồm tịnh tiến và phép quay tương đối của **cả hai** cổ tay, mỗi phép quay viết bằng 3 số. Nhãn có bao nhiêu toạ độ?",
+  "answer": [
+   12
+  ],
+  "tolerance": 0,
+  "explanation": "Mỗi tay: 3 toạ độ tịnh tiến và 3 toạ độ quay. Hai tay: 12. Paper gọi đây là \"12 toạ độ cổ tay\" khi dùng chúng làm đích cho policy [[ego:12]].\n\nSo với mã 128 chiều, chuyển động cổ tay chỉ là một phần nhỏ của những gì mã có thể chở.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-19",
+  "type": "multi",
+  "topic": "d7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Quy trình nào sau đây làm điểm probe **cao giả**?",
+  "options": [
+   "Chọn epoch của probe theo điểm trên tập kiểm tra",
+   "Khớp probe trên tập huấn luyện rồi báo điểm trên bản ghi khác",
+   "Chia ngẫu nhiên theo cửa sổ, nên cùng bản ghi có ở cả hai tập",
+   "Tính thống kê chuẩn hoá nhãn trên cả tập kiểm tra"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Ba cách đầu đều để thông tin của tập kiểm tra lọt vào. Cửa sổ kề nhau trong cùng bản ghi gần như giống hệt, nên chia theo cửa sổ là lỗi hay gặp nhất với sEMG.\n\nRe-JEPA chia theo bản ghi, chỉ dùng tập khớp để tính thang đo, và báo epoch cuối cố định [[re:14]]. Lưu ý: người dùng trong tập giữ riêng của họ vẫn có trong tập khớp, nên đây không phải đánh giá chéo người.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 14
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-20",
+  "type": "mcq",
+  "topic": "d7",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Probe đọc gia số tư thế của Re-JEPA được cấp thêm tư thế thật $q_t$, và tốt hơn bộ đoán trung bình 8.8%. Vì sao chưa thể nói \"sEMG đóng góp 8.8%\"?",
+  "options": [
+   "Gia số tư thế không đo được từ sEMG",
+   "Probe dùng Transformer nên không còn là đo tuyến tính",
+   "8.8% nhỏ hơn độ lệch chuẩn giữa các seed của probe",
+   "Bộ đoán trung bình không được cấp $q_t$"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Biết tay đang ở đâu đã giúp đoán nó sắp đi đâu: ngón đang duỗi hết thì chỉ có thể co lại. Mốc so sánh thiếu $q_t$ nên phần lợi này bị tính cho EMG.\n\nMốc đúng là một probe **chỉ** nhận $q_t$. Tác giả thừa nhận thiếu mốc này [[re:14]]. So sánh giữa các encoder với nhau vẫn hợp lệ, vì ai cũng được cấp $q_t$.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 14
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-t3",
+  "type": "open",
+  "topic": "d7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bạn huấn luyện một LAM với 5% mẫu có nhãn, lô 64 mẫu bốc ngẫu nhiên đều.\n\na) Trung bình mỗi lô có bao nhiêu mẫu có nhãn? Xác suất lô không có mẫu nào là bao nhiêu?\n\nb) $\\mathcal L_{act}$ lấy trung bình trên mẫu có nhãn trong lô. So với loss động học, gradient của nó nhiễu hơn vì sao?\n\nc) Đề xuất cách lập lô tốt hơn, và nói rõ nó làm thay đổi điều gì trong mục tiêu tối ưu.\n\nd) Linear LAM dùng trọng số $\\lambda = |D_a|/|D|$ cho loss hành động. Với 5% nhãn, trọng số này là bao nhiêu và có thể gây ra vấn đề gì?",
+  "points": 2.0,
+  "reference": "**a)** Trung bình $64\\times0.05 = 3.2$ mẫu. Xác suất không có mẫu nào: $0.95^{64} = 0.0375$, tức khoảng 1 trong 27 lô.\n\n**b)** Phương sai của trung bình tỉ lệ nghịch với số mẫu: $\\mathcal L_{act}$ tính trên khoảng 3 mẫu, loss động học tính trên 64. Độ lệch chuẩn gradient lớn hơn khoảng $\\sqrt{64/3.2}\\approx4.5$ lần, và cỡ mẫu còn thay đổi theo từng lô.\n\n**c)** Lập lô phân tầng: ví dụ 48 mẫu không nhãn và 16 mẫu có nhãn. Gradient của $\\mathcal L_{act}$ ổn định hơn và không có lô rỗng. Cái giá: mẫu có nhãn xuất hiện 25% thay vì 5%, nên loss động học nghiêng về phân bố của tập có nhãn, và 5% dữ liệu đó bị lặp nhiều hơn (dễ khớp quá). Có thể bù bằng cách chỉ tính loss động học trên phần bốc đều.\n\n**d)** $\\lambda = 0.05$ [[dola:26]]. Loss hành động bị nhân nhỏ 20 lần, mã có thể gần như không được neo, nhất là khi loss động học còn lớn. Đây có thể là một phần lý do Linear LAM có probe 0.70 trên Push-T, nhưng paper không tách yếu tố này nên chỉ là giả thuyết.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Hai số ở câu a đúng"
+   },
+   {
+    "points": 0.4,
+    "text": "Giải thích đúng nguồn nhiễu"
+   },
+   {
+    "points": 0.7,
+    "text": "Lô phân tầng kèm cái giá"
+   },
+   {
+    "points": 0.4,
+    "text": "Trọng số đúng và nêu hệ quả thận trọng"
+   }
+  ],
+  "numeric": {
+   "mean": 3.2,
+   "empty": 0.0375,
+   "weight": 0.05
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 26
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-t4",
+  "type": "open",
+  "topic": "d7",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "LIBERO-Spatial: mỗi phương pháp chạy 10 tác vụ × 3 seed × 50 trạng thái đầu = 1500 lần. Các lần chạy trong cùng một nhóm (cùng tác vụ, cùng seed) tương quan với nhau, hệ số $\\rho$.\n\na) Hệ số phồng phương sai là $1+(m-1)\\rho$ với $m$ là cỡ nhóm. Với $m=50$, $\\rho=0.02$, cỡ mẫu hiệu dụng là bao nhiêu?\n\nb) EgoLAM 81.40%, GeoLAM 74.33%. Tính lại sai số chuẩn của hiệu có kể phồng, và tỉ số hiệu trên sai số chuẩn.\n\nc) Có thêm ngân sách 1500 lần chạy mỗi phương pháp. Nên tăng số trạng thái đầu, số seed hay số tác vụ? Vì sao?\n\nd) Hai phương pháp chạy trên **cùng** tác vụ và trạng thái đầu. Tận dụng điều này thế nào?",
+  "points": 2.0,
+  "reference": "**a)** Hệ số phồng $1+49\\times0.02 = 1.98$. Cỡ mẫu hiệu dụng $1500/1.98 = 758$. Chỉ với tương quan 0.02, một nửa dữ liệu \"biến mất\".\n\n**b)** Phương sai mỗi bên: $0.814\\times0.186 = 0.1514$ và $0.7433\\times0.2567 = 0.1908$. Sai số chuẩn của hiệu: $\\sqrt{(0.1514+0.1908)/757.6} = 0.0213$, tức 2.1 điểm. Tỉ số $7.07/2.13 = 3.3$. Nếu coi độc lập thì sai số chuẩn chỉ 1.5 điểm và tỉ số 4.7.\n\n**c)** Tăng số **nhóm** (seed hoặc tác vụ), không tăng cỡ nhóm. Thêm trạng thái đầu cho $m=100$ thì hệ số phồng lên 2.98 và cỡ mẫu hiệu dụng chỉ khoảng 1007; tăng gấp đôi số nhóm cho đủ 1515. Thêm seed cho biết độ ổn định của **huấn luyện**; thêm tác vụ cho biết khả năng khái quát sang tác vụ khác. Chọn theo câu bạn muốn kết luận.\n\n**d)** So từng cặp: với mỗi (tác vụ, trạng thái đầu) lấy hiệu thành công hai bên. Phần khó dễ của tình huống triệt tiêu, phương sai giảm. Có thể dùng kiểm định McNemar, hoặc bootstrap hiệu theo tác vụ.\n\nGiá trị $\\rho$ là giả định; muốn biết thật phải tính từ kết quả từng nhóm. Giao thức 3 seed và 50 trạng thái lấy từ [[ego:7]].",
+  "rubric": [
+   {
+    "points": 0.4,
+    "text": "Cỡ mẫu hiệu dụng đúng"
+   },
+   {
+    "points": 0.6,
+    "text": "Sai số chuẩn và tỉ số đúng"
+   },
+   {
+    "points": 0.6,
+    "text": "Chọn tăng số nhóm, có lý do"
+   },
+   {
+    "points": 0.4,
+    "text": "Nêu so sánh theo cặp"
+   }
+  ],
+  "numeric": {
+   "neff": 758,
+   "se": 0.0213,
+   "ratio": 3.3
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d7-t5",
+  "type": "open",
+  "topic": "d7",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "DOLA huấn luyện chung trên hai robot rồi tìm trong $z$ các hướng tương quan với $\\Delta x, \\Delta y, \\Delta z, \\Delta r_z$ và lệnh kẹp, được $r = 0.94, 0.93, 0.95, 0.97, 0.87$.\n\na) Đổi sang phần phương sai giải thích được. Đại lượng nào đọc kém nhất?\n\nb) Tương quan cao chứng minh điều gì, chưa chứng minh điều gì về việc policy **dùng** các hướng đó?\n\nc) Tác giả còn lấy mã ở 5% thấp nhất và cao nhất của mỗi đích, đưa qua đầu đọc của hai robot rồi cho chạy. Thí nghiệm này thêm được bằng chứng gì?\n\nd) Bạn muốn chắc rằng hướng $\\Delta x$ là **chung** cho hai robot, không phải hai hướng riêng vô tình được gộp. Thiết kế phép kiểm.",
+  "points": 2.0,
+  "reference": "**a)** Bình phương: $0.88, 0.86, 0.90, 0.94, 0.76$. Lệnh kẹp kém nhất, khoảng 76%. Một lý do hợp lý: kẹp là tín hiệu nhị phân, quan hệ tuyến tính với mã khó khít.\n\n**b)** Chứng minh: có một hướng tuyến tính trong $z$ mang thông tin về chuyển động đầu công tác, dù mô hình chỉ được giám sát bằng gia số khớp của từng robot [[dola:7]]. Chưa chứng minh: đầu đọc hay policy dựa vào hướng đó; hướng đó không lẫn yếu tố khác đi cùng $\\Delta x$ trong dữ liệu.\n\n**c)** Đây là **can thiệp** thay vì quan sát: đổi mã rồi xem robot làm gì. Cả hai robot chuyển động theo trục dự kiến [[dola:8]], tức thông tin trên hướng đó được đầu đọc dùng thật. Hạn chế: mã lấy từ mẫu thật ở hai đầu phân bố nên các chiều khác cũng khác; sạch hơn là giữ nguyên một mã và chỉ cộng $\\pm\\epsilon w$.\n\n**d)** Khớp hướng $w$ **chỉ trên Panda**, rồi đo tương quan của phép chiếu $w^\\top z$ với $\\Delta x$ trên UR5e chưa đụng tới. So với (1) hướng khớp trên chính UR5e, là mức trần; (2) hướng ngẫu nhiên hoặc nhãn bị xáo, là mức sàn. Hướng chung thật thì chuyển giao gần bằng trần. Làm cả hai chiều và chia theo tập phim.",
+  "rubric": [
+   {
+    "points": 0.4,
+    "text": "Bình phương đúng và chỉ ra lệnh kẹp"
+   },
+   {
+    "points": 0.5,
+    "text": "Phân biệt tương quan với việc được dùng"
+   },
+   {
+    "points": 0.5,
+    "text": "Hiểu vai trò can thiệp và hạn chế"
+   },
+   {
+    "points": 0.6,
+    "text": "Phép kiểm khớp trên robot này, thử trên robot kia"
+   }
+  ],
+  "numeric": {
+   "grip": 0.76,
+   "yaw": 0.94
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
  }
 ]

@@ -391,5 +391,362 @@
    }
   ],
   "confidence": "high"
+ },
+ {
+  "id": "semg-d4-11",
+  "type": "numeric",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "DOLA suy luận bằng các cửa sổ chồng nhau 8 khung hình, trượt từng khung, rồi lấy **trung bình** mọi dự đoán cho mỗi bước chuyển. Một bước chuyển ở giữa video dài được bao nhiêu cửa sổ dự đoán?",
+  "answer": [
+   7
+  ],
+  "tolerance": 0,
+  "explanation": "Cửa sổ 8 khung chứa 7 bước chuyển. Bước chuyển $t\\to t+1$ nằm trong mọi cửa sổ bắt đầu từ $t-6$ đến $t$: 7 cửa sổ.\n\nBước chuyển ở đầu và cuối video có ít cửa sổ hơn, nên mã ở hai đầu nhiễu hơn. Bỏ bước lấy trung bình này làm sai số probe tăng trung bình 0.07 [[dola:9]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-12",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Lấy trung bình 7 dự đoán cho cùng một $z_t$. Sai số mỗi dự đoán có phương sai $\\sigma^2$, và hai dự đoán bất kỳ có tương quan 0.5 vì dùng chung khung hình. Phương sai của trung bình là bao nhiêu?",
+  "options": [
+   "$0.57\\sigma^2$",
+   "$0.38\\sigma^2$",
+   "$0.14\\sigma^2$",
+   "$0.50\\sigma^2$"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$\\mathrm{Var} = \\frac{\\sigma^2}{n}\\big(1+(n-1)\\rho\\big) = \\frac{\\sigma^2}{7}(1+6\\times0.5) = \\frac47\\sigma^2 = 0.57\\sigma^2$.\n\nNếu độc lập thì chỉ còn $0.14\\sigma^2$. Tương quan khiến lợi ích giảm mạnh, và dù lấy bao nhiêu cửa sổ cũng không xuống dưới $\\rho\\sigma^2 = 0.5\\sigma^2$. Mức 0.5 là giả thiết của đề [[dola:3]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-13",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Bản LAPA trong bài DOLA mã hoá mỗi bước chuyển bằng 4 vị trí, mỗi vị trí chọn 1 trong 8 mã. Nó phân biệt được tối đa bao nhiêu loại chuyển động?",
+  "options": [
+   "32",
+   "65536",
+   "4096",
+   "512"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$8^4 = 4096$, tức 12 bit cho mỗi bước chuyển [[dola:27]]. Vector 128 chiều đi sau đó chỉ là cách viết khác của 4096 khả năng này.\n\nĐây là cổ chai rời rạc: rất hẹp nên khó chép cả khung hình, nhưng chuyển động liên tục nhỏ bị làm tròn.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 26
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 27
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-14",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Linear LAM đặt $z = C\\phi(o_t)+D\\phi(o_{t+1})$. Với điều kiện nào thì $z$ không còn phụ thuộc phần nền tĩnh cộng vào đặc trưng?",
+  "options": [
+   "$C = D$",
+   "$C = -D$",
+   "$C = 0$",
+   "$CD = I$"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Nền $b$ cộng vào cả hai khung làm $z$ thay đổi $(C+D)b$. Muốn triệt tiêu với mọi $b$ thì $C = -D$, khi đó $z = D(\\phi(o_{t+1})-\\phi(o_t))$.\n\nVậy lấy hiệu là một **ràng buộc** trên họ mô hình rộng hơn. Linear LAM có thể tự học ra $C=-D$ [[dola:25]], nhưng không gì bắt buộc; DOLA cài thẳng vào kiến trúc [[dola:3]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-15",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Điểm policy trên MimicGen: đầu vào thô $h=2$ đạt 0.20; hiệu $h=2$ đạt 0.85; hiệu $h=8$ đạt 0.90. Đi theo đường này, phép lấy hiệu chiếm bao nhiêu phần của tổng mức tăng?",
+  "options": [
+   "93%",
+   "50%",
+   "72%",
+   "7%"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$(0.85-0.20)/(0.90-0.20) = 0.65/0.70 = 93\\%$ [[dola:24]].\n\nCẩn thận: tỉ lệ này phụ thuộc **thứ tự** thêm. Bảng không có ô (thô, $h=8$) cho policy, nên chưa biết ngữ cảnh dài có tự cứu được đầu vào thô hay không.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-16",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "$R^2$ đọc trạng thái từ $z$ giảm mạnh trên ba tác vụ tay máy (ví dụ 0.59 xuống 0.22), nhưng trên VizDoom chỉ từ 0.55 xuống 0.49. Giả thuyết nào hợp lý nhất?",
+  "options": [
+   "Camera đi theo tác tử nên khung cảnh đổi ở mọi bước",
+   "VizDoom có ít dữ liệu hơn nên probe bị thiếu mẫu",
+   "Hiệu làm tăng thông tin trạng thái ở mọi môi trường",
+   "Phép lấy hiệu bị tắt khi hành động là liên tục"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Lấy hiệu chỉ khử được phần **không đổi** giữa hai khung. Ở góc nhìn thứ nhất, cả khung cảnh dịch theo tác tử, và mức dịch phụ thuộc vị trí tường, nên hiệu vẫn mang thông tin trạng thái.\n\nPaper chỉ ghi nhận mức giảm nhỏ hơn, không giải thích [[dola:24]]; đây là giả thuyết cần kiểm. VizDoom có 1000 quỹ đạo, bằng MimicGen [[dola:4]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 24
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-17",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "EgoLAM gán nhãn cho cặp khung cách nhau 24 khung. Trong khoảng đó, tay đưa cốc lên rồi đặt về **đúng chỗ cũ, đúng hướng cũ**. Nhãn chuyển động cổ tay của cặp này là gì?",
+  "options": [
+   "Độ cao lớn nhất mà cốc đạt được",
+   "Vận tốc trung bình của tay nhân với 24 khung",
+   "Tổng quãng đường tay đã đi trong 24 khung",
+   "Xấp xỉ 0, dù tay đã đi một quãng dài"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Nhãn là tịnh tiến và phép quay **tương đối giữa hai khung** [[ego:3]], không phải tích phân quãng đường. Về chỗ cũ thì nhãn bằng 0.\n\nKhoảng cách khung lớn giúp chuyển động rõ hơn nhiễu nhưng bỏ mất những gì xảy ra ở giữa. DOLA giữ các khung liên tiếp nên thấy được đường đi.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-18",
+  "type": "numeric",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Latent action $z$ có 128 chiều, hành động thật có 2 chiều. Đầu tuyến tính $\\hat a = Ez+c$ có hạng đầy đủ. Bao nhiêu chiều của $z$ có thể thay đổi tuỳ ý mà **không** ảnh hưởng $\\mathcal L_{act}$?",
+  "answer": [
+   126
+  ],
+  "tolerance": 0,
+  "explanation": "Các hướng $v$ có $Ev=0$ tạo thành không gian có số chiều $128-2 = 126$. Dịch $z$ theo những hướng này, $\\hat a$ không đổi.\n\nVì vậy nhãn chỉ neo được 2 hướng. Phần còn lại do loss động học quyết định và có thể chở bối cảnh hay thông tin tương lai [[dola:4]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-19",
+  "type": "multi",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Phát biểu nào **đúng** về các mô hình trong bài DOLA?",
+  "options": [
+   "DiLA học latent liên tục trên đặc trưng DINOv2 đóng băng",
+   "Latent action của villa-X được lấy **sau** bước lượng tử hoá",
+   "CoMo cũng nhận hiệu đặc trưng làm đầu vào, trên encoder đóng băng",
+   "Encoder ảnh của DOLA khởi tạo ngẫu nhiên và học chung với IDM, FDM"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Bốn ý đều nằm ở phần mô tả phương pháp nền. Với villa-X, tác giả lấy latent **trước** lượng tử hoá [[dola:25]].\n\nCoMo cũng lấy hiệu mà probe Push-T vẫn 0.50. Vậy \"có lấy hiệu\" chưa đủ giải thích điểm của DOLA; encoder học chung cũng quan trọng [[dola:5]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 25
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-20",
+  "type": "mcq",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bỏ dự đoán tự hồi quy, probe MSE của DOLA trên bốn môi trường đi từ 0.01, 0.10, 0.17, 0.39 thành 0.01, 0.10, 0.16, 0.56. Bảng ghi mức tăng trung bình $+0.04$. Đọc thế nào cho đúng?",
+  "options": [
+   "Cả bốn môi trường đều kém đi khoảng 0.04",
+   "Tác động quá nhỏ nên có thể bỏ qua",
+   "Tự hồi quy có hại trên ba tác vụ tay máy",
+   "Tác động gần như chỉ có ở VizDoom"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Chênh lệch từng cột: 0, 0, $-0.01$, $+0.17$. Trung bình $0.04$ hoàn toàn do VizDoom kéo lên [[dola:9]].\n\nMột trung bình qua bốn môi trường không cho biết hiệu ứng có phổ biến hay không. Luôn nhìn từng cột trước khi đọc cột trung bình.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-t4",
+  "type": "open",
+  "topic": "d4",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Đặc trưng khung hình tuyến tính: $s_t = c+Gx_t+Hn_t$, với $c$ là nền, $x_t$ là vị trí tay, $n_t$ là tư thế camera.\n\na) Viết $\\Delta s_t$. Phép lấy hiệu bỏ được gì, không bỏ được gì?\n\nb) Chứng minh: tồn tại hàm tuyến tính đọc đúng $\\Delta x$ từ $\\Delta s$ với mọi $\\Delta n$ khi và chỉ khi $G$ có hạng cột đầy đủ và không gian cột của $G$ và $H$ chỉ giao nhau ở 0.\n\nc) Cho $G = (1,0)^\\top$. Xét $H = (1,1)^\\top$ rồi $H = (2,0)^\\top$. Trường hợp nào đọc được? Với $\\Delta s = (5,2)^\\top$ ở trường hợp đọc được, $\\Delta x$ bằng bao nhiêu?\n\nd) Ở trường hợp không đọc được, EgoLAM làm gì để vẫn huấn luyện được?",
+  "points": 2.0,
+  "reference": "**a)** $\\Delta s_t = G\\Delta x_t+H\\Delta n_t$. Bỏ được nền $c$; không bỏ được chuyển động camera.\n\n**b)** Cần $W$ với $WG = I$ và $WH = 0$. *Đủ:* nếu $G$ hạng cột đầy đủ và hai không gian cột chỉ giao ở 0, lấy phép chiếu lên cột của $G$ dọc theo một phần bù chứa cột của $H$, rồi nghịch đảo $G$ trên ảnh của nó. *Cần:* nếu có $u = Gx' = Hn'$ khác 0 thì $Wu = x'$ và $Wu = 0$, nên $x'=0$ và $u=0$, mâu thuẫn. Nếu $G$ thiếu hạng thì $WG=I$ không thể có.\n\n**c)** $H=(1,1)^\\top$: đọc được, $W = (1,-1)$. Với $\\Delta s=(5,2)^\\top$: $\\Delta x = 5-2 = 3$ (và $\\Delta n = 2$). $H=(2,0)^\\top$ cùng phương với $G$: không thể phân biệt tay đi 2 đơn vị với camera đi 1 đơn vị.\n\n**d)** Khi ảnh không đủ thông tin, phải lấy thông tin từ ngoài ảnh. EgoLAM dùng tư thế đầu đo được để tính nhãn tay trong cùng một hệ, và đưa chuyển động camera cho FDM [[ego:3]]. Nhãn cho biết đáp án đúng ở từng mẫu; mạng phải dựa vào dấu hiệu khác trong cảnh (nền xa, bóng, cánh tay) để tách hai nguồn. Nếu trong ảnh thật sự không có dấu hiệu nào thì nhãn cũng không cứu được lúc suy luận.",
+  "rubric": [
+   {
+    "points": 0.4,
+    "text": "Viết đúng hiệu và nêu được phần còn lại"
+   },
+   {
+    "points": 0.8,
+    "text": "Chứng minh hai chiều"
+   },
+   {
+    "points": 0.4,
+    "text": "Chọn đúng trường hợp và tính đúng"
+   },
+   {
+    "points": 0.4,
+    "text": "Nêu vai trò của tư thế đầu và giới hạn của nhãn"
+   }
+  ],
+  "numeric": {
+   "dx": 3
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d4-t5",
+  "type": "open",
+  "topic": "d4",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "EgoLAM thử sáu số chiều cho latent action (hai cột đầu là độ chính xác phân loại hành động, %; bốn cột sau là MSE đã chuẩn hoá khi hồi quy lệnh robot):\n\n| Chiều | Người ↑ | Robot ↑ | CALVIN ↓ | VLA ↓ | Robo ↓ | AgiBot ↓ |\n|---|---|---|---|---|---|---|\n| 16 | 60.25 | 48.98 | 0.806 | 0.542 | 0.891 | 0.929 |\n| 32 | 69.76 | 61.49 | 0.619 | 0.250 | 0.628 | 0.700 |\n| 64 | 71.28 | 63.40 | 0.639 | 0.165 | 0.469 | 0.543 |\n| 128 | 71.81 | 63.88 | 0.513 | 0.132 | 0.426 | 0.493 |\n| 256 | 70.57 | 63.51 | 0.572 | 0.132 | 0.417 | 0.477 |\n| 512 | 69.65 | 62.99 | 0.583 | 0.158 | 0.539 | 0.621 |\n\na) Vì sao 16 chiều kém rõ, và vì sao 512 chiều cũng kém?\n\nb) So 128 với 256: mỗi bên thắng cột nào? Có nên nói \"128 là tối ưu\" không?\n\nc) Tác giả chọn 128 rồi báo kết quả chính trên cùng các bộ đánh giá này. Rủi ro là gì và bạn sửa quy trình thế nào?",
+  "points": 2.0,
+  "reference": "**a)** 16 chiều quá hẹp: riêng tư thế tương đối của hai cổ tay đã cần 12 số [[ego:12]], còn lại rất ít chỗ cho vật thể và bàn tay. 512 chiều quá rộng: cổ chai lỏng, mã có chỗ chở bối cảnh, và đầu dò có nhiều tham số hơn nên dễ khớp quá. Đây là cách giải thích hợp lý; bảng chỉ cho số cuối.\n\n**b)** 128 thắng ở Người, Robot, CALVIN; 256 thắng ở Robo và AgiBot; VLA bằng nhau ở 0.132. Kết luận an toàn: **vùng 128–256 cho kết quả tốt**, 128 rẻ hơn. Chênh lệch giữa hai bên nhỏ (ví dụ 0.426 và 0.417) và bảng không kèm độ lệch chuẩn, nên không gọi là tối ưu.\n\n**c)** Chọn siêu tham số trên chính bộ dùng để báo cáo làm điểm hơi lạc quan, và các mô hình nền không được chọn kỹ như vậy. Sửa: tách một phần dữ liệu để chọn số chiều, khoá lại, rồi báo trên phần chưa đụng tới; cho mỗi mô hình nền cùng ngân sách dò; báo cả dải 64–256 để người đọc thấy độ nhạy.",
+  "rubric": [
+   {
+    "points": 0.6,
+    "text": "Giải thích được cả hai đầu của dải"
+   },
+   {
+    "points": 0.6,
+    "text": "Đọc đúng từng cột và kết luận thận trọng"
+   },
+   {
+    "points": 0.5,
+    "text": "Nhận ra việc chọn trên bộ báo cáo"
+   },
+   {
+    "points": 0.3,
+    "text": "Quy trình sửa có tách dữ liệu và cùng ngân sách"
+   }
+  ],
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 11
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
  }
 ]

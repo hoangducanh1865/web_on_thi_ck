@@ -382,5 +382,369 @@
    }
   ],
   "confidence": "high"
+ },
+ {
+  "id": "semg-d3-11",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "\"Encoder có LayerNorm ở cuối nên đầu ra luôn có phương sai 1, không thể sụp.\" Câu này sai ở đâu?",
+  "options": [
+   "LayerNorm chỉ hoạt động khi huấn luyện, không hoạt động khi suy luận",
+   "LayerNorm làm gradient bằng 0 nên encoder ngừng học",
+   "Mọi mẫu vẫn có thể cho cùng một vector đã chuẩn hoá",
+   "Phương sai 1 là quá nhỏ để dùng làm đích cho predictor"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "LayerNorm chuẩn hoá **qua các chiều của một token**, không phải qua các mẫu. Hàm hằng $f(x)=v$ với $v$ đã chuẩn hoá vẫn thoả LayerNorm và vẫn cho loss bằng 0.\n\nSụp là không đổi **theo mẫu**, nên phải đo phương sai qua các mẫu tại cùng một vị trí [[re:19]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-12",
+  "type": "numeric",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hệ số EMA của Re-JEPA tăng tuyến tính từ 0.996 lên 1 trong suốt quá trình tiền huấn luyện. Khi đã đi được **3/4** số bước, tầm nhớ $1/(1-m)$ là bao nhiêu bước?",
+  "answer": [
+   1000
+  ],
+  "tolerance": 1,
+  "explanation": "$m = 0.996+0.75\\times0.004 = 0.999$, nên $1/(1-m) = 1000$ bước. Lúc đầu chỉ là 250 bước.\n\nĐích ngày càng đứng yên: ban đầu cần đích tiến bộ nhanh theo encoder, về cuối cần đích ổn định [[re:13]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-13",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "DOLA có số hạng hiệp phương sai $\\lambda_{cov}=0.01$ phạt các phần tử **ngoài đường chéo**. Riêng số hạng này có chặn được sụp hoàn toàn không?",
+  "options": [
+   "Có, vector hằng làm hiệp phương sai lớn nên bị phạt nặng",
+   "Không, vector hằng có hiệp phương sai 0 nên không bị phạt",
+   "Không, vì hệ số 0.01 quá nhỏ so với loss động học",
+   "Có, nhưng chỉ khi $\\lambda_{cov}$ lớn hơn trọng số của loss động học"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Đầu ra hằng thì mọi phương sai và hiệp phương sai đều bằng 0, số hạng này đạt **cực tiểu**. Tăng hệ số cũng vô ích.\n\nMuốn chặn sụp hoàn toàn bằng thống kê phải có số hạng phương sai như VICReg. Ở DOLA, việc đó do stop-gradient kiểu SimSiam đảm nhiệm [[dola:3]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-14",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Lần kiểm định cuối của Re-JEPA ghi $\\mathcal L_{var} = 0.579$ với $\\gamma = 1$. Nếu mọi chiều có cùng độ lệch chuẩn thì độ lệch chuẩn đó xấp xỉ bao nhiêu?",
+  "options": [
+   "0.58",
+   "1.00",
+   "0.18",
+   "0.42"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$\\mathcal L_{var} = \\gamma-\\sigma$ khi $\\sigma<\\gamma$, nên $\\sigma\\approx1-0.579 = 0.42$. Phương sai khoảng 0.18.\n\nVậy số hạng này **chưa** được thoả mãn: trọng số $10^{-3}$ quá nhỏ để kéo $\\sigma$ lên 1. Nhưng 0.579 cũng xa trần 0.99, nên không có dấu hiệu sụp hoàn toàn. Lưu ý thống kê này trộn các vị trí nên chưa phải bằng chứng chặt [[re:19]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 11
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-15",
+  "type": "multi",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Từ định lý \"$R_A < R_A^0$ thì $Z$ không sụp hoàn toàn có điều kiện\" và $R_A^0\\ge B_A$, suy luận nào **đúng**?",
+  "options": [
+   "Nếu $R_A < B_A$ thì $Z$ không sụp hoàn toàn",
+   "Nếu $Z$ không sụp thì $R_A < B_A$",
+   "Nếu $Z$ sụp hoàn toàn thì $R_A\\ge B_A$",
+   "Nếu $R_A \\ge B_A$ thì $Z$ đã sụp"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Phản đảo của định lý: sụp thì $R_A\\ge R_A^0\\ge B_A$. Đây chính là cùng một mệnh đề với \"$R_A<B_A$ thì không sụp\".\n\nHai câu cuối là đảo và phản của mệnh đề, không suy ra được. Mô hình có thể không sụp mà decoder vẫn kém, nên $R_A$ vẫn cao [[re:17]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 16
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 17
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-16",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Ma trận hiệp phương sai của biểu diễn 4 chiều có trị riêng 6, 2, 1, 1. Dùng công thức hạng hiệu dụng $\\dfrac{(\\sum\\lambda)^2}{\\sum\\lambda^2}$, biểu diễn đang thực sự dùng khoảng mấy chiều?",
+  "options": [
+   "1.7 chiều",
+   "3.3 chiều",
+   "4.0 chiều",
+   "2.4 chiều"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$(6+2+1+1)^2/(36+4+1+1) = 100/42 = 2.4$. Hạng đại số là 4 (không trị riêng nào bằng 0), nhưng phương sai dồn vào một hướng.\n\nCó vài định nghĩa hạng hiệu dụng khác nhau (ví dụ dùng entropy), nên khi so hai paper phải kiểm công thức. Re-JEPA đề nghị đo đại lượng này tại vị trí cố định [[re:19]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-17",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Một mô hình đã sụp cho ra $+1$ ở mọi token mốc chẵn và $-1$ ở mọi token mốc lẻ, với **mọi** mẫu đầu vào. Độ lệch chuẩn khi trộn hết token, và khi cố định vị trí, lần lượt là bao nhiêu?",
+  "options": [
+   "0 và 1",
+   "1 và 1",
+   "0 và 0",
+   "1 và 0"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Trộn hết: một nửa là $+1$, một nửa là $-1$, độ lệch chuẩn 1, trông rất khoẻ. Cố định vị trí: mọi mẫu cho cùng giá trị, độ lệch chuẩn 0, đúng là đã sụp.\n\nRe-JEPA vì thế không dùng thống kê trộn vị trí làm bằng chứng chống sụp [[re:19]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-18",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Hai số hạng VICReg chỉ đóng góp 0.0995% giá trị loss cuối của Re-JEPA. Một bạn kết luận: \"vậy chúng ảnh hưởng gradient chưa tới 0.1%\". Nhận xét nào đúng?",
+  "options": [
+   "Sai: hai số hạng này không truyền gradient về encoder",
+   "Sai: tỉ lệ giá trị loss không phải tỉ lệ gradient",
+   "Đúng, miễn là hai số hạng có cùng đơn vị với loss chính",
+   "Đúng: gradient luôn tỉ lệ thuận với giá trị của loss"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Giá trị và độ dốc là hai chuyện khác nhau: $1000+x$ có giá trị rất lớn nhưng cùng đạo hàm với $x$. Paper ghi rõ con số này chỉ là tỉ lệ giá trị ở một epoch, không phải tỉ lệ đóng góp gradient [[re:18]].\n\nMuốn biết ảnh hưởng thật phải đo $\\nabla_\\theta(\\lambda_k\\mathcal L_k)$ trên cùng batch [[re:19]], hoặc huấn luyện lại không có chúng.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-19",
+  "type": "mcq",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Sau khi fine-tune, bản chỉ dự đoán latent (J) đạt $7.24^\\circ$, bản J+R đạt $6.91^\\circ$. Có thể dùng hai số này để kết luận J bị sụp nhẹ lúc tiền huấn luyện không?",
+  "options": [
+   "Không, vì fine-tune đã thay đổi encoder",
+   "Không, vì J vẫn tốt hơn các phương pháp có giám sát",
+   "Có, vì J+R chỉ khác J ở phần chống sụp",
+   "Có, vì chênh lệch 0.33° vượt quá sai số đo"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Fine-tune cập nhật cả encoder, nên điểm theo dõi cuối trộn chất lượng tiền huấn luyện với khả năng học lại. Paper viết thẳng: điểm sau fine-tune không kiểm chứng trực tiếp điều kiện chống sụp của đặc trưng tiền huấn luyện [[re:19]].\n\nMuốn trả lời phải đo trên encoder E399 trước khi fine-tune: $R_A$, $B_A$, phương sai tại vị trí cố định.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-20",
+  "type": "numeric",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Đích $a$ nhận 0, 3, 6 với xác suất bằng nhau, độc lập với vị trí và mask. Tính cận $B_A = \\mathbb E\\,\\rho\\!\\left(\\frac{a-a'}2\\right)$ với $\\rho$ là Smooth L1 ngưỡng 1.",
+  "answer": [
+   1.0
+  ],
+  "tolerance": 0.005,
+  "explanation": "Nửa hiệu tuyệt đối bằng 0 với xác suất $3/9$, bằng 1.5 với xác suất $4/9$, bằng 3 với xác suất $2/9$.\n\n$\\rho(1.5) = 1$, $\\rho(3) = 2.5$. Vậy $B_A = \\frac49\\cdot1+\\frac29\\cdot2.5 = \\frac49+\\frac59 = 1.0$.\n\nCách tính nhanh: liệt kê bảng $3\\times3$ các cặp $(a,a')$ rồi gom theo hiệu [[re:16]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 16
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-t4",
+  "type": "open",
+  "topic": "d3",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Mô hình JEPA nhỏ nhất: $x_1, x_2$ trung bình 0, phương sai 1, tương quan $r$ với $0<r<1$. Encoder $z = \\theta x$, predictor nhân $p$. Loss: $L = \\mathbb E\\,(p\\,\\theta x_1-\\theta x_2)^2$.\n\na) Tính $L$ theo $\\theta, p$. Chỉ ra nghiệm sụp.\n\nb) **Không** stop-gradient: với $p$ tối ưu, tính $\\partial L/\\partial\\theta$. Gradient descent đưa $\\theta$ về đâu?\n\nc) **Có** stop-gradient ở nhánh đích: tính lại gradient theo $\\theta$ khi $p$ tối ưu. Điều gì khác?\n\nd) Thêm weight decay vào trường hợp c). Kết luận gì về câu \"stop-gradient chống được sụp\"?",
+  "points": 2.0,
+  "reference": "**a)** $L = \\theta^2(p^2-2pr+1)$. Tại $\\theta=0$, $L=0$ với mọi $p$: nghiệm sụp luôn là cực tiểu toàn cục, vì $p^2-2pr+1\\ge1-r^2>0$.\n\n**b)** $p$ tối ưu là $p = r$, khi đó $L = \\theta^2(1-r^2)$ và $\\partial L/\\partial\\theta = 2\\theta(1-r^2)$. Gradient luôn đẩy $\\theta$ về 0 với tốc độ tỉ lệ $1-r^2$; với $r=0.8$ hệ số là $0.72$. Sụp chắc chắn, và càng nhanh khi câu đố càng khó.\n\n**c)** Chỉ nhánh dự đoán có gradient: $\\partial L/\\partial\\theta = 2\\,\\mathbb E[(p\\theta x_1-\\theta x_2)\\,p\\,x_1] = 2p\\theta(p-r)$. Tại $p=r$ gradient bằng **0** với mọi $\\theta$: không còn lực kéo về 0. Nghiệm sụp vẫn tồn tại nhưng không còn hút.\n\n**d)** Weight decay thêm $+\\lambda\\theta$, và vì lực của loss bằng 0 tại $p=r$, $\\theta$ sẽ co dần về 0. Stop-gradient chỉ **gỡ bỏ** lực gây sụp, không tạo lực chống sụp. Muốn giữ vững cần thêm động học của predictor, EMA, ràng buộc phương sai, hoặc neo vào dữ liệu. DOLA dùng stop-gradient cộng 5% nhãn hành động [[dola:3]] [[dola:4]], và đặt weight decay bằng 0 [[dola:26]].\n\nMô hình tuyến tính một chiều chỉ cho trực giác; mạng sâu có động học phức tạp hơn.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Loss và nghiệm sụp đúng"
+   },
+   {
+    "points": 0.5,
+    "text": "Gradient câu b đúng, kết luận về 0"
+   },
+   {
+    "points": 0.5,
+    "text": "Gradient câu c bằng 0 tại p = r"
+   },
+   {
+    "points": 0.5,
+    "text": "Phân biệt gỡ lực gây sụp với tạo lực chống sụp"
+   }
+  ],
+  "numeric": {
+   "rate": 0.72
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 26
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d3-t5",
+  "type": "open",
+  "topic": "d3",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bốn lần chạy tiền huấn luyện một JEPA cho sEMG (200 chiều) cho số liệu giả định sau. `std` đo tại vị trí cố định; `probe` là $R^2$ đọc biên độ cơ, mạng khởi tạo ngẫu nhiên đạt 0.60.\n\n| Lần chạy | Loss | std | Hạng hiệu dụng | Probe |\n|---|---|---|---|---|\n| A | 0.001 | 0.01 | 1.2 | 0.02 |\n| B | 0.040 | 0.85 | 3.1 | 0.41 |\n| C | 0.002 | 0.80 | 95 | 0.59 |\n| D | 0.310 | 0.72 | 110 | 0.83 |\n\na) Chẩn đoán từng lần chạy.\n\nb) Với mỗi lần chạy hỏng, nêu **một** phép kiểm để xác nhận và một cách sửa.\n\nc) Nếu chỉ được ghi ba con số vào log, bạn chọn ba số nào?",
+  "points": 2.0,
+  "reference": "**a)**\n- **A: sụp hoàn toàn.** std gần 0, probe gần 0, loss thấp nhất.\n- **B: sụp chiều.** Có thay đổi theo mẫu nhưng chỉ khoảng 3 hướng trên 200; probe kém hơn cả mạng ngẫu nhiên.\n- **C: câu đố quá dễ hoặc bị rò.** Biểu diễn không sụp, hạng cao, nhưng loss gần 0 mà probe chỉ bằng mạng ngẫu nhiên: mạng giải được câu đố mà không học gì mới.\n- **D: khoẻ mạnh.** Loss cao nhất nhưng probe tốt nhất.\n\n**b)**\n- A: kiểm stop-gradient và EMA có thật sự chạy (target không có `grad`, tham số target đổi theo công thức). Sửa: bật lại, hoặc thêm số hạng phương sai.\n- B: xem phổ trị riêng của hiệp phương sai. Sửa: tăng số hạng hiệp phương sai, hoặc giảm độ mạnh của phép che nếu đích gần như không đoán được.\n- C: đổi mẫu trong vùng che, xem token nhìn thấy có đổi không [[emg:5]]; nếu không rò thì so với che theo khối. Sửa: nhúng từng patch độc lập, che theo vùng, tăng cỡ khối [[emg:10]].\n\n**c)** std tại vị trí cố định (bắt A), hạng hiệu dụng (bắt B), probe so với mạng ngẫu nhiên (bắt C). Loss không nằm trong danh sách vì ở đây nó xếp hạng gần như ngược với chất lượng.",
+  "rubric": [
+   {
+    "points": 0.8,
+    "text": "Chẩn đoán đúng cả bốn"
+   },
+   {
+    "points": 0.6,
+    "text": "Phép kiểm và cách sửa khớp từng lỗi"
+   },
+   {
+    "points": 0.4,
+    "text": "Chọn ba số bắt được ba lỗi khác nhau"
+   },
+   {
+    "points": 0.2,
+    "text": "Nhận ra loss không dùng để xếp hạng được"
+   }
+  ],
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 19
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 10
+   }
+  ],
+  "confidence": "high"
  }
 ]

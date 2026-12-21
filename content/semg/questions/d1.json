@@ -356,5 +356,415 @@
    }
   ],
   "confidence": "high"
+ },
+ {
+  "id": "semg-d1-11",
+  "type": "numeric",
+  "topic": "d1",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "EMG-JEPA đọc cửa sổ 1 giây ở 2 kHz và chia mỗi kênh thành patch **không chồng**. Nếu patch dài 100 ms thì vòng 110 kênh cho bao nhiêu token?",
+  "answer": [
+   1100
+  ],
+  "tolerance": 0,
+  "explanation": "Mỗi kênh có $\\lfloor 2000/200\\rfloor = 10$ patch, nên $N = C\\cdot K = 110\\times 10 = 1100$ [[emg:5]]. Với cùng cách chia, vòng 16 kênh chỉ có 160 token. Độ dài patch 100 ms là giả thiết của đề.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-12",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "LaBraM và Re-JEPA đọc cùng cửa sổ 900 ms, 16 kênh, patch 100 ms. LaBraM có 144 token và **ba** token cuối mỗi kênh phủ 300 ms. Re-JEPA có 336 token và **sáu** token cuối cũng phủ 300 ms. LaBraM chia patch thế nào?",
+  "options": [
+   "Chồng 50 ms, 17 mốc mỗi kênh",
+   "Chồng 20 ms, 11 mốc mỗi kênh",
+   "Chồng 60 ms, 21 mốc mỗi kênh",
+   "Không chồng, 9 mốc mỗi kênh"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$144/16 = 9$ mốc, và 9 patch 100 ms xếp khít đúng 900 ms. Kiểm tra: ba patch khít phủ 300 ms. Re-JEPA chồng 60 ms nên cần $100+5\\times40 = 300$ ms cho sáu token [[re:6]].\n\nCùng phủ 300 ms nhưng số token gấp đôi, nên hai hệ thống không chỉ khác nhau ở mục tiêu tiền huấn luyện [[re:7]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-13",
+  "type": "numeric",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Một đoạn huấn luyện của Re-JEPA dài 11,790 mẫu. Mỗi cửa sổ đọc 1791 mẫu thật (thêm 9 số 0 đệm trái), và cửa sổ trượt 80 mẫu mỗi lần. Thu được bao nhiêu khung đặc trưng?",
+  "answer": [
+   125
+  ],
+  "tolerance": 0,
+  "explanation": "$1+\\lfloor(11{,}790-1791)/80\\rfloor = 1+\\lfloor 124.99\\rfloor = 125$. Trượt 80 mẫu là 40 ms, tức 25 khung mỗi giây, và $125/25 = 5$ giây chuyển động hợp lệ. 1790 mẫu đầu chỉ là ngữ cảnh [[re:13]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-14",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Re-JEPA trừ trung bình từng patch rồi mới nhân cửa sổ Hann (tuần hoàn, 200 điểm) và lấy FFT. Giả sử **bỏ** bước trừ trung bình và tín hiệu có trôi nền là một hằng số. Đích trong dải 20–850 Hz có đổi không?",
+  "options": [
+   "Có, hằng số rò đều sang mọi bin tần số",
+   "Không, hằng số chỉ rò sang bin 10 Hz",
+   "Có, bin 20 Hz bị cộng thêm nửa hằng số",
+   "Không, vì rFFT tự bỏ thành phần 0 Hz"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Phổ của Hann tuần hoàn chỉ khác 0 ở bin 0 và $\\pm1$. Hằng số nhân cửa sổ vì thế chỉ rơi vào 0 Hz và 10 Hz, đều nằm ngoài dải giữ lại.\n\nTrừ trung bình vẫn đáng làm: trôi nền thật không phải hằng số trong 100 ms, và với cửa sổ khác thì rò rộng hơn. rFFT không tự bỏ gì cả [[re:12]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-15",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Điện cực tiếp xúc tốt hơn nên tín hiệu một kênh **lớn gấp đôi** ở mọi tần số. Bỏ qua hằng số $\\epsilon$, đích của Re-JEPA cho kênh đó đổi ra sao?",
+  "options": [
+   "Log biên độ gấp đôi, pha và trọng số pha giữ nguyên",
+   "Mọi đích giữ nguyên vì mỗi patch đã được chuẩn hoá",
+   "Log biên độ cộng 0.69, trọng số pha tăng gấp đôi",
+   "Log biên độ cộng 0.69, pha và trọng số pha giữ nguyên"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$\\log(2A) = \\log A+\\ln 2$, nên biên độ chỉ dịch một hằng số 0.69. Pha là vector đơn vị nên không đổi. Trọng số $A/\\bar A$ chia cho trung bình của chính patch nên hệ số 2 triệt tiêu [[re:13]].\n\nLog biên độ **không** được chuẩn hoá thêm theo patch hay cửa sổ [[re:12]], nên mô hình vẫn thấy độ lớn tuyệt đối.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-16",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Với mỗi patch 200 mẫu, Re-JEPA phải khôi phục 84 log biên độ và 168 toạ độ pha, tổng 252 số. Có thể nói đích này đủ để dựng lại nguyên patch không?",
+  "options": [
+   "Không, vì pha bị loại khỏi loss khi biên độ nhỏ",
+   "Không, chỉ có 168 bậc tự do cho 200 mẫu",
+   "Có, vì FFT là phép biến đổi khả nghịch",
+   "Có, vì 252 số nhiều hơn hẳn 200 mẫu của patch"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "168 toạ độ pha là 84 cặp $(\\cos,\\sin)$ nằm trên đường tròn đơn vị, nên chỉ có 84 góc độc lập. Tổng cộng $84+84 = 168 < 200$.\n\nPhần mất là trung bình và các tần số ngoài 20–850 Hz. Paper cũng nói rõ đích này không bảo đảm khôi phục không mất mát [[re:13]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-17",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "LaBraM dùng 144 token, Re-JEPA dùng 336 token cho cùng cửa sổ. Ma trận attention của một tầng ở Re-JEPA lớn gấp khoảng mấy lần?",
+  "options": [
+   "5.4 lần",
+   "2.3 lần",
+   "4.7 lần",
+   "1.5 lần"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Attention tỉ lệ với bình phương số token: $(336/144)^2 = 2.33^2 = 5.44$. Đây là cái giá của patch chồng: gấp 2.3 lần số token nhưng hơn 5 lần bộ nhớ attention [[re:22]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 22
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-18",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Một người lạ vừa đeo vòng, chưa thu mẫu nào. Bước tiền xử lý nào của EMG-JEPA **chưa** thể chạy đúng như trong paper?",
+  "options": [
+   "Chuẩn hoá trung vị và L2 theo kênh, theo người",
+   "Lọc thông dải 20–850 Hz trên tín hiệu thô",
+   "Cộng embedding thời gian và kênh dạng sin",
+   "Chiếu từng patch qua MLP dùng chung mọi kênh"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Trung vị và chuẩn L2 được tính riêng cho từng kênh của **từng người** [[emg:4]], nên cần một ít tín hiệu của người đó trước. Ba bước còn lại không cần thống kê người dùng.\n\nBước này rất đáng giá: bỏ nó sai số tăng từ 7.94° lên 9.42° [[emg:9]]. Khi triển khai phải có cách thay thế, ví dụ thống kê trượt.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 9
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-19",
+  "type": "multi",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Phát biểu nào **đúng** về độ phân giải tần số của một patch?",
+  "options": [
+   "Đệm số 0 vào patch giúp tách được hai tần số cách nhau 5 Hz",
+   "Lấy mẫu 4 kHz, giữ patch 100 ms, thì vẫn có 84 bin trong 20–850 Hz",
+   "Patch 100 ms luôn cho các bin cách nhau 10 Hz, dù lấy mẫu ở 1, 2 hay 4 kHz",
+   "Lấy mẫu nhanh gấp đôi thì các bin sít nhau gấp đôi"
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Khoảng cách bin bằng $f_s/P = 1/(\\text{độ dài patch tính bằng giây})$, không phụ thuộc $f_s$. Tăng $f_s$ chỉ mở rộng tần số cao nhất. Đệm số 0 chỉ lấy mẫu phổ dày hơn, không thêm thông tin; muốn tách 5 Hz phải kéo dài patch. Re-JEPA có 84 bin cách nhau 10 Hz [[re:12]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-20",
+  "type": "mcq",
+  "topic": "d1",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "125 khung đặc trưng (cách nhau 40 ms) được nội suy tuyến tính thành 250 bước GPM với `align_corners=True`. Khoảng cách thật giữa hai bước GPM là bao nhiêu?",
+  "options": [
+   "19.84 ms",
+   "19.92 ms",
+   "20.08 ms",
+   "20.00 ms"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "`align_corners=True` ghim khung đầu vào bước đầu và khung cuối vào bước cuối, nên 124 khoảng được chia thành 249 khoảng: $40\\times124/249 = 19.92$ ms.\n\nLệch 0.08 ms mỗi bước, sau 249 bước thành 20 ms. Vì thế dự đoán phải được nội suy về lưới nhãn trước khi tính loss [[re:13]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-t3",
+  "type": "open",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Vòng 110 kênh, cửa sổ 1 s, patch 100 ms không chồng.\n\na) Tính số token và số phần tử của một ma trận attention đầy đủ.\n\nb) Thay bằng attention **tách trục**: một lớp chỉ nhìn theo thời gian trong từng kênh, một lớp chỉ nhìn theo kênh trong từng mốc. Tổng số phần tử là bao nhiêu, giảm mấy lần?\n\nc) Với cách tách trục, một token muốn lấy thông tin từ kênh khác **và** mốc khác cần tối thiểu mấy lớp? Điều này ảnh hưởng gì tới đích double-cross của EMG-JEPA?",
+  "points": 2.0,
+  "reference": "**a)** $N = 110\\times10 = 1100$, attention có $1100^2 = 1{,}210{,}000$ phần tử.\n\n**b)** Theo thời gian: $110\\times10^2 = 11{,}000$. Theo kênh: $10\\times110^2 = 121{,}000$. Tổng $132{,}000$, giảm $9.17$ lần. Phần theo kênh chiếm gần hết, nên muốn giảm nữa phải gộp kênh trước.\n\n**c)** Tối thiểu **hai** lớp: một lớp đi theo kênh, một lớp đi theo thời gian. Đích double-cross là kênh chưa thấy ở lúc chưa thấy [[emg:5]], nên thông tin luôn phải đi hai chặng qua một token trung gian. Predictor nông (chỉ một cặp lớp) vẫn làm được nhưng mọi thông tin phải chen qua một token ở góc giao; nên xen kẽ hai loại lớp nhiều lần.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Số token và ma trận đầy đủ đúng"
+   },
+   {
+    "points": 0.5,
+    "text": "Tổng tách trục và mức giảm đúng"
+   },
+   {
+    "points": 0.5,
+    "text": "Nói được tối thiểu hai lớp, vì sao"
+   },
+   {
+    "points": 0.5,
+    "text": "Gắn được với đích double-cross"
+   }
+  ],
+  "numeric": {
+   "full": 1210000,
+   "axial": 132000,
+   "ratio": 9.17
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-t4",
+  "type": "open",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Giữ cửa sổ 900 ms, bước 40 ms, tín hiệu 2 kHz. So sánh ba độ dài patch: 50, 100 và 200 ms.\n\na) Lập bảng: khoảng cách bin, số bin trong 20–850 Hz, số mốc thời gian.\n\nb) Tín hiệu mỏi cơ biểu hiện bằng phổ dịch chậm về tần số thấp; động tác búng tay chỉ kéo dài khoảng 80 ms. Mỗi hiện tượng hợp với patch nào, vì sao?\n\nc) Đề xuất một thiết kế dùng được cho cả hai và nêu cái giá.",
+  "points": 2.0,
+  "reference": "**a)**\n\n| Patch | Cách bin | Số bin | Số mốc |\n|---|---|---|---|\n| 50 ms (100 mẫu) | 20 Hz | 42 | 22 |\n| 100 ms (200 mẫu) | 10 Hz | 84 | 21 |\n| 200 ms (400 mẫu) | 5 Hz | 167 | 18 |\n\nSố mốc là $1+\\lfloor(1800-P)/80\\rfloor$.\n\n**b)** Mỏi cơ thay đổi chậm và cần nhìn phổ mịn: patch 200 ms. Búng tay 80 ms ngắn hơn cả patch 100 ms: patch 50 ms định vị tốt hơn, patch dài sẽ trộn lúc búng với lúc nghỉ. Độ mịn tần số bằng nghịch đảo độ dài patch nên không thể có cả hai cùng lúc.\n\n**c)** Ví dụ: hai nhánh patch 50 ms và 200 ms rồi nối đặc trưng, hoặc giữ patch ngắn và để attention tự gom theo thời gian. Giá phải trả: nhiều token hơn, và khi tiền huấn luyện phải che **cùng một vùng vật lý** trên mọi nhánh. Che riêng từng nhánh thì nhánh này làm lộ phần nhánh kia đang phải đoán [[re:5]].",
+  "rubric": [
+   {
+    "points": 0.75,
+    "text": "Bảng đúng đủ ba dòng"
+   },
+   {
+    "points": 0.5,
+    "text": "Ghép đúng hiện tượng với patch, có lý do"
+   },
+   {
+    "points": 0.25,
+    "text": "Nêu được đánh đổi thời gian và tần số"
+   },
+   {
+    "points": 0.5,
+    "text": "Thiết kế hợp lý và nhận ra nguy cơ rò rỉ giữa các nhánh"
+   }
+  ],
+  "numeric": {
+   "short": 42,
+   "long": 167,
+   "steps": 18
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d1-t5",
+  "type": "open",
+  "topic": "d1",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Đoạn code tạo đích phổ sau chạy không báo lỗi nhưng sai so với Re-JEPA ở **bốn** chỗ. Chỉ ra từng chỗ, hậu quả, và viết lại cho đúng.\n\n```python\ndef targets(x):                      # x: (..., 200) một patch\n    Z = torch.fft.rfft(x * hann)     # hann: (200,)\n    A = Z.abs()[..., 2:86] / 200\n    phi = Z.angle()[..., 2:86]\n    return torch.log(A), phi\n\nloss = F.smooth_l1_loss(a_hat, a) + F.mse_loss(phi_hat, phi)\n```",
+  "points": 2.0,
+  "reference": "1. **Không trừ trung bình** patch trước khi nhân cửa sổ [[re:12]]. Trôi nền chậm lọt vào các bin thấp.\n2. **Chuẩn hoá biên độ sai.** Phải là $\\kappa_f|Z_f|/\\sum_n w[n]$ với $\\kappa_f=2$; tổng cửa sổ Hann 200 điểm là 100, không phải 200. Code cho ra $|Z|/200$, nhỏ hơn đúng $2|Z|/100$ bốn lần, tức log biên độ lệch $\\ln 4 = 1.39$.\n3. **`log(A)` không có $\\epsilon$.** Patch im lặng cho $-\\infty$ và loss thành `nan`. Phải dùng $\\log(A+\\epsilon)$ [[re:5]].\n4. **MSE trên góc.** $1^\\circ$ và $359^\\circ$ bị coi là xa nhau. Phải đoán vector $(\\cos\\phi,\\sin\\phi)$ đã chuẩn hoá và dùng $1-\\hat u^\\top u$, có trọng số biên độ cắt ở 4 [[re:13]].\n\n```python\ndef targets(x):\n    x = x - x.mean(-1, keepdim=True)\n    Z = torch.fft.rfft(x * hann)[..., 2:86]          # 20..850 Hz\n    A = 2 * Z.abs() / hann.sum()\n    u = torch.view_as_real(Z / Z.abs().clamp(min=1e-6))\n    w = (A / A.mean(-1, keepdim=True).clamp(min=1e-6)).clamp(max=4)\n    return torch.log(A + 1e-6), u, w\n\nu_hat = F.normalize(u_hat, dim=-1)\nloss_phase = (w * (1 - (u_hat * u).sum(-1))).sum() / w.sum().clamp(min=1e-6)\n```\n\nLát cắt `2:86` là đúng: bin 2 là 20 Hz, bin 85 là 850 Hz. Paper chuẩn hoá loss pha trong từng mẫu rồi mới lấy trung bình; bản trên là trường hợp một mẫu.",
+  "rubric": [
+   {
+    "points": 0.4,
+    "text": "Thiếu bước trừ trung bình"
+   },
+   {
+    "points": 0.6,
+    "text": "Chuẩn hoá biên độ sai, nêu đúng hệ số"
+   },
+   {
+    "points": 0.4,
+    "text": "Thiếu epsilon trong log"
+   },
+   {
+    "points": 0.6,
+    "text": "MSE trên góc sai, thay bằng loss vòng tròn có trọng số"
+   }
+  ],
+  "numeric": {
+   "shift": 1.39
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 5
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 12
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 13
+   }
+  ],
+  "confidence": "high"
  }
 ]

@@ -365,5 +365,427 @@
    }
   ],
   "confidence": "high"
+ },
+ {
+  "id": "semg-d8-11",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "EMG-JEPA giảm sai số 3.55% trên 16 kênh ($15.21^\\circ\\to14.67^\\circ$) và 5.13% trên 110 kênh ($8.37^\\circ\\to7.94^\\circ$). Tính theo **độ**, cấu hình nào giảm nhiều hơn?",
+  "options": [
+   "Bằng nhau, vì cùng một phương pháp",
+   "110 kênh: 0.54° so với 0.43°",
+   "110 kênh: 5.13° so với 3.55°",
+   "16 kênh: 0.54° so với 0.43°"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$15.21-14.67 = 0.54$ và $8.37-7.94 = 0.43$. Phần trăm nói điều ngược lại vì mốc của 110 kênh thấp hơn nhiều [[emg:8]].\n\nHai cách tính đều đúng nhưng trả lời hai câu hỏi khác nhau. Câu \"lợi ích tăng theo số kênh\" chỉ đứng vững khi nói rõ là lợi ích **tương đối**.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-12",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Sai số chéo người: LaBraM+GPM khi đóng băng encoder 7.867°, khi fine-tune 7.268°. Re-JEPA (Fusion)+GPM: 7.227° và 6.909°. Fine-tune giảm thêm bao nhiêu phần trăm cho mỗi mô hình?",
+  "options": [
+   "4.4% và 7.6%",
+   "7.6% và 4.4%",
+   "8.1% và 4.9%",
+   "0.6% và 0.3%"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "LaBraM: $(7.867-7.268)/7.867 = 7.6\\%$. Re-JEPA: $(7.227-6.909)/7.227 = 4.4\\%$.\n\nKhoảng cách giữa hai mô hình co từ 8.1% lúc đóng băng còn 4.9% sau fine-tune [[re:7]]: fine-tune san bớt khác biệt do tiền huấn luyện. Vì vậy đánh giá đóng băng nhạy hơn khi mục tiêu là so **biểu diễn**.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 19
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-13",
+  "type": "numeric",
+  "topic": "d8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "DOLA với encoder học chung có probe MSE 0.01, 0.10, 0.17, 0.39. Thay bằng DINOv2 đóng băng (patch token) được 0.18, 0.21, 0.23, 0.43. Mức tăng trung bình là bao nhiêu? (Làm tròn 3 chữ số thập phân.)",
+  "answer": [
+   0.095
+  ],
+  "tolerance": 0.001,
+  "explanation": "$(0.17+0.11+0.06+0.04)/4 = 0.095$. Với ResNet-34 ImageNet đóng băng, mức tăng là 0.31, hơn gấp ba [[dola:9]] [[dola:23]].\n\nVậy câu \"đặc trưng đóng băng kém hơn hẳn\" phụ thuộc mạnh vào **chọn đặc trưng nào** làm đại diện. Kết luận chắc hơn: encoder học chung thắng cả ba lựa chọn được thử.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 9
+   },
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-14",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "DOLA báo điểm policy bằng cách lấy **checkpoint tốt nhất** của mỗi lần chạy. Cách này ảnh hưởng gì tới con số?",
+  "options": [
+   "Hơi lạc quan, vì lấy cực đại của nhiều lần đo có nhiễu",
+   "Không ảnh hưởng, vì đã lấy trung bình ba seed",
+   "Hơi bi quan, vì bỏ qua các checkpoint về sau",
+   "Không ảnh hưởng, vì mọi phương pháp đều làm vậy"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Mỗi lần đo tỉ lệ thành công có nhiễu; chọn giá trị lớn nhất là chọn cả phần nhiễu dương. Lấy trung bình ba seed không sửa được vì mỗi seed đã bị chọn trước [[dola:6]].\n\nÁp dụng như nhau cho mọi phương pháp thì so sánh **giữa** chúng công bằng hơn, nhưng con số tuyệt đối vẫn lạc quan, và phương pháp dao động mạnh được lợi nhiều hơn.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 6
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-15",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Re-JEPA so phản ứng ngữ cảnh ở 4 tầng × 2 cường độ = 8 phép so sánh, mỗi khoảng tin cậy 95%, **không** hiệu chỉnh so sánh bội. Nếu thật ra không có khác biệt nào và các phép so độc lập, xác suất thấy ít nhất một khác biệt giả là bao nhiêu?",
+  "options": [
+   "40%",
+   "5%",
+   "34%",
+   "66%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "$1-0.95^8 = 0.34$. Paper ghi rõ là không hiệu chỉnh [[re:23]].\n\nỞ bảng này điều đó không đáng lo: khoảng tin cậy hai mô hình cách nhau rất xa ở **cả tám** ô. Cần cẩn thận khi chỉ một hai ô vừa đủ khác biệt.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 23
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-16",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Tốc độ trích latent action: một cặp khung, EgoLAM 0.85 ms, LAOM 1.47 ms. Lô 32 cặp, EgoLAM 10.50 ms, LAOM 8.42 ms. Câu nào đúng?",
+  "options": [
+   "EgoLAM nhanh hơn 32 lần khi xử lý theo lô",
+   "EgoLAM nhanh hơn trong mọi cách dùng",
+   "LAOM nhanh hơn vì có ít tham số hơn",
+   "EgoLAM nhanh hơn ở từng cặp, chậm hơn ở lô 32"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Cả hai con số đều đo với đặc trưng đã lưu sẵn [[ego:8]], chưa kể DINO và slot encoder. Chạy thời gian thực quan tâm từng cặp; gán nhãn hàng loạt cho video thì quan tâm lô.\n\n\"Nhanh hơn\" mà không nêu cỡ lô, phần cứng và điểm bắt đầu đo là câu không có nghĩa.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-17",
+  "type": "numeric",
+  "topic": "d8",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "EgoLAM báo hơn \"LAM mạnh nhất của **từng bộ**\" trung bình 9.76 điểm. Nếu thay bằng một đối thủ **cố định** là GeoLAM thì sao? Tỉ lệ thành công (Spatial, Object, Goal): EgoLAM 81.40, 77.33, 79.40; GeoLAM 74.33, 65.87, 67.47. Mức hơn trung bình là bao nhiêu điểm? (2 chữ số thập phân.)",
+  "answer": [
+   10.15
+  ],
+  "tolerance": 0.01,
+  "explanation": "$(7.07+11.46+11.93)/3 = 10.15$ điểm.\n\nCon số 9.76 của paper khắt khe hơn: ở bộ Goal họ so với LAPA-DINOv3 (68.67) chứ không phải GeoLAM [[ego:7]]. Chọn đối thủ mạnh nhất mỗi cột là cách báo cáo thận trọng; chọn một đối thủ yếu cố định sẽ thổi phồng kết quả.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 8
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-18",
+  "type": "multi",
+  "topic": "d8",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "So sánh nào được thiết kế để **chỉ thay một** yếu tố?",
+  "options": [
+   "Re-JEPA so với LaBraM trên bảng kết quả chính",
+   "DOLA dùng đầu vào thô hoặc hiệu, cùng $h=2$",
+   "Re-JEPA + GPM so với Re-JEPA + LSTM",
+   "EgoLAM thay đầu vào camera của FDM bằng token \"thiếu điều kiện\""
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "DOLA giữ mọi thứ khác cố định khi đổi thô sang hiệu [[dola:24]]; EgoLAM giữ nguyên nhãn tay và đối kháng [[ego:11]].\n\nGPM và LSTM khác cả cách đọc token, lịch đóng băng lẫn phần cứng [[re:21]]. Re-JEPA và LaBraM khác lưới token, cách đọc và lịch huấn luyện [[re:7]].",
+  "refs": [
+   {
+    "file": "materials/semg/papers/DOLA.pdf",
+    "page": 24
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 11
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 21
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-19",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Bài emg2pose công bố $7.7^\\circ$ (một chữ số thập phân), Re-JEPA đạt $6.9093^\\circ$. Paper ghi \"giảm khoảng 10.3%\". Chỉ xét sai số do làm tròn 7.7, mức giảm thật nằm trong khoảng nào?",
+  "options": [
+   "9.7% đến 10.8%",
+   "8.0% đến 12.5%",
+   "10.3% đến 11.5%",
+   "10.2% đến 10.4%"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "7.7 có thể là bất kỳ số nào từ 7.65 đến 7.75. Mức giảm: $(7.65-6.9093)/7.65 = 9.7\\%$ đến $(7.75-6.9093)/7.75 = 10.8\\%$.\n\nVì vậy tác giả viết \"khoảng\" và ghi chú độ chính xác [[re:20]]. Khi chép lại, đừng viết 10.27%: số mốc không đủ chính xác cho con số đó.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-20",
+  "type": "mcq",
+  "topic": "d8",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "EMG-JEPA thử hai cách cứu vòng 8 kênh: tín hiệu giả lập ($15.84^\\circ$) và mạng chuyển sang 110 kênh ($15.95^\\circ$), so với mốc $15.91^\\circ$. Câu nào **vượt quá** bằng chứng?",
+  "options": [
+   "Mọi vòng đeo dưới 16 kênh đều không thể hưởng lợi từ JEPA",
+   "Thêm tín hiệu giả lập khi tiền huấn luyện chưa gỡ được giới hạn",
+   "Kết quả phù hợp với giả thuyết 8 kênh thiếu thông tin chéo",
+   "Hai cách đã thử không cải thiện đáng kể so với mốc"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Paper chỉ có ba cấu hình: 8, 16 và 110 kênh. Không ai đo 10, 12 hay 14 kênh, cũng chưa thử cách đặt điện cực khác. \"Ngưỡng khoảng 16 kênh\" là gợi ý từ hai điểm dữ liệu [[emg:11]].\n\nBa câu còn lại chỉ mô tả kết quả hoặc nói \"phù hợp với\".",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 10
+   },
+   {
+    "file": "materials/semg/papers/EMG-JEPA.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-t3",
+  "type": "open",
+  "topic": "d8",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Bạn phản biện một bài báo **giả định** với phần tóm tắt sau:\n\n> \"Chúng tôi đề xuất X-JEPA cho sEMG 16 kênh. X-JEPA đạt $6.5^\\circ$, tốt hơn Re-JEPA ($6.91^\\circ$). Bỏ khối chú ý kênh, sai số tăng lên $6.6^\\circ$, chứng tỏ khối này là thiết yếu. Loss tiền huấn luyện của X-JEPA thấp hơn Re-JEPA 40%, cho thấy biểu diễn tốt hơn. Chúng tôi huấn luyện 5 lần và báo cáo lần tốt nhất.\"\n\nBảng phụ lục ghi: X-JEPA được cấp tư thế thật mỗi **1 giây**; dữ liệu kiểm tra gồm 20 người.\n\na) Tìm ít nhất năm vấn đề, xếp theo mức nghiêm trọng.\n\nb) Với hai vấn đề nặng nhất, viết yêu cầu cụ thể tác giả phải làm.\n\nc) Có phần nào của bài vẫn có thể đúng và đáng giữ không?",
+  "points": 2.0,
+  "reference": "**a)** Từ nặng tới nhẹ:\n\n1. **Khác giao thức.** Cấp tư thế thật mỗi 1 giây trong khi Re-JEPA chỉ được cấp đầu đoạn 5 giây [[re:6]]. Sai số trôi có ít thời gian tích luỹ hơn 5 lần. Riêng điều này đủ làm $6.5$ và $6.91$ không so được.\n2. **Báo lần tốt nhất trong 5.** Phải báo trung bình và độ lệch chuẩn; Re-JEPA và các mốc không được chọn như vậy.\n3. **\"Thiết yếu\" từ chênh $0.1^\\circ$.** Không có độ bất định, không kiểm theo từng người. $0.1^\\circ$ nhỏ hơn nhiều độ lệch chuẩn giữa người dùng (khoảng $0.8^\\circ$ [[re:7]]), nên cần hiệu theo cặp mới biết.\n4. **So loss tiền huấn luyện giữa hai mô hình.** Đích do chính mỗi mạng sinh ra, nên hai loss đo hai thứ khác nhau; loss thấp còn có thể là dấu hiệu sụp hoặc rò rỉ.\n5. **Không có ablation đóng băng.** Chỉ có điểm sau fine-tune thì chưa nói được về biểu diễn.\n6. **Không rõ ngân sách** dữ liệu và tính toán có bằng nhau không.\n\n**b)** (1) Chạy lại X-JEPA với đúng giao thức: đoạn 5 giây, tư thế thật chỉ ở đầu, đặt lại trạng thái giữa các đoạn, trung bình đều theo người. Hoặc chạy lại Re-JEPA với mốc 1 giây, báo cả hai. (2) Báo trung bình ± độ lệch chuẩn của 5 lần chạy, và hiệu theo từng người dùng kèm khoảng tin cậy 95% bootstrap theo người.\n\n**c)** Có. Ý tưởng chú ý theo kênh hợp lý với sEMG, và bản có khối này vẫn nhỉnh hơn trong cùng giao thức của họ. Nên đề nghị sửa lớn thay vì bác thẳng, nếu câu hỏi trung tâm có thể trả lời bằng chạy lại.",
+  "rubric": [
+   {
+    "points": 0.8,
+    "text": "Ít nhất năm vấn đề, có giao thức 1 giây và lần tốt nhất"
+   },
+   {
+    "points": 0.3,
+    "text": "Xếp hạng hợp lý"
+   },
+   {
+    "points": 0.6,
+    "text": "Hai yêu cầu cụ thể, làm được"
+   },
+   {
+    "points": 0.3,
+    "text": "Đánh giá công bằng phần còn dùng được"
+   }
+  ],
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 7
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-t4",
+  "type": "open",
+  "topic": "d8",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Trên 20 người kiểm tra, Re-JEPA+GPM đạt $6.91\\pm0.83$, LaBraM+GPM đạt $7.27\\pm0.87$ (± là độ lệch chuẩn giữa người). Hiệu trung bình là $0.36^\\circ$.\n\na) Nếu coi hai nhóm **độc lập**, tính sai số chuẩn của hiệu và thống kê $t$.\n\nb) Thật ra cùng 20 người. Giả sử hiệu theo từng người có độ lệch chuẩn $0.30^\\circ$. Tính lại $t$.\n\nc) Từ các số trên, tương quan giữa sai số hai mô hình qua các người dùng phải bằng bao nhiêu để hiệu có độ lệch chuẩn $0.30$?\n\nd) Bạn muốn phát hiện mức cải thiện $0.10^\\circ$ với độ tin cậy 95% và lực 80%, độ lệch chuẩn hiệu $0.30$. Cần bao nhiêu người? Dùng $n = (1.96+0.84)^2\\sigma_d^2/\\delta^2$.",
+  "points": 2.0,
+  "reference": "**a)** $\\sqrt{(0.83^2+0.87^2)/20} = 0.269$. $t = 0.36/0.269 = 1.34$: không có ý nghĩa.\n\n**b)** $0.30/\\sqrt{20} = 0.0671$. $t = 0.36/0.0671 = 5.37$: rất rõ. Cùng dữ liệu, chỉ khác cách phân tích.\n\n**c)** $\\sigma_d^2 = 0.83^2+0.87^2-2r\\cdot0.83\\cdot0.87$. Thay $\\sigma_d=0.3$: $r = (0.6889+0.7569-0.09)/(1.4442) = 0.94$. Người khó đọc với mô hình này thường cũng khó với mô hình kia, nên tương quan cao là hợp lý, nhưng phải đo chứ không được giả định.\n\n**d)** $n = 7.84\\times0.09/0.01 = 70.6$, làm tròn lên **71 người**. Tập kiểm tra 20 người chỉ phát hiện được mức cải thiện khoảng $0.19^\\circ$ trở lên.\n\nPaper báo ± giữa người dùng và ghi phần trăm là chênh lệch mô tả, không phải kiểm định ý nghĩa [[re:19]]. Độ lệch chuẩn của hiệu (0.30) là giả định của đề.",
+  "rubric": [
+   {
+    "points": 0.4,
+    "text": "t của hai nhóm độc lập đúng"
+   },
+   {
+    "points": 0.5,
+    "text": "t theo cặp đúng và nêu ý nghĩa"
+   },
+   {
+    "points": 0.5,
+    "text": "Tương quan đúng"
+   },
+   {
+    "points": 0.6,
+    "text": "Cỡ mẫu đúng, làm tròn lên"
+   }
+  ],
+  "numeric": {
+   "t_ind": 1.34,
+   "t_pair": 5.37,
+   "corr": 0.94,
+   "n": 71
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 19
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d8-t5",
+  "type": "open",
+  "topic": "d8",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Bạn muốn tái hiện phần tiền huấn luyện Re-JEPA. Paper: lô toàn cục 4608, 400 epoch, tổng 99,200 bước, 48 GPU, tốc độ học 0.003, cửa sổ 900 ms không chồng. Bạn có **một** GPU chạy được lô 96.\n\na) Mỗi epoch có bao nhiêu bước và khoảng bao nhiêu cửa sổ? Ứng với bao nhiêu giờ tín hiệu?\n\nb) Giữ nguyên số epoch và lô 96 thì cần bao nhiêu bước? Nếu mỗi bước mất 0.1 giây thì hết bao nhiêu ngày?\n\nc) Không thể chạy đủ. Chọn cắt giảm thứ gì để câu hỏi \"tái tạo tín hiệu có giúp không (J+R so với J)\" vẫn trả lời được? Thứ gì tuyệt đối không được khác nhau giữa hai bản?\n\nd) Kết quả của bạn thấy J+R không hơn J. Liệt kê ba cách giải thích trước khi kết luận paper sai.",
+  "points": 2.0,
+  "reference": "**a)** $99{,}200/400 = 248$ bước mỗi epoch. $248\\times4608 = 1{,}142{,}784$ cửa sổ. Nhân 0.9 s: khoảng $286$ giờ, hợp lý với phần huấn luyện của bộ dữ liệu 370 giờ [[re:6]].\n\n**b)** $1{,}142{,}784/96 = 11{,}904$ bước mỗi epoch, nhân 400 được $4{,}761{,}600$ bước. Với 0.1 giây mỗi bước: $476{,}160$ giây, khoảng $5.5$ ngày. Tính cho **một** bản; cần ít nhất hai bản và nhiều seed.\n\n**c)** Có thể cắt: số epoch, một phần dữ liệu (lấy ít bản ghi nhưng giữ đủ người và đủ giai đoạn động tác), độ sâu mô hình. Phải nói rõ kết luận chỉ đúng ở quy mô nhỏ. **Không** được khác nhau giữa J và J+R: tập dữ liệu, thứ tự và mặt nạ che (cùng seed), số bước, tốc độ học, số hạng phụ (nhất quán ngữ cảnh, VICReg), giao thức fine-tune và tiêu chí chọn checkpoint. Chính paper cũng ghi việc kiểm toán các mục này giữa J và J+R còn dang dở [[re:20]]. Khi đổi cỡ lô phải dò lại tốc độ học, vì 0.003 đi kèm lô 4608 [[re:14]]; dò riêng cho cả hai bản với cùng ngân sách.\n\n**d)** Ví dụ: (1) quy mô quá nhỏ: tái tạo chỉ có ích khi huấn luyện đủ lâu, xem hiệu J+R trừ J có tăng theo số epoch không; (2) lỗi cài đặt: đích phổ sai chuẩn hoá, gradient tái tạo không chảy về encoder online, kiểm bằng test đơn vị; (3) thiếu lực thống kê: khoảng tin cậy của hiệu có chứa cả mức 4.6% của paper không? Nếu có thì kết quả của bạn **chưa mâu thuẫn** với paper.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Số bước, số cửa sổ, số giờ đúng"
+   },
+   {
+    "points": 0.4,
+    "text": "Số bước và số ngày đúng"
+   },
+   {
+    "points": 0.6,
+    "text": "Cắt hợp lý, liệt kê đúng thứ phải giữ giống nhau"
+   },
+   {
+    "points": 0.5,
+    "text": "Ba cách giải thích, mỗi cách có phép kiểm"
+   }
+  ],
+  "numeric": {
+   "steps": 248,
+   "windows": 1142784,
+   "hours": 286,
+   "days": 5.5
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 6
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 14
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 18
+   },
+   {
+    "file": "materials/semg/papers/Re-JEPA.pdf",
+    "page": 20
+   }
+  ],
+  "confidence": "high"
  }
 ]

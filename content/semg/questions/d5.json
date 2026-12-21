@@ -388,5 +388,363 @@
    }
   ],
   "confidence": "high"
+ },
+ {
+  "id": "semg-d5-11",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Đầu tiến thẳng 10 cm theo trục $z$, không quay. Cổ tay đo trong hệ đầu lúc trước là $(0.2, 0, 0.5)$ m, đo trong hệ đầu lúc sau là $(0.2, 0.1, 0.4)$ m. Tay thật sự dịch chuyển bao nhiêu (trong hệ đầu lúc trước)?",
+  "options": [
+   "(0, 0.1, −0.1)",
+   "(0, 0.1, 0)",
+   "(0, 0.1, −0.2)",
+   "(0, 0, −0.1)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$a = Rp_2+t-p_1 = (0.2,0.1,0.4)+(0,0,0.1)-(0.2,0,0.5) = (0,0.1,0)$.\n\nHiệu thô $p_2-p_1 = (0,0.1,-0.1)$ có thêm 10 cm ảo: đầu tiến lại gần làm tay trông như lùi về phía người [[ego:3]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-12",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Chuyển động camera đã chuẩn hoá về phương sai 1. Đầu đoán camera đã hội tụ, và trên tập kiểm tra $\\mathcal L_{adv}$ (MSE) bằng 0.70. Đầu này giải thích được khoảng bao nhiêu phần phương sai của camera từ $z$?",
+  "options": [
+   "70%",
+   "30%",
+   "0%",
+   "49%"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "$R^2 = 1-\\mathrm{MSE}/\\mathrm{Var} = 1-0.70 = 0.30$. Mã vẫn lộ một phần camera; muốn \"sạch\" với đầu dò này thì MSE phải gần 1 [[ego:4]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 3
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-13",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Vẫn thiết lập đó, một lần chạy khác có $\\mathcal L_{adv} = 1.2$ trên tập kiểm tra. Một bạn kết luận: \"camera đã bị xoá sạch khỏi $z$\". Nhận xét nào đúng?",
+  "options": [
+   "Sai: MSE của mục tiêu đã chuẩn hoá không thể vượt 1",
+   "Đúng: MSE vượt 1 nghĩa là $z$ mang thông tin âm về camera",
+   "Chưa chắc: một đầu dò mới vẫn có thể đọc được camera",
+   "Đúng: MSE càng cao thì mã càng chứa ít thông tin camera"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "MSE trên 1 nghĩa là đầu dò **hiện tại** đoán tệ hơn hằng số, thường vì encoder liên tục đổi mã và đầu dò chưa theo kịp. Nó không nói gì về đầu dò tốt nhất có thể.\n\nCách kiểm: đóng băng $z$, huấn luyện một đầu dò mới từ đầu cho tới hội tụ. Notebook 2 trên trang này có đúng thí nghiệm đó. $\\mathcal L_{adv}$ là loss huấn luyện [[ego:4]], không phải thước đo.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-14",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bạn nhân riêng chiều thứ 5 của $z$ với 100, giữ nguyên các chiều khác. Chỉ số IC của EgoLAM thay đổi thế nào?",
+  "options": [
+   "Tăng 100 lần, vì khoảng cách Euclid tăng theo chiều đó",
+   "Đổi khó đoán, vì trung vị là một phép không tuyến tính",
+   "Giảm về gần 0, vì mẫu số tăng nhanh hơn tử số",
+   "Gần như không đổi, vì có chia theo độ lệch chuẩn"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Chuẩn $\\|\\cdot\\|_s$ chia chiều $j$ cho $s_j+10^{-6}$, với $s_j$ là độ lệch chuẩn của chiều đó qua các bước chuyển thật [[ego:5]]. Nhân chiều với 100 thì $s_j$ cũng nhân 100 và triệt tiêu.\n\nNhờ vậy so được các mô hình có mã khác thang đo, khác số chiều.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-15",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Hai hướng cổ tay cùng quay quanh một trục, góc lần lượt là $179^\\circ$ và $-178^\\circ$. Sai số trắc địa giữa chúng là bao nhiêu?",
+  "options": [
+   "3°",
+   "357°",
+   "1°",
+   "177°"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Trên đường tròn, từ $179^\\circ$ đến $180^\\circ$ là $1^\\circ$, từ $-180^\\circ$ đến $-178^\\circ$ là $2^\\circ$: tổng $3^\\circ$. Trừ góc trực tiếp ra $357^\\circ$.\n\nEgoLAM báo sai số quay bằng sai số trắc địa 3D nên không gặp lỗi nhảy góc này [[ego:12]].",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-16",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Bỏ loss nhất quán góc nhìn, IC-camera của EgoLAM đi từ 0.7673 lên 1.1276. Cách đọc nào đúng?",
+  "options": [
+   "Tăng 36%, bóp méo ảnh nay làm mã lệch hơn cả một bước chuyển thật",
+   "Tăng 36%, mô hình không còn đọc được chuyển động tay",
+   "Tăng 47%, mã nay chứa ít thông tin chuyển động tay hơn hẳn",
+   "Tăng 47%, bóp méo ảnh nay làm mã lệch hơn cả một bước chuyển thật"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "$(1.1276-0.7673)/0.7673 = 47\\%$. IC vượt 1 nghĩa là phản ứng trung vị với ảnh bị bóp méo lớn hơn phản ứng với chuyển động thật.\n\nAD gần như giữ nguyên, 0.5343 và 0.5323 [[ego:11]]: thông tin tay vẫn còn, chỉ là mã trở nên nhạy với góc nhìn.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 8
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-17",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Khi so EgoLAM với LAPA lúc đầu quay nhiều, tác giả có 40 cặp cổ tay từ 16 tập phim và bốc lại mẫu (bootstrap) theo **tập phim** thay vì theo từng cặp. Vì sao?",
+  "options": [
+   "40 cặp là quá nhiều để bốc lại 10,000 lần",
+   "Bốc theo tập phim cho khoảng tin cậy hẹp hơn",
+   "Các cặp trong cùng một tập phim không độc lập với nhau",
+   "Mỗi tập phim có đúng một người và một bàn tay"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Cặp trong cùng video có chung người, camera, ánh sáng, tác vụ, nên sai số của chúng đi cùng nhau. Coi 40 cặp là độc lập sẽ cho khoảng tin cậy hẹp giả tạo. Bốc theo tập phim giữ nguyên phụ thuộc bên trong [[ego:12]].\n\nCùng nguyên tắc với sEMG: đơn vị độc lập là **người dùng**, không phải cửa sổ.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 11
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-18",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trên hai tác vụ đặt bát, policy học theo dự đoán cổ tay $g_{hand}(z)$ thành công 230/300, học theo cả $z$ thành công 203/300. Cách hiểu nào hợp lý mà không vượt bằng chứng?",
+  "options": [
+   "$z$ chứa cả phần khó đoán mà hai tác vụ này không cần",
+   "$z$ có quá ít chiều nên thiếu thông tin về vật thể",
+   "Mọi policy nên học theo chuyển động cổ tay thay vì latent action",
+   "$z$ không chứa chuyển động cổ tay nên phải dùng thêm đầu đọc"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "$g_{hand}(z)$ được tính **từ** $z$, nên $z$ chắc chắn chứa đủ thông tin đó. Bắt policy đoán cả $z$ là đòi thêm những thứ khó đoán từ khung hiện tại.\n\nChỉ có hai tác vụ và một mô hình thầy [[ego:12]]. Với tác vụ cần thông tin ngoài cổ tay, ví dụ ngón tay, kết quả có thể ngược lại.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 7
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-19",
+  "type": "multi",
+  "topic": "d5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Để đo IC, ta phải đổi ảnh mà **giữ nguyên hành động**. Phép biến đổi khung sau nào hợp lệ?",
+  "options": [
+   "Giảm độ sáng trung bình của ảnh",
+   "Thay bằng khung trễ hơn 10 bước trong cùng video",
+   "Xoay và dời nhẹ ảnh bằng phép biến đổi 2D",
+   "Xoá bàn tay khỏi ảnh rồi vẽ lại ở chỗ khác"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Biến đổi 2D và đổi sáng chỉ thay đổi cách nhìn; hành động giữa hai thời điểm vẫn vậy. Đó là hai can thiệp paper dùng [[ego:5]]. Lấy khung trễ hơn hoặc dời bàn tay làm thay đổi chính hành động, nên mã **phải** đổi.",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 5
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-20",
+  "type": "mcq",
+  "topic": "d5",
+  "difficulty": 1,
+  "source": "generated",
+  "stem": "Một lô có 64 mẫu, trong đó 16 mẫu từ bộ Eva không có heatmap bàn tay. Loss vùng tay của EgoLAM chia tổng cho bao nhiêu mẫu?",
+  "options": [
+   "32",
+   "16",
+   "64",
+   "48"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Ký hiệu \"valid\" nghĩa là chỉ lấy trung bình trên mẫu có nhãn cho loss đó; mẫu thiếu không góp vào tử lẫn mẫu số [[ego:4]].\n\nNếu lỡ chia cho 64, loss vùng tay nhỏ đi 25%, và mức giảm thay đổi theo tỉ lệ Eva trong từng lô: trọng số loss trôi mà không ai để ý.",
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 4
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-t4",
+  "type": "open",
+  "topic": "d5",
+  "difficulty": 3,
+  "source": "generated",
+  "stem": "Mã một chiều $z = \\alpha a+\\beta n$, với chuyển động tay $a$ và chuyển động đầu $n$ độc lập, phương sai 1. Đặt $x = \\dfrac{\\beta^2}{\\alpha^2+\\beta^2}$. Mọi đầu đọc đều tuyến tính và tối ưu.\n\na) Chứng minh sai số đọc tay là $x$, sai số đọc đầu là $1-x$.\n\nb) Encoder tối thiểu hoá $J = \\underbrace{x}_{\\text{đọc tay}}-\\lambda\\underbrace{(1-x)}_{\\text{đối kháng}}+\\kappa\\underbrace{(1-x)}_{\\text{FDM cần } n}$, trong đó $\\kappa$ đo mức FDM phải dựa vào $z$ để biết đầu quay. Tìm $x$ tối ưu theo $\\lambda,\\kappa$.\n\nc) Với $\\lambda = 0.1$, ngưỡng của $\\kappa$ là bao nhiêu? Đưa camera cho FDM tương ứng với $\\kappa$ bằng mấy?\n\nd) Đối chiếu với bảng ablation: bỏ camera của FDM làm AD còn 0.2242, bỏ đối kháng còn 0.4660. Mô hình đồ chơi giải thích được phần nào, không giải thích được phần nào?",
+  "points": 2.0,
+  "reference": "**a)** Tương quan bình phương giữa $z$ và $a$ là $\\alpha^2/(\\alpha^2+\\beta^2) = 1-x$, nên MSE đọc tay là $1-(1-x) = x$. Tương tự với $n$: MSE $= 1-x$.\n\n**b)** $J = x\\,(1+\\lambda-\\kappa)+(\\kappa-\\lambda)$, tuyến tính theo $x$. Nếu $\\kappa<1+\\lambda$ thì $x=0$: mã chỉ chứa tay. Nếu $\\kappa>1+\\lambda$ thì $x=1$: mã chỉ chứa đầu, đọc tay hỏng hoàn toàn. Mã một chiều buộc phải chọn một phe.\n\n**c)** Ngưỡng $\\kappa = 1.1$. Khi FDM được cho biết camera, nó không cần $z$ chở $n$ nữa: $\\kappa = 0$, an toàn với mọi $\\lambda\\ge0$.\n\n**d)** Giải thích được: vì sao đưa camera cho FDM quan trọng hơn đối kháng. Đối kháng với $\\lambda=0.1$ chỉ nâng ngưỡng từ 1 lên 1.1, còn đưa camera thì xoá hẳn $\\kappa$. Khớp với việc bỏ camera hại AD nặng hơn bỏ đối kháng [[ego:11]].\n\nKhông giải thích được: vì sao AD vẫn còn 0.2242 chứ không về 0 (mã thật có 128 chiều nên chở được cả hai), và vì sao bỏ đối kháng lại làm AD giảm (trong mô hình này, $\\kappa=0$ thì bỏ đối kháng không hại gì). Paper chỉ báo số; mọi cơ chế ở đây là giả thuyết.",
+  "rubric": [
+   {
+    "points": 0.5,
+    "text": "Chứng minh hai sai số"
+   },
+   {
+    "points": 0.5,
+    "text": "Tìm đúng nghiệm theo ngưỡng"
+   },
+   {
+    "points": 0.4,
+    "text": "Ngưỡng 1.1 và kappa bằng 0"
+   },
+   {
+    "points": 0.6,
+    "text": "Nêu được cả phần khớp lẫn phần không khớp với bảng"
+   }
+  ],
+  "numeric": {
+   "threshold": 1.1
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 4
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 11
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "id": "semg-d5-t5",
+  "type": "open",
+  "topic": "d5",
+  "difficulty": 2,
+  "source": "generated",
+  "stem": "Trong 7,547 cặp khung kiểm tra của EgoLAM, có 5,614 cặp đầu quay ít ($\\le5^\\circ$) và 433 cặp quay nhiều ($\\ge15^\\circ$). Tác giả muốn chứng minh mô hình bền với **góc quay đầu**, nhưng khi đòi khớp cả hai cổ tay lẫn tịnh tiến đầu thì không còn cặp nào.\n\na) Cặp quay nhiều chiếm bao nhiêu phần trăm? Vì sao khớp mẫu thất bại?\n\nb) Nhóm quay nhiều có tịnh tiến đầu trung vị 6.39 cm so với 1.28 cm. Vì sao điều này phá hỏng kết luận về góc quay?\n\nc) Thiết kế một buổi **thu dữ liệu mới** để tách riêng ảnh hưởng của góc quay. Nêu điều kiện, thứ giữ cố định, số lần lặp và cách phân tích.",
+  "points": 2.0,
+  "reference": "**a)** $433/7547 = 5.7\\%$. Phải khớp đồng thời hai cổ tay (dịch chuyển trong 2 cm, quay trong $10^\\circ$) và tịnh tiến đầu trong 2 cm [[ego:11]]. Mỗi điều kiện loại phần lớn ứng viên, nhân lại thì không còn gì, nhất là khi quay đầu nhiều hầu như luôn kèm dịch đầu.\n\n**b)** Tịnh tiến đầu là biến gây nhiễu: nó đi cùng góc quay và tự nó cũng làm ảnh đổi. Sai số tăng có thể do quay, do tịnh tiến, hoặc cả hai. Tác giả cũng ghi các so sánh này không tách riêng được tác động của phép quay [[ego:12]].\n\n**c)** Một thiết kế tốt:\n- **Tay:** động tác lặp lại được (đẩy cốc theo ray, hoặc tay robot chạy quỹ đạo định sẵn), để chuyển động tay giống nhau giữa các điều kiện.\n- **Đầu:** thiết kế $2\\times2$: quay (0° hoặc 20°) × tịnh tiến (0 hoặc 6 cm). Dùng đầu giả trên khớp quay quanh tâm camera thì tách được hẳn hai yếu tố.\n- **Cố định:** cảnh, ánh sáng, vật, khoảng cách khung.\n- **Lặp:** nhiều cảnh và nhiều vật; mỗi cảnh chạy đủ bốn điều kiện, thứ tự ngẫu nhiên.\n- **Phân tích:** lấy hiệu trong cùng cảnh, ước lượng riêng ảnh hưởng của quay, của tịnh tiến và tương tác; bootstrap theo **cảnh**, không theo khung.\n- **Bác bỏ khi:** sai số tăng theo góc quay ngay cả khi tịnh tiến bằng 0.",
+  "rubric": [
+   {
+    "points": 0.4,
+    "text": "Tính đúng và giải thích khớp mẫu thất bại"
+   },
+   {
+    "points": 0.5,
+    "text": "Chỉ ra biến gây nhiễu"
+   },
+   {
+    "points": 0.7,
+    "text": "Thiết kế tách được quay và tịnh tiến"
+   },
+   {
+    "points": 0.4,
+    "text": "Đơn vị phân tích và tiêu chí bác bỏ rõ"
+   }
+  ],
+  "numeric": {
+   "share": 5.7
+  },
+  "verify": "scripts/verify/semg.py",
+  "refs": [
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 11
+   },
+   {
+    "file": "materials/semg/papers/EgoLAM.pdf",
+    "page": 12
+   }
+  ],
+  "confidence": "high"
  }
 ]
